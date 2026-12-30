@@ -1,0 +1,28 @@
+p:\bc3\lib\c0phdll p:\bc3\lib\fpdmy +
+G01 +
+D11 +
+G02 +
+D12 +
+G03 +
+D13 +
+G04 +
+D14 +
+G05 +
+D15 +
+G06 +
+D16 +
+G07 +
+D17 +
+G08 +
+D18 +
+G09 +
+D19 +
+D20 +
+G21 +
+D21 +
+G10 +
+D22
+CPTGRIM.DLL
+CPTGRIM.MAP /m
+p:\bc3\lib\phapi b:\lib\mathh GALIMP MSGIMP GSBLIMP /Twd /s /n
+CPTGRIM.DEF

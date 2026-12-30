@@ -1,0 +1,1282 @@
+{
+"INIT__GRIM": [
+1,
+1692
+],
+"grim_input": [
+1,
+1959
+],
+"init_player": [
+1,
+4301
+],
+"items_to_numbers": [
+1,
+5207
+],
+"numbers_to_items": [
+1,
+5291
+],
+"grim_hangup": [
+1,
+5360
+],
+"grim_delete_account": [
+1,
+5645
+],
+"grim_shutdown": [
+1,
+5704
+],
+"discard_character": [
+1,
+5760
+],
+"check_registration": [
+1,
+5936
+],
+"enter_room": [
+2,
+0
+],
+"list_monsters_in_room": [
+2,
+941
+],
+"inventory_command": [
+2,
+1290
+],
+"list_items_carried": [
+2,
+1508
+],
+"list_items_and_weapon": [
+2,
+1767
+],
+"list_other_carried_items": [
+2,
+2071
+],
+"find_player_in_my_room": [
+2,
+2369
+],
+"find_player_in_game": [
+2,
+2539
+],
+"find_item_of_other": [
+2,
+2696
+],
+"find_item_in_pack": [
+2,
+2810
+],
+"find_item_in_my_pack": [
+2,
+2944
+],
+"find_item_in_room": [
+2,
+2984
+],
+"find_monster_in_room": [
+2,
+3113
+],
+"find_attacker_in_room": [
+2,
+3245
+],
+"find_item_here": [
+2,
+3377
+],
+"find_monster_here": [
+2,
+3417
+],
+"find_attacker_here": [
+2,
+3457
+],
+"remove_pack_item": [
+2,
+3497
+],
+"remove_my_pack_item": [
+2,
+3611
+],
+"remove_room_item": [
+2,
+3648
+],
+"remove_room_monster": [
+2,
+3722
+],
+"remove_item_here": [
+2,
+3796
+],
+"remove_monster_here": [
+2,
+3833
+],
+"add_pack_item": [
+2,
+3870
+],
+"add_my_pack_item": [
+2,
+3942
+],
+"add_room_item": [
+2,
+3985
+],
+"add_room_monster": [
+2,
+4030
+],
+"add_item_here": [
+2,
+4075
+],
+"add_monster_here": [
+2,
+4115
+],
+"default_room_routine": [
+2,
+4155
+],
+"send_to_others_in_room": [
+2,
+4166
+],
+"tell_room_possessive": [
+2,
+4277
+],
+"tell_room_objective": [
+2,
+4364
+],
+"send_to_room": [
+2,
+4451
+],
+"send_message_to_user": [
+2,
+4532
+],
+"send_to_adjacent_rooms": [
+2,
+4569
+],
+"wear_command": [
+2,
+4843
+],
+"equip_command": [
+2,
+7532
+],
+"current_player_dies": [
+2,
+8339
+],
+"current_player_to_ghost": [
+2,
+10763
+],
+"other_player_to_ghost": [
+2,
+10890
+],
+"other_player_dies": [
+2,
+11017
+],
+"criminal_alignment_slide": [
+2,
+13376
+],
+"enter_room_quietly": [
+2,
+13630
+],
+"remove_basic_armour": [
+2,
+14309
+],
+"pawn_item": [
+3,
+0
+],
+"pawn_worn_armour_or_ring": [
+3,
+1495
+],
+"pawn_wielded_weapon": [
+3,
+2313
+],
+"buy_weapons_room_31": [
+3,
+3452
+],
+"buy_weapons_room_231": [
+3,
+3868
+],
+"buy_armour_rooms_29_230": [
+3,
+4284
+],
+"buy_armour_room_186": [
+3,
+4677
+],
+"buy_armour_room_391": [
+3,
+5070
+],
+"buy_weapons_room_504": [
+3,
+5463
+],
+"buy_armour_room_502": [
+3,
+5879
+],
+"buy_from_peddler_51": [
+3,
+6272
+],
+"buy_from_peddler_386": [
+3,
+6665
+],
+"buy_supplies_room_53": [
+3,
+7058
+],
+"buy_supplies_room_227": [
+3,
+7403
+],
+"buy_supplies_room_392": [
+3,
+7748
+],
+"give_gold_to_beggar": [
+3,
+8093
+],
+"give_gold_to_late_beggar": [
+3,
+8540
+],
+"buy_from_wandering_seller": [
+3,
+8987
+],
+"buy_from_youth_390": [
+3,
+9406
+],
+"enter_guarded_passage": [
+3,
+9799
+],
+"cure_lycanthropy_at_shrine": [
+3,
+9980
+],
+"input_requests_shrine_cure": [
+3,
+10183
+],
+"use_key": [
+3,
+10301
+],
+"use_wand": [
+3,
+10533
+],
+"use_rod": [
+3,
+11922
+],
+"use_baton": [
+3,
+12506
+],
+"use_stick": [
+3,
+13948
+],
+"use_branch": [
+3,
+14519
+],
+"toss_command": [
+3,
+15961
+],
+"set_age_group": [
+3,
+19309
+],
+"training_room_input": [
+3,
+19682
+],
+"train_command": [
+3,
+20902
+],
+"bank_room_54": [
+3,
+21401
+],
+"bank_room_189": [
+3,
+21917
+],
+"bank_room_232": [
+3,
+22433
+],
+"bank_room_388": [
+3,
+22955
+],
+"darius_command": [
+3,
+23477
+],
+"sysop_move_to_room": [
+3,
+24083
+],
+"sysop_move_to_player": [
+3,
+24262
+],
+"sysop_create_item": [
+3,
+24432
+],
+"sysop_create_monster": [
+3,
+24602
+],
+"advance_magic_user": [
+3,
+24814
+],
+"advance_fighter_magic_user": [
+3,
+27260
+],
+"advance_martial_class": [
+3,
+28207
+],
+"advance_cleric": [
+3,
+28601
+],
+"advance_fighter_cleric": [
+3,
+31033
+],
+"possessive_pronoun": [
+4,
+0
+],
+"object_pronoun": [
+4,
+39
+],
+"subject_pronoun": [
+4,
+78
+],
+"north_command": [
+4,
+117
+],
+"south_command": [
+4,
+154
+],
+"east_command": [
+4,
+192
+],
+"west_command": [
+4,
+230
+],
+"up_command": [
+4,
+268
+],
+"down_command": [
+4,
+306
+],
+"walk_to_room": [
+4,
+344
+],
+"stats_command": [
+4,
+4331
+],
+"stats_unarmed": [
+4,
+5861
+],
+"stats_armed": [
+4,
+6286
+],
+"stats_divine_unarmed": [
+4,
+6743
+],
+"stats_divine_armed": [
+4,
+7231
+],
+"stats_divine_shield": [
+4,
+7751
+],
+"stats_divine_armed_shield": [
+4,
+8271
+],
+"stats_unarmed_shield": [
+4,
+8823
+],
+"stats_armed_shield": [
+4,
+9280
+],
+"stats_martial_unarmed": [
+4,
+9769
+],
+"stats_martial_gloved": [
+4,
+10194
+],
+"stats_arcane_unarmed": [
+4,
+10651
+],
+"stats_arcane_armed": [
+4,
+11139
+],
+"stats_hybrid_unarmed": [
+4,
+11659
+],
+"print_statistics": [
+4,
+12147
+],
+"stats_hybrid_shield": [
+4,
+12667
+],
+"stats_hybrid_armed_shield": [
+4,
+13187
+],
+"stats_immortal": [
+4,
+13739
+],
+"stats_assassin_unarmed": [
+4,
+14157
+],
+"stats_assassin_armed": [
+4,
+14582
+],
+"health_command": [
+4,
+15039
+],
+"print_health_effects": [
+4,
+15601
+],
+"say_command": [
+4,
+15717
+],
+"whisper_command": [
+4,
+15942
+],
+"yell_command": [
+4,
+16277
+],
+"experience_command": [
+4,
+16625
+],
+"look_command": [
+4,
+16874
+],
+"fix_command": [
+4,
+23743
+],
+"read_command": [
+4,
+24617
+],
+"give_command": [
+4,
+24884
+],
+"give_gold_to_player": [
+4,
+25292
+],
+"ready_weapon": [
+4,
+25742
+],
+"ready_command": [
+4,
+27695
+],
+"disarm_command": [
+4,
+30561
+],
+"remove_command": [
+4,
+30992
+],
+"help_command": [
+4,
+34061
+],
+"help_combat_topics": [
+4,
+35237
+],
+"help_general_topics": [
+4,
+36239
+],
+"help_magic_topics": [
+4,
+37070
+],
+"count_command": [
+4,
+38057
+],
+"print_gold_carried": [
+4,
+38216
+],
+"get_command": [
+4,
+38318
+],
+"get_special_item": [
+4,
+38463
+],
+"drop_command": [
+4,
+41980
+],
+"take_item_by_name": [
+4,
+43307
+],
+"offer_item_command": [
+4,
+47163
+],
+"search_command": [
+4,
+48708
+],
+"search_item_here": [
+4,
+48935
+],
+"open_command": [
+4,
+50374
+],
+"registration_command": [
+4,
+51141
+],
+"lookup_command_word": [
+4,
+51504
+],
+"handle_player_input": [
+4,
+51724
+],
+"dispatch_command": [
+4,
+51947
+],
+"can_cast_here": [
+5,
+0
+],
+"spell_heal": [
+5,
+547
+],
+"spell_wounds": [
+5,
+1265
+],
+"spell_hammer": [
+5,
+2482
+],
+"spell_light": [
+5,
+3693
+],
+"spell_protect": [
+5,
+4546
+],
+"spell_stun": [
+5,
+4739
+],
+"spell_cure": [
+5,
+5307
+],
+"spell_slash": [
+5,
+6025
+],
+"spell_cdisease": [
+5,
+7120
+],
+"spell_flesh": [
+5,
+7577
+],
+"spell_disease": [
+5,
+7924
+],
+"spell_megaheal": [
+5,
+8888
+],
+"spell_recall": [
+5,
+9369
+],
+"spell_restore": [
+5,
+9819
+],
+"spell_flame": [
+5,
+10543
+],
+"spell_raisedead": [
+5,
+11603
+],
+"spell_missile": [
+5,
+12728
+],
+"spell_cloud": [
+5,
+13903
+],
+"spell_shield": [
+5,
+14883
+],
+"spell_sleep": [
+5,
+15156
+],
+"spell_fireball": [
+5,
+15690
+],
+"spell_knock": [
+5,
+16830
+],
+"spell_invisible": [
+5,
+18613
+],
+"spell_fear": [
+5,
+18908
+],
+"spell_lightning": [
+5,
+19337
+],
+"spell_makedoor": [
+5,
+20477
+],
+"spell_djinn": [
+5,
+20840
+],
+"spell_teleport": [
+5,
+21334
+],
+"spell_icestorm": [
+5,
+21690
+],
+"spell_globe": [
+5,
+22902
+],
+"spell_dstrike": [
+5,
+23095
+],
+"spell_meteor": [
+5,
+23864
+],
+"list_known_spells": [
+5,
+25071
+],
+"warm_spell_command": [
+5,
+25527
+],
+"chant_command": [
+5,
+27230
+],
+"cast_high_circle_spell": [
+5,
+30060
+],
+"cast_command": [
+5,
+30988
+],
+"attack_command": [
+6,
+0
+],
+"attack_target": [
+6,
+726
+],
+"tell_monster_health": [
+6,
+7523
+],
+"end_fights_in_room": [
+6,
+7853
+],
+"start_player_timer": [
+7,
+0
+],
+"start_action_timer": [
+7,
+24
+],
+"start_crier_timer": [
+7,
+48
+],
+"player_timer": [
+7,
+72
+],
+"action_timer": [
+7,
+3984
+],
+"crier_timer": [
+7,
+4099
+],
+"call_beggar_28": [
+7,
+4226
+],
+"call_peddler_51": [
+7,
+4316
+],
+"call_seller_188": [
+7,
+4406
+],
+"call_beggar_229": [
+7,
+4496
+],
+"call_seller_489": [
+7,
+4586
+],
+"call_youth_seller_390": [
+7,
+4676
+],
+"call_beggar_393": [
+7,
+4766
+],
+"call_beggar_229b": [
+7,
+4856
+],
+"call_peddler_386": [
+7,
+4946
+],
+"players_command": [
+7,
+5036
+],
+"send_to_all_players": [
+7,
+5327
+],
+"room_command": [
+7,
+5406
+],
+"atmosphere_tick": [
+7,
+5553
+],
+"restart_attack_timer": [
+7,
+5636
+],
+"attack_timer": [
+7,
+5660
+],
+"start_respawn_timer_a": [
+8,
+0
+],
+"start_respawn_timer_b": [
+8,
+24
+],
+"start_respawn_timer_c": [
+8,
+48
+],
+"start_attack_timer": [
+8,
+72
+],
+"respawn_timer_a": [
+8,
+96
+],
+"respawn_timer_b": [
+8,
+237
+],
+"respawn_timer_c": [
+8,
+414
+],
+"resolve_monster_blow": [
+8,
+555
+],
+"monster_attacks_player": [
+8,
+2443
+],
+"spawn_in_4_27": [
+8,
+5677
+],
+"spawn_in_32_50": [
+8,
+5886
+],
+"spawn_in_56_70": [
+8,
+6095
+],
+"spawn_in_70_117": [
+8,
+6304
+],
+"spawn_in_152_184": [
+8,
+6513
+],
+"spawn_in_220_223": [
+8,
+6724
+],
+"spawn_in_233_266": [
+8,
+6935
+],
+"spawn_in_117_124": [
+8,
+7146
+],
+"spawn_in_4_27b": [
+8,
+7334
+],
+"spawn_in_32_49": [
+8,
+7535
+],
+"spawn_in_56_70b": [
+8,
+7736
+],
+"spawn_in_70_151": [
+8,
+7937
+],
+"spawn_in_152_183": [
+8,
+8139
+],
+"spawn_in_190_214": [
+8,
+8342
+],
+"spawn_in_215_223": [
+8,
+8545
+],
+"spawn_in_190_215": [
+8,
+8748
+],
+"spawn_in_270_282": [
+8,
+8959
+],
+"spawn_in_394_443": [
+8,
+9170
+],
+"spawn_in_394_488": [
+8,
+9381
+],
+"spawn_in_283_337": [
+8,
+9600
+],
+"spawn_in_337_386": [
+8,
+9819
+],
+"spawn_in_125_137": [
+8,
+10038
+],
+"spawn_in_137_142": [
+8,
+10248
+],
+"spawn_in_144_152": [
+8,
+10438
+],
+"spawn_in_490_499": [
+8,
+10649
+],
+"spawn_fixed_monsters": [
+8,
+10868
+],
+"print_class_title": [
+9,
+0
+],
+"print_own_class_title": [
+9,
+3388
+],
+"read_room_line": [
+9,
+5367
+],
+"load_room_file": [
+9,
+5414
+],
+"rings_command": [
+9,
+6493
+],
+"item_does_nothing": [
+9,
+7018
+],
+"rub_command": [
+10,
+0
+],
+"point_command": [
+10,
+260
+],
+"drink_command": [
+10,
+496
+],
+"eat_command": [
+10,
+737
+],
+"tell_dont_have_one": [
+10,
+978
+],
+"potion_heal": [
+10,
+1008
+],
+"potion_cure_disease": [
+10,
+1188
+],
+"potion_strength": [
+10,
+1286
+],
+"potion_dexterity": [
+10,
+1399
+],
+"potion_intelligence": [
+10,
+1512
+],
+"potion_constitution": [
+10,
+1625
+],
+"potion_wisdom": [
+10,
+1898
+],
+"potion_restore_spells": [
+10,
+2011
+],
+"potion_make_middle_aged": [
+10,
+2125
+],
+"eat_ration": [
+10,
+2209
+],
+"jumpkick_command": [
+10,
+2278
+],
+"choose_character_name": [
+10,
+2380
+],
+"answer_is_yes": [
+10,
+2759
+],
+"random_monster_attack": [
+10,
+2818
+],
+"load_saved_character": [
+10,
+6193
+],
+"name_is_valid": [
+10,
+6337
+],
+"input_is_one_word": [
+10,
+6502
+],
+"alloc_term_scratch": [
+10,
+6582
+],
+"output_to_room_others": [
+10,
+6641
+],
+"strip_filler_words": [
+10,
+6749
+],
+"strip_articles": [
+10,
+7088
+],
+"strip_one_word": [
+10,
+7352
+],
+"player_leaves_room": [
+10,
+7550
+],
+"list_items_in_room": [
+10,
+7626
+],
+"item_name_with_article": [
+10,
+8093
+],
+"monster_name_with_article": [
+10,
+8236
+],
+"random_in_range": [
+10,
+8321
+],
+"random_below": [
+10,
+8394
+],
+"list_players_here": [
+10,
+8417
+],
+"others_are_here": [
+10,
+8735
+],
+"enter_room_no_attack": [
+10,
+8855
+],
+"gold_command": [
+10,
+9804
+],
+"make_gold": [
+10,
+9974
+],
+"level_command": [
+10,
+10118
+],
+"make_level": [
+10,
+10288
+],
+"go_command": [
+10,
+10567
+],
+"find_command": [
+10,
+10779
+],
+"make_command": [
+10,
+10971
+],
+"summon_command": [
+10,
+11205
+],
+"turn_command": [
+10,
+11477
+],
+"turn_monster_by_name": [
+10,
+11856
+],
+"suicide_command": [
+10,
+12429
+],
+"choose_class": [
+10,
+12817
+],
+"choose_race": [
+10,
+15120
+],
+"spend_stat_points": [
+10,
+16011
+],
+"show_stat_points": [
+10,
+17930
+],
+"choose_alignment": [
+10,
+18070
+]
+}
