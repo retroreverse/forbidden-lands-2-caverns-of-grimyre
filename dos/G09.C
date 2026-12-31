@@ -76,168 +76,168 @@ void far _loadds print_class_title(void)
 {
     setmbk(text_msgs);
     if (target_player->class_num == 1) {
-        prfmsg(0x24c, target_player->shown_name);
+        prfmsg(588, target_player->shown_name);
     } else if (target_player->class_num == 2) {
         if (target_player->level == 1)
-            prfmsg(0x24d, target_player->shown_name);
+            prfmsg(589, target_player->shown_name);
         else if (target_player->level == 2)
-            prfmsg(0x24e, target_player->shown_name);
+            prfmsg(590, target_player->shown_name);
         else if (target_player->level == 3)
-            prfmsg(0x24f, target_player->shown_name);
+            prfmsg(591, target_player->shown_name);
         else if (target_player->level == 4)
-            prfmsg(0x250, target_player->shown_name);
+            prfmsg(592, target_player->shown_name);
         else if (target_player->level == 5)
-            prfmsg(0x251, target_player->shown_name);
+            prfmsg(593, target_player->shown_name);
         else if (target_player->level == 6)
-            prfmsg(0x252, target_player->shown_name);
+            prfmsg(594, target_player->shown_name);
         else if (target_player->level == 7)
-            prfmsg(0x253, target_player->shown_name);
+            prfmsg(595, target_player->shown_name);
         else if (target_player->level == 8)
-            prfmsg(0x254, target_player->shown_name);
+            prfmsg(596, target_player->shown_name);
         else if (target_player->level == 9)
-            prfmsg(0x255, target_player->shown_name);
+            prfmsg(597, target_player->shown_name);
         else if (target_player->level == 10)
-            prfmsg(0x256, target_player->shown_name);
+            prfmsg(598, target_player->shown_name);
         else if (target_player->level >= 11 && target_player->level <= 14)
-            prfmsg(0x257, target_player->shown_name);
+            prfmsg(599, target_player->shown_name);
         else
-            prfmsg(0x258, target_player->shown_name);
+            prfmsg(600, target_player->shown_name);
     } else if (target_player->class_num == 3) {
         if (target_player->level == 1)
-            prfmsg(0x259, target_player->shown_name);
+            prfmsg(601, target_player->shown_name);
         else if (target_player->level == 2)
-            prfmsg(0x25a, target_player->shown_name);
+            prfmsg(602, target_player->shown_name);
         else if (target_player->level == 3)
-            prfmsg(0x25b, target_player->shown_name);
+            prfmsg(603, target_player->shown_name);
         else if (target_player->level == 4)
-            prfmsg(0x25c, target_player->shown_name);
+            prfmsg(604, target_player->shown_name);
         else if (target_player->level == 5)
-            prfmsg(0x25d, target_player->shown_name);
+            prfmsg(605, target_player->shown_name);
         else if (target_player->level == 6 || target_player->level == 7)
-            prfmsg(0x25e, target_player->shown_name);
+            prfmsg(606, target_player->shown_name);
         else if (target_player->level == 8 || target_player->level == 9)
-            prfmsg(0x25f, target_player->shown_name);
+            prfmsg(607, target_player->shown_name);
         else if (target_player->level == 10 || target_player->level == 11)
-            prfmsg(0x260, target_player->shown_name);
+            prfmsg(608, target_player->shown_name);
         else
-            prfmsg(0x261, target_player->shown_name);
+            prfmsg(609, target_player->shown_name);
     } else if (target_player->class_num == 4) {
         if (target_player->level == 1)
-            prfmsg(0x262, target_player->shown_name);
+            prfmsg(610, target_player->shown_name);
         else if (target_player->level == 2)
-            prfmsg(0x263, target_player->shown_name);
+            prfmsg(611, target_player->shown_name);
         else if (target_player->level == 3)
-            prfmsg(0x264, target_player->shown_name);
+            prfmsg(612, target_player->shown_name);
         else if (target_player->level == 4)
-            prfmsg(0x265, target_player->shown_name);
+            prfmsg(613, target_player->shown_name);
         else if (target_player->level == 5)
-            prfmsg(0x266, target_player->shown_name);
+            prfmsg(614, target_player->shown_name);
         else if (target_player->level == 6)
-            prfmsg(0x267, target_player->shown_name);
+            prfmsg(615, target_player->shown_name);
         else if (target_player->level == 7)
-            prfmsg(0x268, target_player->shown_name);
+            prfmsg(616, target_player->shown_name);
         else if (target_player->level == 8)
-            prfmsg(0x269, target_player->shown_name);
+            prfmsg(617, target_player->shown_name);
         else if (target_player->level == 9)
-            prfmsg(0x26a, target_player->shown_name);
+            prfmsg(618, target_player->shown_name);
         else if (target_player->level >= 10 && target_player->level <= 14)
-            prfmsg(0x26b, target_player->shown_name);
+            prfmsg(619, target_player->shown_name);
         else
-            prfmsg(0x26c, target_player->shown_name);
+            prfmsg(620, target_player->shown_name);
     } else if (target_player->class_num == 5) {
         if (target_player->level == 1)
-            prfmsg(0x26d, target_player->shown_name);
+            prfmsg(621, target_player->shown_name);
         else if (target_player->level == 2)
-            prfmsg(0x26e, target_player->shown_name);
+            prfmsg(622, target_player->shown_name);
         else if (target_player->level == 3)
-            prfmsg(0x26f, target_player->shown_name);
+            prfmsg(623, target_player->shown_name);
         else if (target_player->level == 4)
-            prfmsg(0x270, target_player->shown_name);
+            prfmsg(624, target_player->shown_name);
         else if (target_player->level == 5)
-            prfmsg(0x271, target_player->shown_name);
+            prfmsg(625, target_player->shown_name);
         else if (target_player->level == 6)
-            prfmsg(0x272, target_player->shown_name);
+            prfmsg(626, target_player->shown_name);
         else if (target_player->level == 7)
-            prfmsg(0x273, target_player->shown_name);
+            prfmsg(627, target_player->shown_name);
         else if (target_player->level == 8)
-            prfmsg(0x274, target_player->shown_name);
+            prfmsg(628, target_player->shown_name);
         else if (target_player->level == 9)
-            prfmsg(0x275, target_player->shown_name);
+            prfmsg(629, target_player->shown_name);
         else if (target_player->level >= 10 && target_player->level <= 14)
-            prfmsg(0x276, target_player->shown_name);
+            prfmsg(630, target_player->shown_name);
         else
-            prfmsg(0x277, target_player->shown_name);
+            prfmsg(631, target_player->shown_name);
     } else if (target_player->class_num == 7) {
         if (target_player->level == 1)
-            prfmsg(0x278, target_player->shown_name);
+            prfmsg(632, target_player->shown_name);
         else if (target_player->level == 2)
-            prfmsg(0x279, target_player->shown_name);
+            prfmsg(633, target_player->shown_name);
         else if (target_player->level == 3)
-            prfmsg(0x27a, target_player->shown_name);
+            prfmsg(634, target_player->shown_name);
         else if (target_player->level == 4)
-            prfmsg(0x27b, target_player->shown_name);
+            prfmsg(635, target_player->shown_name);
         else if (target_player->level == 5)
-            prfmsg(0x27c, target_player->shown_name);
+            prfmsg(636, target_player->shown_name);
         else if (target_player->level == 6)
-            prfmsg(0x27d, target_player->shown_name);
+            prfmsg(637, target_player->shown_name);
         else if (target_player->level == 7)
-            prfmsg(0x27e, target_player->shown_name);
+            prfmsg(638, target_player->shown_name);
         else if (target_player->level == 8)
-            prfmsg(0x27f, target_player->shown_name);
+            prfmsg(639, target_player->shown_name);
         else if (target_player->level == 9)
-            prfmsg(0x280, target_player->shown_name);
+            prfmsg(640, target_player->shown_name);
         else if (target_player->level >= 10 && target_player->level <= 14)
-            prfmsg(0x281, target_player->shown_name);
+            prfmsg(641, target_player->shown_name);
         else
-            prfmsg(0x282, target_player->shown_name);
+            prfmsg(642, target_player->shown_name);
     } else if (target_player->class_num == 8) {
         if (target_player->level == 1)
-            prfmsg(0x283, target_player->shown_name);
+            prfmsg(643, target_player->shown_name);
         else if (target_player->level == 2)
-            prfmsg(0x284, target_player->shown_name);
+            prfmsg(644, target_player->shown_name);
         else if (target_player->level == 3)
-            prfmsg(0x285, target_player->shown_name);
+            prfmsg(645, target_player->shown_name);
         else if (target_player->level == 4)
-            prfmsg(0x286, target_player->shown_name);
+            prfmsg(646, target_player->shown_name);
         else if (target_player->level == 5)
-            prfmsg(0x287, target_player->shown_name);
+            prfmsg(647, target_player->shown_name);
         else if (target_player->level == 6)
-            prfmsg(0x288, target_player->shown_name);
+            prfmsg(648, target_player->shown_name);
         else if (target_player->level == 7)
-            prfmsg(0x289, target_player->shown_name);
+            prfmsg(649, target_player->shown_name);
         else if (target_player->level == 8)
-            prfmsg(0x28a, target_player->shown_name);
+            prfmsg(650, target_player->shown_name);
         else if (target_player->level == 9)
-            prfmsg(0x28b, target_player->shown_name);
+            prfmsg(651, target_player->shown_name);
         else if (target_player->level >= 10 && target_player->level <= 14)
-            prfmsg(0x28c, target_player->shown_name);
+            prfmsg(652, target_player->shown_name);
         else
-            prfmsg(0x28d, target_player->shown_name);
+            prfmsg(653, target_player->shown_name);
     } else if (target_player->class_num == 9) {
         if (target_player->level == 1)
-            prfmsg(0x28e, target_player->shown_name);
+            prfmsg(654, target_player->shown_name);
         else if (target_player->level == 2)
-            prfmsg(0x28f, target_player->shown_name);
+            prfmsg(655, target_player->shown_name);
         else if (target_player->level == 3)
-            prfmsg(0x290, target_player->shown_name);
+            prfmsg(656, target_player->shown_name);
         else if (target_player->level == 4)
-            prfmsg(0x291, target_player->shown_name);
+            prfmsg(657, target_player->shown_name);
         else if (target_player->level == 5)
-            prfmsg(0x292, target_player->shown_name);
+            prfmsg(658, target_player->shown_name);
         else if (target_player->level == 6)
-            prfmsg(0x293, target_player->shown_name);
+            prfmsg(659, target_player->shown_name);
         else if (target_player->level == 7)
-            prfmsg(0x294, target_player->shown_name);
+            prfmsg(660, target_player->shown_name);
         else if (target_player->level == 8)
-            prfmsg(0x295, target_player->shown_name);
+            prfmsg(661, target_player->shown_name);
         else if (target_player->level == 9)
-            prfmsg(0x296, target_player->shown_name);
+            prfmsg(662, target_player->shown_name);
         else if (target_player->level >= 10 && target_player->level <= 14)
-            prfmsg(0x297, target_player->shown_name);
+            prfmsg(663, target_player->shown_name);
         else
-            prfmsg(0x298, target_player->shown_name);
+            prfmsg(664, target_player->shown_name);
     } else {
-        prfmsg(0x299, target_player->shown_name);
+        prfmsg(665, target_player->shown_name);
     }
 }
 
@@ -252,168 +252,168 @@ void far _loadds print_own_class_title(void)
 {
     setmbk(text_msgs);
     if (cur_player->class_num == 1) {
-        prfmsg(0x29a);
+        prfmsg(666);
     } else if (cur_player->class_num == 2) {
         if (cur_player->level == 1)
-            prfmsg(0x29b);
+            prfmsg(667);
         else if (cur_player->level == 2)
-            prfmsg(0x29c);
+            prfmsg(668);
         else if (cur_player->level == 3)
-            prfmsg(0x29d);
+            prfmsg(669);
         else if (cur_player->level == 4)
-            prfmsg(0x29e);
+            prfmsg(670);
         else if (cur_player->level == 5)
-            prfmsg(0x29f);
+            prfmsg(671);
         else if (cur_player->level == 6)
-            prfmsg(0x2a0);
+            prfmsg(672);
         else if (cur_player->level == 7)
-            prfmsg(0x2a1);
+            prfmsg(673);
         else if (cur_player->level == 8)
-            prfmsg(0x2a2);
+            prfmsg(674);
         else if (cur_player->level == 9)
-            prfmsg(0x2a3);
+            prfmsg(675);
         else if (cur_player->level == 10)
-            prfmsg(0x2a4);
+            prfmsg(676);
         else if (cur_player->level >= 11 && cur_player->level <= 14)
-            prfmsg(0x2a5);
+            prfmsg(677);
         else
-            prfmsg(0x2a6);
+            prfmsg(678);
     } else if (cur_player->class_num == 3) {
         if (cur_player->level == 1)
-            prfmsg(0x2a7);
+            prfmsg(679);
         else if (cur_player->level == 2)
-            prfmsg(0x2a8);
+            prfmsg(680);
         else if (cur_player->level == 3)
-            prfmsg(0x2a9);
+            prfmsg(681);
         else if (cur_player->level == 4)
-            prfmsg(0x2aa);
+            prfmsg(682);
         else if (cur_player->level == 5)
-            prfmsg(0x2ab);
+            prfmsg(683);
         else if (cur_player->level == 6 || cur_player->level == 7)
-            prfmsg(0x2ac);
+            prfmsg(684);
         else if (cur_player->level == 8 || cur_player->level == 9)
-            prfmsg(0x2ad);
+            prfmsg(685);
         else if (cur_player->level == 10 || cur_player->level == 11)
-            prfmsg(0x2ae);
+            prfmsg(686);
         else
-            prfmsg(0x2af);
+            prfmsg(687);
     } else if (cur_player->class_num == 4) {
         if (cur_player->level == 1)
-            prfmsg(0x2b0);
+            prfmsg(688);
         else if (cur_player->level == 2)
-            prfmsg(0x2b1);
+            prfmsg(689);
         else if (cur_player->level == 3)
-            prfmsg(0x2b2);
+            prfmsg(690);
         else if (cur_player->level == 4)
-            prfmsg(0x2b3);
+            prfmsg(691);
         else if (cur_player->level == 5)
-            prfmsg(0x2b4);
+            prfmsg(692);
         else if (cur_player->level == 6)
-            prfmsg(0x2b5);
+            prfmsg(693);
         else if (cur_player->level == 7)
-            prfmsg(0x2b6);
+            prfmsg(694);
         else if (cur_player->level == 8)
-            prfmsg(0x2b7);
+            prfmsg(695);
         else if (cur_player->level == 9)
-            prfmsg(0x2b8);
+            prfmsg(696);
         else if (cur_player->level >= 10 && cur_player->level <= 14)
-            prfmsg(0x2b9);
+            prfmsg(697);
         else
-            prfmsg(0x2ba);
+            prfmsg(698);
     } else if (cur_player->class_num == 5) {
         if (cur_player->level == 1)
-            prfmsg(0x2bb);
+            prfmsg(699);
         else if (cur_player->level == 2)
-            prfmsg(0x2bc);
+            prfmsg(700);
         else if (cur_player->level == 3)
-            prfmsg(0x2bd);
+            prfmsg(701);
         else if (cur_player->level == 4)
-            prfmsg(0x2be);
+            prfmsg(702);
         else if (cur_player->level == 5)
-            prfmsg(0x2bf);
+            prfmsg(703);
         else if (cur_player->level == 6)
-            prfmsg(0x2c0);
+            prfmsg(704);
         else if (cur_player->level == 7)
-            prfmsg(0x2c1);
+            prfmsg(705);
         else if (cur_player->level == 8)
-            prfmsg(0x2c2);
+            prfmsg(706);
         else if (cur_player->level == 9)
-            prfmsg(0x2c3);
+            prfmsg(707);
         else if (cur_player->level >= 10 && cur_player->level <= 14)
-            prfmsg(0x2c4);
+            prfmsg(708);
         else
-            prfmsg(0x2c5);
+            prfmsg(709);
     } else if (cur_player->class_num == 7) {
         if (cur_player->level == 1)
-            prfmsg(0x2c6);
+            prfmsg(710);
         else if (cur_player->level == 2)
-            prfmsg(0x2c7);
+            prfmsg(711);
         else if (cur_player->level == 3)
-            prfmsg(0x2c8);
+            prfmsg(712);
         else if (cur_player->level == 4)
-            prfmsg(0x2c9);
+            prfmsg(713);
         else if (cur_player->level == 5)
-            prfmsg(0x2ca);
+            prfmsg(714);
         else if (cur_player->level == 6)
-            prfmsg(0x2cb);
+            prfmsg(715);
         else if (cur_player->level == 7)
-            prfmsg(0x2cc);
+            prfmsg(716);
         else if (cur_player->level == 8)
-            prfmsg(0x2cd);
+            prfmsg(717);
         else if (cur_player->level == 9)
-            prfmsg(0x2ce);
+            prfmsg(718);
         else if (cur_player->level >= 10 && cur_player->level <= 14)
-            prfmsg(0x2cf);
+            prfmsg(719);
         else
-            prfmsg(0x2d0);
+            prfmsg(720);
     } else if (cur_player->class_num == 8) {
         if (cur_player->level == 1)
-            prfmsg(0x2d1);
+            prfmsg(721);
         else if (cur_player->level == 2)
-            prfmsg(0x2d2);
+            prfmsg(722);
         else if (cur_player->level == 3)
-            prfmsg(0x2d3);
+            prfmsg(723);
         else if (cur_player->level == 4)
-            prfmsg(0x2d4);
+            prfmsg(724);
         else if (cur_player->level == 5)
-            prfmsg(0x2d5);
+            prfmsg(725);
         else if (cur_player->level == 6)
-            prfmsg(0x2d6);
+            prfmsg(726);
         else if (cur_player->level == 7)
-            prfmsg(0x2d7);
+            prfmsg(727);
         else if (cur_player->level == 8)
-            prfmsg(0x2d8);
+            prfmsg(728);
         else if (cur_player->level == 9)
-            prfmsg(0x2d9);
+            prfmsg(729);
         else if (cur_player->level >= 10 && cur_player->level <= 14)
-            prfmsg(0x2da);
+            prfmsg(730);
         else
-            prfmsg(0x2db);
+            prfmsg(731);
     } else if (cur_player->class_num == 9) {
         if (cur_player->level == 1)
-            prfmsg(0x2dc);
+            prfmsg(732);
         else if (cur_player->level == 2)
-            prfmsg(0x2dd);
+            prfmsg(733);
         else if (cur_player->level == 3)
-            prfmsg(0x2de);
+            prfmsg(734);
         else if (cur_player->level == 4)
-            prfmsg(0x2df);
+            prfmsg(735);
         else if (cur_player->level == 5)
-            prfmsg(0x2e0);
+            prfmsg(736);
         else if (cur_player->level == 6)
-            prfmsg(0x2e1);
+            prfmsg(737);
         else if (cur_player->level == 7)
-            prfmsg(0x2e2);
+            prfmsg(738);
         else if (cur_player->level == 8)
-            prfmsg(0x2e3);
+            prfmsg(739);
         else if (cur_player->level == 9)
-            prfmsg(0x2e4);
+            prfmsg(740);
         else if (cur_player->level >= 10 && cur_player->level <= 14)
-            prfmsg(0x2e5);
+            prfmsg(741);
         else
-            prfmsg(0x2e6);
+            prfmsg(742);
     } else {
-        prfmsg(0x2e7);
+        prfmsg(743);
     }
 }
 
@@ -512,9 +512,9 @@ void far _loadds rings_command(void)
     setmbk(text_msgs);
     if (margc == 1) {
         if (cur_player->ring_count == 0)
-            prfmsg(0x2e8);
+            prfmsg(744);
         else {
-            prfmsg(0x2e9);
+            prfmsg(745);
             if (cur_player->iron_rings > 0)
                 for (i = 0; i < cur_player->iron_rings; i++)
                     prf(text_iron_ring_3);
@@ -541,6 +541,6 @@ void far _loadds rings_command(void)
                     prf(text_gold_ring_3);
         }
     } else
-        prfmsg(0x2ea);
+        prfmsg(746);
     outprf(usrnum);
 }

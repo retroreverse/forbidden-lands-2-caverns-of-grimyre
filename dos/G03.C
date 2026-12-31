@@ -267,32 +267,32 @@ int far _loadds pawn_item(void)
   if(margc>=2 && (cur_item=find_item_in_my_pack(margv[1]))!=0) {
    i=0;do {
     if(sameas(cur_item->name,pawn_prices[i].name)) {
-     if(cur_player->hide_state>=2){prfmsg(0x354);outprf(usrnum);return 0;}
-     if(cur_player->stone>0){prfmsg(0x309);outprf(usrnum);return 0;}
-     if(cur_item->flags&0x200){prfmsg(0x3a5);outprf(usrnum);return 0;}
+     if(cur_player->hide_state>=2){prfmsg(852);outprf(usrnum);return 0;}
+     if(cur_player->stone>0){prfmsg(777);outprf(usrnum);return 0;}
+     if(cur_item->flags&0x200){prfmsg(933);outprf(usrnum);return 0;}
      if(((cur_item->flags&0x20)||(cur_item->flags&0x100)) && cur_player->armour>1) {
-      if(cur_item==&item_table[15] && cur_player->armour==2) {prfmsg(0x30e);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[16] && cur_player->armour==3) {prfmsg(0x30e);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[17] && cur_player->armour==4) {prfmsg(0x30e);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[18] && cur_player->armour==5) {prfmsg(0x30e);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[19] && cur_player->armour==6) {prfmsg(0x30e);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[20] && cur_player->armour==7) {prfmsg(0x30e);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[40] && cur_player->armour==8) {prfmsg(0x30e);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[74] && cur_player->armour==9) {prfmsg(0x30e);outprf(usrnum);return 0;}
+      if(cur_item==&item_table[15] && cur_player->armour==2) {prfmsg(782);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[16] && cur_player->armour==3) {prfmsg(782);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[17] && cur_player->armour==4) {prfmsg(782);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[18] && cur_player->armour==5) {prfmsg(782);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[19] && cur_player->armour==6) {prfmsg(782);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[20] && cur_player->armour==7) {prfmsg(782);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[40] && cur_player->armour==8) {prfmsg(782);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[74] && cur_player->armour==9) {prfmsg(782);outprf(usrnum);return 0;}
       else pawn_worn_armour_or_ring();
      } else if((cur_item->flags&0x10) && cur_player->weapon>0) {
-      if(cur_item==&item_table[4] && cur_player->weapon==8) {prfmsg(0x30d);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[5] && cur_player->weapon==2) {prfmsg(0x30d);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[6] && cur_player->weapon==3) {prfmsg(0x30d);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[7] && cur_player->weapon==4) {prfmsg(0x30d);outprf(usrnum);return 0;}
+      if(cur_item==&item_table[4] && cur_player->weapon==8) {prfmsg(781);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[5] && cur_player->weapon==2) {prfmsg(781);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[6] && cur_player->weapon==3) {prfmsg(781);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[7] && cur_player->weapon==4) {prfmsg(781);outprf(usrnum);return 0;}
       else pawn_wielded_weapon();
      }
      if(cur_item->flags&0x4000){cur_player->has_magic_weapon=0;cur_player->weapon_charges=0;cur_player->magic_weapon_held=0;}
      if(cur_item->flags&0x400) {
-      if(cur_item==&item_table[14]) {prfmsg(0x30e);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[52]) {prfmsg(0x30e);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[53]) {prfmsg(0x30e);outprf(usrnum);return 0;}
-      else if(cur_item==&item_table[57]) {prfmsg(0x30e);outprf(usrnum);return 0;}
+      if(cur_item==&item_table[14]) {prfmsg(782);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[52]) {prfmsg(782);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[53]) {prfmsg(782);outprf(usrnum);return 0;}
+      else if(cur_item==&item_table[57]) {prfmsg(782);outprf(usrnum);return 0;}
      }
      if(cur_item==&item_table[100])cur_player->wand_charges=0;
      if(cur_item==&item_table[101])cur_player->rod_charges=0;
@@ -301,15 +301,15 @@ int far _loadds pawn_item(void)
      if(cur_item==&item_table[104])cur_player->branch_charges=0;
      remove_my_pack_item(found_item_idx);
      cur_player->gold+=pawn_prices[i].price;
-     if(cur_player->room==52)prfmsg(0x2d,pawn_prices[i].price);else prfmsg(0x30,pawn_prices[i].price);
+     if(cur_player->room==52)prfmsg(45,pawn_prices[i].price);else prfmsg(48,pawn_prices[i].price);
      outprf(usrnum);return 0;
     }
     i++;
    }while(i<114);
-   if(cur_player->room==52)prfmsg(0x2e);else prfmsg(0x31);
+   if(cur_player->room==52)prfmsg(46);else prfmsg(49);
    outprf(usrnum);return 0;
   }else {
-   if(cur_player->room==52)prfmsg(0x2f);else prfmsg(0x32);
+   if(cur_player->room==52)prfmsg(47);else prfmsg(50);
    outprf(usrnum);return 0;
   }
  }return 1;
@@ -322,20 +322,20 @@ int far _loadds pawn_item(void)
 #pragma option -Ob
 void far _loadds pawn_worn_armour_or_ring(void)
 {
- if (cur_item==&item_table[41] && cur_player->armour==10) {prfmsg(0x30e);outprf(usrnum);}
- else if (cur_item==&item_table[42] && cur_player->armour==11) {prfmsg(0x30e);outprf(usrnum);}
- else if (cur_item==&item_table[58] && cur_player->armour==12) {prfmsg(0x30e);outprf(usrnum);}
- else if (cur_item==&item_table[21] && cur_player->shield==1) {prfmsg(0x30e);outprf(usrnum);}
- else if (cur_item==&item_table[59] && cur_player->shield==2) {prfmsg(0x30e);outprf(usrnum);}
- else if (cur_item==&item_table[60] && cur_player->shield==3) {prfmsg(0x30e);outprf(usrnum);}
- else if(cur_item==&item_table[25]) {if(cur_player->ring_count>=1 && cur_player->brass_rings>=1) {prfmsg(0x30e);outprf(usrnum);}}
- else if(cur_item==&item_table[26]) {if(cur_player->ring_count>=1 && cur_player->glass_rings>=1) {prfmsg(0x30e);outprf(usrnum);}}
- else if(cur_item==&item_table[32]) {if(cur_player->ring_count>=1 && cur_player->crystal_rings>=1) {prfmsg(0x30e);outprf(usrnum);}}
- else if(cur_item==&item_table[33]) {if(cur_player->ring_count>=1 && cur_player->jade_rings>=1) {prfmsg(0x30e);outprf(usrnum);}}
- else if(cur_item==&item_table[43]) {if(cur_player->ring_count>=1 && cur_player->platinum_rings>=1) {prfmsg(0x30e);outprf(usrnum);}}
- else if(cur_item==&item_table[61]) {if(cur_player->ring_count>=1 && cur_player->iron_rings>=1) {prfmsg(0x30e);outprf(usrnum);}}
- else if(cur_item==&item_table[69]) {if(cur_player->ring_count>=1 && cur_player->gold_rings>=1) {prfmsg(0x30e);outprf(usrnum);}}
- else if(cur_item==&item_table[70]) {if(cur_player->ring_count>=1 && cur_player->silver_rings>=1) {prfmsg(0x30e);outprf(usrnum);}}
+ if (cur_item==&item_table[41] && cur_player->armour==10) {prfmsg(782);outprf(usrnum);}
+ else if (cur_item==&item_table[42] && cur_player->armour==11) {prfmsg(782);outprf(usrnum);}
+ else if (cur_item==&item_table[58] && cur_player->armour==12) {prfmsg(782);outprf(usrnum);}
+ else if (cur_item==&item_table[21] && cur_player->shield==1) {prfmsg(782);outprf(usrnum);}
+ else if (cur_item==&item_table[59] && cur_player->shield==2) {prfmsg(782);outprf(usrnum);}
+ else if (cur_item==&item_table[60] && cur_player->shield==3) {prfmsg(782);outprf(usrnum);}
+ else if(cur_item==&item_table[25]) {if(cur_player->ring_count>=1 && cur_player->brass_rings>=1) {prfmsg(782);outprf(usrnum);}}
+ else if(cur_item==&item_table[26]) {if(cur_player->ring_count>=1 && cur_player->glass_rings>=1) {prfmsg(782);outprf(usrnum);}}
+ else if(cur_item==&item_table[32]) {if(cur_player->ring_count>=1 && cur_player->crystal_rings>=1) {prfmsg(782);outprf(usrnum);}}
+ else if(cur_item==&item_table[33]) {if(cur_player->ring_count>=1 && cur_player->jade_rings>=1) {prfmsg(782);outprf(usrnum);}}
+ else if(cur_item==&item_table[43]) {if(cur_player->ring_count>=1 && cur_player->platinum_rings>=1) {prfmsg(782);outprf(usrnum);}}
+ else if(cur_item==&item_table[61]) {if(cur_player->ring_count>=1 && cur_player->iron_rings>=1) {prfmsg(782);outprf(usrnum);}}
+ else if(cur_item==&item_table[69]) {if(cur_player->ring_count>=1 && cur_player->gold_rings>=1) {prfmsg(782);outprf(usrnum);}}
+ else if(cur_item==&item_table[70]) {if(cur_player->ring_count>=1 && cur_player->silver_rings>=1) {prfmsg(782);outprf(usrnum);}}
 }
 
 /* Pawn wielded weapon.
@@ -345,32 +345,32 @@ void far _loadds pawn_worn_armour_or_ring(void)
 #pragma option -Ob
 void far _loadds pawn_wielded_weapon(void)
 {
- if(cur_item==&item_table[8] && cur_player->weapon==5) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[9] && cur_player->weapon==6) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[10] && cur_player->weapon==7) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[11] && cur_player->weapon==1) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[12] && cur_player->weapon==9) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[13] && cur_player->weapon==18) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[22] && cur_player->weapon==10) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[23] && cur_player->weapon==11) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[24] && cur_player->weapon==12) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[28] && cur_player->weapon==14) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[29] && cur_player->weapon==15) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[30] && cur_player->weapon==16) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[31] && cur_player->weapon==17) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[39] && cur_player->weapon==13) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[46] && cur_player->weapon==19) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[47] && cur_player->weapon==20) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[48] && cur_player->weapon==21) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[49] && cur_player->weapon==22) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[50] && cur_player->weapon==23) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[51] && cur_player->weapon==24) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[54] && cur_player->weapon==25) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[55] && cur_player->weapon==26) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[56] && cur_player->weapon==27) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[71] && cur_player->weapon==29) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[72] && cur_player->weapon==30) {prfmsg(0x30d);outprf(usrnum);}
- else if(cur_item==&item_table[73] && cur_player->weapon==31) {prfmsg(0x30d);outprf(usrnum);}
+ if(cur_item==&item_table[8] && cur_player->weapon==5) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[9] && cur_player->weapon==6) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[10] && cur_player->weapon==7) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[11] && cur_player->weapon==1) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[12] && cur_player->weapon==9) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[13] && cur_player->weapon==18) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[22] && cur_player->weapon==10) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[23] && cur_player->weapon==11) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[24] && cur_player->weapon==12) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[28] && cur_player->weapon==14) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[29] && cur_player->weapon==15) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[30] && cur_player->weapon==16) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[31] && cur_player->weapon==17) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[39] && cur_player->weapon==13) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[46] && cur_player->weapon==19) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[47] && cur_player->weapon==20) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[48] && cur_player->weapon==21) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[49] && cur_player->weapon==22) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[50] && cur_player->weapon==23) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[51] && cur_player->weapon==24) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[54] && cur_player->weapon==25) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[55] && cur_player->weapon==26) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[56] && cur_player->weapon==27) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[71] && cur_player->weapon==29) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[72] && cur_player->weapon==30) {prfmsg(781);outprf(usrnum);}
+ else if(cur_item==&item_table[73] && cur_player->weapon==31) {prfmsg(781);outprf(usrnum);}
 }
 
 /* Buy weapons room 31.
@@ -391,22 +391,22 @@ int far _loadds buy_weapons_room_31(void)
     return 0;
    }
    if (sameas(margv[1],weapon_prices[i].name)) {
-     if (cur_player->hide_state >= 2) { prfmsg(0x355); outprf(usrnum); return 0; }
-     else if (cur_player->stone > 0) { prfmsg(0x309); outprf(usrnum); return 0; }
+     if (cur_player->hide_state >= 2) { prfmsg(853); outprf(usrnum); return 0; }
+     else if (cur_player->stone > 0) { prfmsg(777); outprf(usrnum); return 0; }
      else if (cur_player->animal_timer > 1) { prf(text_animals_don_t_shop); outprf(usrnum); return 0; }
-     else if (cur_player->nitems >= 15) { prfmsg(0x356); outprf(usrnum); return 0; }
-     else if (weapon_prices[i].price*3 > cur_player->gold) { prfmsg(0x60); outprf(usrnum); return 0; }
+     else if (cur_player->nitems >= 15) { prfmsg(854); outprf(usrnum); return 0; }
+     else if (weapon_prices[i].price*3 > cur_player->gold) { prfmsg(96); outprf(usrnum); return 0; }
      else {
       add_my_pack_item(&item_table[i],0);
       cur_player->gold -= weapon_prices[i].price*3;
-      prfmsg(0x61);
+      prfmsg(97);
       outprf(usrnum);
       return 0;
      }
    }
    i++;
   } while (i<35);
-  prfmsg(0x68);
+  prfmsg(104);
   outprf(usrnum);
   return 0;
  }
@@ -431,22 +431,22 @@ int far _loadds buy_weapons_room_231(void)
     return 0;
    }
    if (sameas(margv[1],weapon_prices[i].name)) {
-     if (cur_player->hide_state >= 2) { prfmsg(0x355); outprf(usrnum); return 0; }
-     else if (cur_player->stone > 0) { prfmsg(0x309); outprf(usrnum); return 0; }
+     if (cur_player->hide_state >= 2) { prfmsg(853); outprf(usrnum); return 0; }
+     else if (cur_player->stone > 0) { prfmsg(777); outprf(usrnum); return 0; }
      else if (cur_player->animal_timer > 1) { prf(text_animals_don_t_shop); outprf(usrnum); return 0; }
-     else if (cur_player->nitems >= 15) { prfmsg(0x356); outprf(usrnum); return 0; }
-     else if (weapon_prices[i].price*3 > cur_player->gold) { prfmsg(0x6d); outprf(usrnum); return 0; }
+     else if (cur_player->nitems >= 15) { prfmsg(854); outprf(usrnum); return 0; }
+     else if (weapon_prices[i].price*3 > cur_player->gold) { prfmsg(109); outprf(usrnum); return 0; }
      else {
       add_my_pack_item(&item_table[i],0);
       cur_player->gold -= weapon_prices[i].price*3;
-      prfmsg(0x6e);
+      prfmsg(110);
       outprf(usrnum);
       return 0;
      }
    }
    i++;
   } while (i<35);
-  prfmsg(0x6c);
+  prfmsg(108);
   outprf(usrnum);
   return 0;
  }
@@ -471,21 +471,21 @@ int far _loadds buy_armour_rooms_29_230(void)
     return 0;
    }
    if (sameas(margv[1],armour_prices[i].name)) {
-     if (cur_player->nitems >= 15) { prfmsg(0x356); outprf(usrnum); return 0; }
-     else if (cur_player->stone > 0) { prfmsg(0x309); outprf(usrnum); return 0; }
+     if (cur_player->nitems >= 15) { prfmsg(854); outprf(usrnum); return 0; }
+     else if (cur_player->stone > 0) { prfmsg(777); outprf(usrnum); return 0; }
      else if (cur_player->animal_timer > 1) { prf(text_animals_don_t_shop); outprf(usrnum); return 0; }
-     else if (armour_prices[i].price*3 > cur_player->gold) { prfmsg(0x67); outprf(usrnum); return 0; }
+     else if (armour_prices[i].price*3 > cur_player->gold) { prfmsg(103); outprf(usrnum); return 0; }
      else {
       add_my_pack_item(&item_table[i],0);
       cur_player->gold -= armour_prices[i].price*3;
-      prfmsg(0x66);
+      prfmsg(102);
       outprf(usrnum);
       return 0;
      }
    }
    i++;
   } while (i<38);
-  prfmsg(0x69);
+  prfmsg(105);
   outprf(usrnum);
   return 0;
  }
@@ -510,21 +510,21 @@ int far _loadds buy_armour_room_186(void)
     return 0;
    }
    if (sameas(margv[1],armour_prices[i].name)) {
-     if (cur_player->nitems >= 15) { prfmsg(0x356); outprf(usrnum); return 0; }
-     else if (cur_player->stone > 0) { prfmsg(0x309); outprf(usrnum); return 0; }
+     if (cur_player->nitems >= 15) { prfmsg(854); outprf(usrnum); return 0; }
+     else if (cur_player->stone > 0) { prfmsg(777); outprf(usrnum); return 0; }
      else if (cur_player->animal_timer > 1) { prf(text_animals_don_t_shop); outprf(usrnum); return 0; }
-     else if (armour_prices[i].price*3 > cur_player->gold) { prfmsg(0x63); outprf(usrnum); return 0; }
+     else if (armour_prices[i].price*3 > cur_player->gold) { prfmsg(99); outprf(usrnum); return 0; }
      else {
       add_my_pack_item(&item_table[i],0);
       cur_player->gold -= armour_prices[i].price*3;
-      prfmsg(0x62);
+      prfmsg(98);
       outprf(usrnum);
       return 0;
      }
    }
    i++;
   } while (i<38);
-  prfmsg(0x6a);
+  prfmsg(106);
   outprf(usrnum);
   return 0;
  }
@@ -549,21 +549,21 @@ int far _loadds buy_armour_room_391(void)
     return 0;
    }
    if (sameas(margv[1],armour_prices[i].name)) {
-     if (cur_player->nitems >= 15) { prfmsg(0x356); outprf(usrnum); return 0; }
-     else if (cur_player->stone > 0) { prfmsg(0x309); outprf(usrnum); return 0; }
+     if (cur_player->nitems >= 15) { prfmsg(854); outprf(usrnum); return 0; }
+     else if (cur_player->stone > 0) { prfmsg(777); outprf(usrnum); return 0; }
      else if (cur_player->animal_timer > 1) { prf(text_animals_don_t_shop); outprf(usrnum); return 0; }
-     else if (armour_prices[i].price*3 > cur_player->gold) { prfmsg(0x65); outprf(usrnum); return 0; }
+     else if (armour_prices[i].price*3 > cur_player->gold) { prfmsg(101); outprf(usrnum); return 0; }
      else {
       add_my_pack_item(&item_table[i],0);
       cur_player->gold -= armour_prices[i].price*3;
-      prfmsg(0x64);
+      prfmsg(100);
       outprf(usrnum);
       return 0;
      }
    }
    i++;
   } while (i<38);
-  prfmsg(0x6b);
+  prfmsg(107);
   outprf(usrnum);
   return 0;
  }
@@ -588,22 +588,22 @@ int far _loadds buy_weapons_room_504(void)
     return 0;
    }
    if (sameas(margv[1],weapon_prices[i].name)) {
-     if (cur_player->hide_state >= 2) { prfmsg(0x355); outprf(usrnum); return 0; }
-     else if (cur_player->stone > 0) { prfmsg(0x309); outprf(usrnum); return 0; }
+     if (cur_player->hide_state >= 2) { prfmsg(853); outprf(usrnum); return 0; }
+     else if (cur_player->stone > 0) { prfmsg(777); outprf(usrnum); return 0; }
      else if (cur_player->animal_timer > 1) { prf(text_animals_don_t_shop); outprf(usrnum); return 0; }
-     else if (cur_player->nitems >= 15) { prfmsg(0x356); outprf(usrnum); return 0; }
-     else if (weapon_prices[i].price*3 > cur_player->gold) { prfmsg(0x6d); outprf(usrnum); return 0; }
+     else if (cur_player->nitems >= 15) { prfmsg(854); outprf(usrnum); return 0; }
+     else if (weapon_prices[i].price*3 > cur_player->gold) { prfmsg(109); outprf(usrnum); return 0; }
      else {
       add_my_pack_item(&item_table[i],0);
       cur_player->gold -= weapon_prices[i].price*3;
-      prfmsg(0x6e);
+      prfmsg(110);
       outprf(usrnum);
       return 0;
      }
    }
    i++;
   } while (i<35);
-  prfmsg(0x6c);
+  prfmsg(108);
   outprf(usrnum);
   return 0;
  }
@@ -628,21 +628,21 @@ int far _loadds buy_armour_room_502(void)
     return 0;
    }
    if (sameas(margv[1],armour_prices[i].name)) {
-     if (cur_player->nitems >= 15) { prfmsg(0x356); outprf(usrnum); return 0; }
-     else if (cur_player->stone > 0) { prfmsg(0x309); outprf(usrnum); return 0; }
+     if (cur_player->nitems >= 15) { prfmsg(854); outprf(usrnum); return 0; }
+     else if (cur_player->stone > 0) { prfmsg(777); outprf(usrnum); return 0; }
      else if (cur_player->animal_timer > 1) { prf(text_animals_don_t_shop); outprf(usrnum); return 0; }
-     else if (armour_prices[i].price*3 > cur_player->gold) { prfmsg(0x67); outprf(usrnum); return 0; }
+     else if (armour_prices[i].price*3 > cur_player->gold) { prfmsg(103); outprf(usrnum); return 0; }
      else {
       add_my_pack_item(&item_table[i],0);
       cur_player->gold -= armour_prices[i].price*3;
-      prfmsg(0x66);
+      prfmsg(102);
       outprf(usrnum);
       return 0;
      }
    }
    i++;
   } while (i<38);
-  prfmsg(0x69);
+  prfmsg(105);
   outprf(usrnum);
   return 0;
  }
@@ -658,7 +658,7 @@ int far _loadds buy_from_peddler_51(void) {
  drop_room=&room_array[51];strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
  if(sameas(margv[1],text_key)) {
- if(cur_player->stone>0){prfmsg(0x309);outprf(usrnum);return 0;}
+ if(cur_player->stone>0){prfmsg(777);outprf(usrnum);return 0;}
  else if(cur_player->animal_timer>1){prf(text_animals_don_t_shop);outprf(usrnum);return 0;}
  else if(cur_room->nitems>=6){btuxmt(usrnum,text_ashter_there_is_too);}
  else if(cur_player->gold<150L){btuxmt(usrnum,text_ashter_sorry_but_you);}
@@ -676,7 +676,7 @@ int far _loadds buy_from_peddler_386(void) {
  drop_room=&room_array[386];strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
  if(sameas(margv[1],text_key)) {
- if(cur_player->stone>0){prfmsg(0x309);outprf(usrnum);return 0;}
+ if(cur_player->stone>0){prfmsg(777);outprf(usrnum);return 0;}
  else if(cur_player->animal_timer>1){prf(text_animals_don_t_shop);outprf(usrnum);return 0;}
  else if(cur_room->nitems>=6){btuxmt(usrnum,text_ashter_there_is_too);}
  else if(cur_player->gold<150L){btuxmt(usrnum,text_ashter_sorry_but_you);}
@@ -694,9 +694,9 @@ int far _loadds buy_supplies_room_53(void) {
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
  if(sameas(margv[1],text_ration)) {
- if(cur_player->stone>0){prfmsg(0x309);outprf(usrnum);return 0;}
+ if(cur_player->stone>0){prfmsg(777);outprf(usrnum);return 0;}
  else if(cur_player->animal_timer>1){prf(text_animals_don_t_shop);}
- else if(cur_player->nitems>=15){prfmsg(0x356);}
+ else if(cur_player->nitems>=15){prfmsg(854);}
  else if(cur_player->gold<5L){btuxmt(usrnum,text_ydrell_sorry_but_you);return 0;}
  else {add_my_pack_item(&item_table[63],0);cur_player->gold-=5L;prf(text_ydrell_thank_you_have_a);}
  outprf(usrnum);return 0;
@@ -712,9 +712,9 @@ int far _loadds buy_supplies_room_227(void) {
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
  if(sameas(margv[1],text_ration)) {
- if(cur_player->stone>0){prfmsg(0x309);outprf(usrnum);return 0;}
+ if(cur_player->stone>0){prfmsg(777);outprf(usrnum);return 0;}
  else if(cur_player->animal_timer>1){prf(text_animals_don_t_shop);}
- else if(cur_player->nitems>=15){prfmsg(0x356);}
+ else if(cur_player->nitems>=15){prfmsg(854);}
  else if(cur_player->gold<5L){btuxmt(usrnum,text_phalest_sorry_but_you);return 0;}
  else {add_my_pack_item(&item_table[63],0);cur_player->gold-=5L;prf(text_phalest_thank_you_have);}
  outprf(usrnum);return 0;
@@ -730,9 +730,9 @@ int far _loadds buy_supplies_room_392(void) {
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
  if(sameas(margv[1],text_ration)) {
- if(cur_player->stone>0){prfmsg(0x309);outprf(usrnum);return 0;}
+ if(cur_player->stone>0){prfmsg(777);outprf(usrnum);return 0;}
  else if(cur_player->animal_timer>1){prf(text_animals_don_t_shop);}
- else if(cur_player->nitems>=15){prfmsg(0x356);}
+ else if(cur_player->nitems>=15){prfmsg(854);}
  else if(cur_player->gold<5L){btuxmt(usrnum,text_marius_sorry_but_you);return 0;}
  else {add_my_pack_item(&item_table[63],0);cur_player->gold-=5L;prf(text_marius_thank_you_have_a);}
  outprf(usrnum);return 0;
@@ -750,7 +750,7 @@ int far _loadds give_gold_to_beggar(void)
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_donate) && margc==3) {
   if(sameas(margv[2],text_gold)) {
-   if(cur_player->stone>0) {prfmsg(0x309);outprf(usrnum);return 0;}
+   if(cur_player->stone>0) {prfmsg(777);outprf(usrnum);return 0;}
    if(cur_player->animal_timer>1) {prf(text_animals_don_t_need_this);outprf(usrnum);return 0;}
    if((amount=atol(margv[1]))>cur_player->gold || amount<=0L) {btuxmt(usrnum,text_begger_you_are_cruel_to);}
    else if((amount=atol(margv[1]))>200001L) {btuxmt(usrnum,text_begger_in_all);}
@@ -774,7 +774,7 @@ int far _loadds give_gold_to_late_beggar(void)
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_donate) && margc==3) {
   if(sameas(margv[2],text_gold)) {
-   if(cur_player->stone>0) {prfmsg(0x309);outprf(usrnum);return 0;}
+   if(cur_player->stone>0) {prfmsg(777);outprf(usrnum);return 0;}
    if(cur_player->animal_timer>1) {prf(text_animals_don_t_need_this);outprf(usrnum);return 0;}
    if((amount=atol(margv[1]))>cur_player->gold || amount<=0L) {btuxmt(usrnum,text_begger_you_are_cruel_to);}
    else if((amount=atol(margv[1]))>200001L) {btuxmt(usrnum,text_begger_in_all);}
@@ -796,7 +796,7 @@ int far _loadds buy_from_wandering_seller(void) {
  int room;room=cur_player->room;drop_room=&room_array[room];strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
  if(sameas(margv[1],text_ration)) {
- if(cur_player->stone>0){prfmsg(0x309);outprf(usrnum);return 0;}
+ if(cur_player->stone>0){prfmsg(777);outprf(usrnum);return 0;}
  else if(cur_player->animal_timer>1){prf(text_animals_don_t_shop);outprf(usrnum);return 0;}
  else if(cur_room->nitems>=6){btuxmt(usrnum,text_irlan_i_can_t_drop_food);}
  else if(cur_player->gold<5L){btuxmt(usrnum,text_irlan_sorry_but_you_can);}
@@ -814,7 +814,7 @@ int far _loadds buy_from_youth_390(void) {
  drop_room=&room_array[390];strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
  if(sameas(margv[1],text_beaker)) {
- if(cur_player->stone>0){prfmsg(0x309);outprf(usrnum);return 0;}
+ if(cur_player->stone>0){prfmsg(777);outprf(usrnum);return 0;}
  else if(cur_player->animal_timer>1){prf(text_animals_don_t_need_this);outprf(usrnum);return 0;}
  else if(cur_room->nitems>=6){btuxmt(usrnum,text_phalest_there_is_too);}
  else if(cur_player->gold<5000L){btuxmt(usrnum,text_phalest_sorry_but_you);}
@@ -831,12 +831,12 @@ int far _loadds enter_guarded_passage(void)
 {
  setmbk(text_msgs);
  if (sameas(margv[0], text_thantropolis)) {
-  if (cur_player->gate_state == 0) prfmsg(0x357);
+  if (cur_player->gate_state == 0) prfmsg(855);
   else {
-   enter_room(0x189, cur_player, text_appeared_in_a_clap_of);
+   enter_room(393, cur_player, text_appeared_in_a_clap_of);
    cur_player->key_room = 0;
    cur_player->gate_state = 2;
-   prfmsg(0x358);
+   prfmsg(856);
   }
   outprf(usrnum);
   return 0;
@@ -858,14 +858,14 @@ int far _loadds cure_lycanthropy_at_shrine(void)
    return 0;
   }
   if (cur_player->lycanthropy >= 1) {
-   prfmsg(0x112);
+   prfmsg(274);
    outprf(usrnum);
    cur_player->lycanthropy = 0;
    cur_player->change_timer = 60;
    cur_player->animal_timer = 0;
    return 0;
   }
-  prfmsg(0x359);
+  prfmsg(857);
   outprf(usrnum);
   return 0;
  }
@@ -895,12 +895,12 @@ void far _loadds use_key(void)
  tell_room_possessive(text_rubbing_a_small_disk);
  if (cur_player->key_room == 0) {
   cur_player->key_room = cur_player->room;
-  prfmsg(0x35a);
+  prfmsg(858);
   outprf(usrnum);
  } else {
   cur_player->combat_state = 0;
   enter_room(cur_player->key_room, cur_player, text_appeared_in_a_clap_of);
-  prfmsg(0x70);
+  prfmsg(112);
   outprf(usrnum);
   remove_my_pack_item(found_item_idx);
   cur_player->key_room = 0;
@@ -937,7 +937,7 @@ void far _loadds use_wand(void)
   target_player->hit_points-=roll*cur_player->level;
   if(target_player->hit_points<=0) {
    cur_player->experience+=target_player->experience;
-   prfmsg(0x11d,target_player->shown_name);
+   prfmsg(285,target_player->shown_name);
    if(target_player->alignment>0 && target_player->alignment<6){cur_player->good_kills++;criminal_alignment_slide();}
    target_player->gold=0L;
    outprf(usrnum);other_player_dies();
@@ -957,7 +957,7 @@ void far _loadds use_wand(void)
    remove_monster_here(found_monster_idx);
    if(cur_room->nitems<6)add_room_item(drop_room,&item_table[112]);
   } else cur_player->combat_state=cur_monster->number+2;
- } else {prfmsg(0x35b);outprf(usrnum);}
+ } else {prfmsg(859);outprf(usrnum);}
 }
 
 /* Use rod.
@@ -1018,7 +1018,7 @@ void far _loadds use_baton(void)
     target_player->hit_points-=roll*cur_player->level;
     if(target_player->hit_points<=0) {
      cur_player->experience+=target_player->experience;
-     prfmsg(0x11d,target_player->shown_name);
+     prfmsg(285,target_player->shown_name);
      if(target_player->alignment>0 && target_player->alignment<6) {cur_player->good_kills++;criminal_alignment_slide();}
      target_player->gold=0L;
      outprf(usrnum);other_player_dies();
@@ -1040,7 +1040,7 @@ void far _loadds use_baton(void)
     remove_monster_here(found_monster_idx);
     if(cur_room->nitems<6) add_room_item(drop_room,&item_table[112]);
    } else cur_player->combat_state=cur_monster->number+2;
-  } else {prfmsg(0x35b);outprf(usrnum);}
+  } else {prfmsg(859);outprf(usrnum);}
  }
 }
 
@@ -1102,7 +1102,7 @@ void far _loadds use_branch(void)
     target_player->hit_points-=roll+cur_player->level;
     if(target_player->hit_points<=0) {
      cur_player->experience+=target_player->experience;
-     prfmsg(0x11d,target_player->shown_name);
+     prfmsg(285,target_player->shown_name);
      if(target_player->alignment>0 && target_player->alignment<6) {cur_player->good_kills++;criminal_alignment_slide();}
      target_player->gold=0L;
      outprf(usrnum);other_player_dies();
@@ -1124,7 +1124,7 @@ void far _loadds use_branch(void)
     remove_monster_here(found_monster_idx);
     if(cur_room->nitems<6) add_room_item(drop_room,&item_table[112]);
    } else cur_player->combat_state=cur_monster->number+2;
-  } else {prfmsg(0x35b);outprf(usrnum);}
+  } else {prfmsg(859);outprf(usrnum);}
  }
 }
 
@@ -1137,29 +1137,29 @@ void far _loadds toss_command(void)
 {
  strip_articles();setmbk(text_msgs);
  if(margc>=2 && (cur_item=find_item_in_my_pack(margv[1]))!=NULL) {
-  if(cur_item==&item_table[25]) {if(cur_player->ring_count>=1 && cur_player->brass_rings>=1) prfmsg(0x30e);else prf(text_how_can_you_do_that);outprf(usrnum);}
-  if(cur_item==&item_table[26]) {if(cur_player->ring_count>=1 && cur_player->glass_rings>=1) prfmsg(0x30e);else prf(text_how_can_you_do_that);outprf(usrnum);}
-  if(cur_item==&item_table[32]) {if(cur_player->ring_count>=1 && cur_player->crystal_rings>=1) prfmsg(0x30e);else prf(text_how_can_you_do_that);outprf(usrnum);}
-  if(cur_item==&item_table[33]) {if(cur_player->ring_count>=1 && cur_player->jade_rings>=1) prfmsg(0x30e);else prf(text_how_can_you_do_that);outprf(usrnum);}
-  if(cur_item==&item_table[43]) {if(cur_player->ring_count>=1 && cur_player->platinum_rings>=1) prfmsg(0x30e);else prf(text_how_can_you_do_that);outprf(usrnum);}
-  if(cur_item==&item_table[61]) {if(cur_player->ring_count>=1 && cur_player->iron_rings>=1) prfmsg(0x30e);else prf(text_how_can_you_do_that);outprf(usrnum);}
-  if(cur_item==&item_table[69]) {if(cur_player->ring_count>=1 && cur_player->gold_rings>=1) prfmsg(0x30e);else prf(text_how_can_you_do_that);outprf(usrnum);}
-  if(cur_item==&item_table[70]) {if(cur_player->ring_count>=1 && cur_player->silver_rings>=1) prfmsg(0x30e);else prf(text_how_can_you_do_that);outprf(usrnum);}
+  if(cur_item==&item_table[25]) {if(cur_player->ring_count>=1 && cur_player->brass_rings>=1) prfmsg(782);else prf(text_how_can_you_do_that);outprf(usrnum);}
+  if(cur_item==&item_table[26]) {if(cur_player->ring_count>=1 && cur_player->glass_rings>=1) prfmsg(782);else prf(text_how_can_you_do_that);outprf(usrnum);}
+  if(cur_item==&item_table[32]) {if(cur_player->ring_count>=1 && cur_player->crystal_rings>=1) prfmsg(782);else prf(text_how_can_you_do_that);outprf(usrnum);}
+  if(cur_item==&item_table[33]) {if(cur_player->ring_count>=1 && cur_player->jade_rings>=1) prfmsg(782);else prf(text_how_can_you_do_that);outprf(usrnum);}
+  if(cur_item==&item_table[43]) {if(cur_player->ring_count>=1 && cur_player->platinum_rings>=1) prfmsg(782);else prf(text_how_can_you_do_that);outprf(usrnum);}
+  if(cur_item==&item_table[61]) {if(cur_player->ring_count>=1 && cur_player->iron_rings>=1) prfmsg(782);else prf(text_how_can_you_do_that);outprf(usrnum);}
+  if(cur_item==&item_table[69]) {if(cur_player->ring_count>=1 && cur_player->gold_rings>=1) prfmsg(782);else prf(text_how_can_you_do_that);outprf(usrnum);}
+  if(cur_item==&item_table[70]) {if(cur_player->ring_count>=1 && cur_player->silver_rings>=1) prfmsg(782);else prf(text_how_can_you_do_that);outprf(usrnum);}
   if(((cur_item->flags&0x20) || (cur_item->flags&0x100)) && cur_player->armour>1) {
-   if(cur_item==&item_table[15] && cur_player->armour==2) prfmsg(0x30e);
-   else if(cur_item==&item_table[16] && cur_player->armour==3) prfmsg(0x30e);
-   else if(cur_item==&item_table[17] && cur_player->armour==4) prfmsg(0x30e);
-   else if(cur_item==&item_table[18] && cur_player->armour==5) prfmsg(0x30e);
-   else if(cur_item==&item_table[19] && cur_player->armour==6) prfmsg(0x30e);
-   else if(cur_item==&item_table[20] && cur_player->armour==7) prfmsg(0x30e);
-   else if(cur_item==&item_table[40] && cur_player->armour==8) prfmsg(0x30e);
-   else if(cur_item==&item_table[74] && cur_player->armour==9) prfmsg(0x30e);
-   else if(cur_item==&item_table[41] && cur_player->armour==10) prfmsg(0x30e);
-   else if(cur_item==&item_table[42] && cur_player->armour==11) prfmsg(0x30e);
-   else if(cur_item==&item_table[58] && cur_player->armour==12) prfmsg(0x30e);
-   else if(cur_item==&item_table[21] && cur_player->shield==1) prfmsg(0x30e);
-   else if(cur_item==&item_table[59] && cur_player->shield==2) prfmsg(0x30e);
-   else if(cur_item==&item_table[60] && cur_player->shield==3) prfmsg(0x30e);
+   if(cur_item==&item_table[15] && cur_player->armour==2) prfmsg(782);
+   else if(cur_item==&item_table[16] && cur_player->armour==3) prfmsg(782);
+   else if(cur_item==&item_table[17] && cur_player->armour==4) prfmsg(782);
+   else if(cur_item==&item_table[18] && cur_player->armour==5) prfmsg(782);
+   else if(cur_item==&item_table[19] && cur_player->armour==6) prfmsg(782);
+   else if(cur_item==&item_table[20] && cur_player->armour==7) prfmsg(782);
+   else if(cur_item==&item_table[40] && cur_player->armour==8) prfmsg(782);
+   else if(cur_item==&item_table[74] && cur_player->armour==9) prfmsg(782);
+   else if(cur_item==&item_table[41] && cur_player->armour==10) prfmsg(782);
+   else if(cur_item==&item_table[42] && cur_player->armour==11) prfmsg(782);
+   else if(cur_item==&item_table[58] && cur_player->armour==12) prfmsg(782);
+   else if(cur_item==&item_table[21] && cur_player->shield==1) prfmsg(782);
+   else if(cur_item==&item_table[59] && cur_player->shield==2) prfmsg(782);
+   else if(cur_item==&item_table[60] && cur_player->shield==3) prfmsg(782);
    else prf(text_how_can_you_do_that);outprf(usrnum);
   } else if((cur_item->flags&0x10) && cur_player->weapon>0) {
    if((cur_item==&item_table[4] && cur_player->weapon==8) ||
@@ -1191,7 +1191,7 @@ void far _loadds toss_command(void)
       (cur_item==&item_table[56] && cur_player->weapon==27) ||
       (cur_item==&item_table[71] && cur_player->weapon==29) ||
       (cur_item==&item_table[72] && cur_player->weapon==30) ||
-      (cur_item==&item_table[73] && cur_player->weapon==31)) prfmsg(0x30d);
+      (cur_item==&item_table[73] && cur_player->weapon==31)) prfmsg(781);
    else prf(text_how_can_you_do_that);outprf(usrnum);
   }
   remove_my_pack_item(found_item_idx);
@@ -1204,8 +1204,8 @@ void far _loadds toss_command(void)
   if(cur_item==&item_table[102]) cur_player->baton_charges=0;
   if(cur_item==&item_table[103]) cur_player->stick_charges=0;
   if(cur_item==&item_table[104]) cur_player->branch_charges=0;
-  prfmsg(0x125,cur_item->name);
- } else prfmsg(0x126);
+  prfmsg(293,cur_item->name);
+ } else prfmsg(294);
  outprf(usrnum);
 }
 
@@ -1225,7 +1225,7 @@ void far _loadds set_age_group(void)
  if(cur_player->age>=25000) {
   cur_player->age_group=6;
   if(cur_player->age<threshold) return;
-  prfmsg(0x83); outprf(usrnum); current_player_to_ghost();
+  prfmsg(131); outprf(usrnum); current_player_to_ghost();
   return;
  }
  cur_player->age_group=1;
@@ -1299,7 +1299,7 @@ int far _loadds bank_room_54(void)
             prf(text_paulus_deposit_how_much);
             outprf(usrnum);
         } else {
-            prfmsg(0x115);
+            prfmsg(277);
             outprf(usrnum);
             cur_player->bank += amount;
             cur_player->gold -= amount;
@@ -1319,7 +1319,7 @@ registration_disabled:
             outprf(usrnum);
             goto handled; /* (sic) BC shares the earlier return. */
         }
-        prfmsg(0x115);
+        prfmsg(277);
         outprf(usrnum);
         cur_player->bank -= amount;
         cur_player->gold += amount;
@@ -1352,7 +1352,7 @@ int far _loadds bank_room_189(void)
             prf(text_marcellus_deposit_how);
             outprf(usrnum);
         } else {
-            prfmsg(0x116);
+            prfmsg(278);
             outprf(usrnum);
             cur_player->bank += amount;
             cur_player->gold -= amount;
@@ -1372,7 +1372,7 @@ registration_disabled:
             outprf(usrnum);
             goto handled; /* (sic) BC shares the earlier return. */
         }
-        prfmsg(0x116);
+        prfmsg(278);
         outprf(usrnum);
         cur_player->bank -= amount;
         cur_player->gold += amount;
@@ -1546,9 +1546,9 @@ void far _loadds sysop_move_to_room(void)
  cur_player->combat_state=0;
  enter_room(target,cur_player,text_appeared_in_a_clap_of);
  setmbk(text_msgs);
- prfmsg(0x16a);
+ prfmsg(362);
  outprf(usrnum);
- prfmsg(0x71);
+ prfmsg(113);
  send_to_room(previous);
 }
 
@@ -1564,10 +1564,10 @@ void far _loadds sysop_move_to_player(void)
  tell_room_possessive(text_concentrating);
  cur_player->combat_state=0;
  setmbk(text_msgs);
- prfmsg(0x71);
+ prfmsg(113);
  send_to_room(previous);
  enter_room(target,cur_player,text_appeared_in_a_clap_of);
- prfmsg(0x16a);
+ prfmsg(362);
  outprf(usrnum);
 }
 
@@ -1601,7 +1601,7 @@ void far _loadds sysop_create_monster(void)
  tell_room_possessive(text_summoning);
  add_room_monster(drop_room,&monster_table[target]);
  setmbk(text_msgs);
- prfmsg(0x80,monster_table[target].name);
+ prfmsg(128,monster_table[target].name);
  outprf(usrnum);
 }
 
@@ -1615,24 +1615,24 @@ void far _loadds advance_magic_user(void)
  int magic;
  register int health;
  health=random_in_range(2,7);magic=random_in_range(1,5);
- if((cur_player->race==2 || cur_player->race==3 || cur_player->race==7) && cur_player->level>=7) {prfmsg(0x392);outprf(usrnum);}
+ if((cur_player->race==2 || cur_player->race==3 || cur_player->race==7) && cur_player->level>=7) {prfmsg(914);outprf(usrnum);}
  else {
  cur_player->spells[0]=0L;cur_player->spells[1]=0L;cur_player->spells[2]=0L;
- prfmsg(0x114,cur_player->name);outprf(usrnum);
+ prfmsg(276,cur_player->name);outprf(usrnum);
  if(cur_player->level==1) {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;}
- else if(cur_player->level==2) {prfmsg(0x113);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;}
+ else if(cur_player->level==2) {prfmsg(275);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;}
  else if(cur_player->level==3) {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;}
- else if(cur_player->level==4) {prfmsg(0x113);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;}
+ else if(cur_player->level==4) {prfmsg(275);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;}
  else if(cur_player->level==5) {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;}
- else if(cur_player->level==6) {prfmsg(0x113);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;}
+ else if(cur_player->level==6) {prfmsg(275);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;}
  else if(cur_player->level==7) {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;}
- else if(cur_player->level==8) {prfmsg(0x113);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;}
+ else if(cur_player->level==8) {prfmsg(275);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;}
  else if(cur_player->level==9) {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;}
- else if(cur_player->level==10) {prfmsg(0x113);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;cur_player->spells[0]|=256L;cur_player->spells[2]|=1024L;}
+ else if(cur_player->level==10) {prfmsg(275);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;cur_player->spells[0]|=256L;cur_player->spells[2]|=1024L;}
  else if(cur_player->level==11) {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;cur_player->spells[0]|=256L;cur_player->spells[2]|=1024L;}
- else if(cur_player->level==12) {prfmsg(0x113);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;cur_player->spells[0]|=256L;cur_player->spells[2]|=1024L;cur_player->spells[2]|=512L;cur_player->spells[1]|=1024L;}
+ else if(cur_player->level==12) {prfmsg(275);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;cur_player->spells[0]|=256L;cur_player->spells[2]|=1024L;cur_player->spells[2]|=512L;cur_player->spells[1]|=1024L;}
  else if(cur_player->level==13) {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;cur_player->spells[0]|=256L;cur_player->spells[2]|=1024L;cur_player->spells[2]|=512L;cur_player->spells[1]|=1024L;}
- else if(cur_player->level==14) {prfmsg(0x113);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;cur_player->spells[0]|=256L;cur_player->spells[2]|=1024L;cur_player->spells[2]|=512L;cur_player->spells[1]|=1024L;cur_player->spells[0]|=2048L;cur_player->spells[0]|=4096L;}
+ else if(cur_player->level==14) {prfmsg(275);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;cur_player->spells[0]|=256L;cur_player->spells[2]|=1024L;cur_player->spells[2]|=512L;cur_player->spells[1]|=1024L;cur_player->spells[0]|=2048L;cur_player->spells[0]|=4096L;}
  else {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;cur_player->spells[1]|=64L;cur_player->spells[2]|=128L;cur_player->spells[0]|=256L;cur_player->spells[2]|=1024L;cur_player->spells[2]|=512L;cur_player->spells[1]|=1024L;cur_player->spells[0]|=2048L;cur_player->spells[0]|=4096L;}
  cur_player->level++;
  cur_player->hit_base+=health;cur_player->hit_max+=health;cur_player->spell_max+=magic;
@@ -1652,13 +1652,13 @@ void far _loadds advance_fighter_magic_user(void)
  register int health;
  health=random_in_range(2,11);magic=random_in_range(1,5);
  cur_player->spells[0]=0L;cur_player->spells[1]=0L;cur_player->spells[2]=0L;
- prfmsg(0x114,cur_player->name);outprf(usrnum);
+ prfmsg(276,cur_player->name);outprf(usrnum);
  if(cur_player->level==1) {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;}
- else if(cur_player->level==2) {prfmsg(0x113);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;}
+ else if(cur_player->level==2) {prfmsg(275);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;}
  else if(cur_player->level==3) {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;}
- else if(cur_player->level==4) {prfmsg(0x113);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;}
+ else if(cur_player->level==4) {prfmsg(275);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;}
  else if(cur_player->level==5) {cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;}
- else if(cur_player->level==6) {prfmsg(0x113);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;}
+ else if(cur_player->level==6) {prfmsg(275);outprf(usrnum);cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;}
  else if(cur_player->level==7){cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;}
  else if(cur_player->level==8){cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;}
  else if(cur_player->level==9){cur_player->spells[0]|=4L;cur_player->spells[2]|=8L;cur_player->spells[1]|=16L;cur_player->spells[1]|=32L;cur_player->spells[0]|=64L;cur_player->spells[1]|=128L;cur_player->spells[1]|=256L;cur_player->spells[0]|=512L;}
@@ -1684,9 +1684,9 @@ void far _loadds advance_martial_class(void)
  b=random_in_range(2,8);
  c=random_in_range(2,11);
  if(cur_player->class_num==3 && cur_player->race==6 && cur_player->level>=8) {
-  prfmsg(0x392); outprf(usrnum);
+  prfmsg(914); outprf(usrnum);
  } else {
-  prfmsg(0x114,cur_player->name); outprf(usrnum);
+  prfmsg(276,cur_player->name); outprf(usrnum);
   cur_player->level++;
   if(cur_player->class_num==3) { cur_player->hit_base+=b; cur_player->hit_max+=b; }
   if(cur_player->class_num==5) { cur_player->hit_base+=c; cur_player->hit_max+=c; }
@@ -1704,16 +1704,16 @@ void far _loadds advance_cleric(void)
 {
  int b; register int a;
  a=random_in_range(2,9); b=random_in_range(1,5);
- if ((cur_player->race==3 || cur_player->race==4 || cur_player->race==6 || cur_player->race==7) && cur_player->level>=7) { prfmsg(0x392); outprf(usrnum); }
+ if ((cur_player->race==3 || cur_player->race==4 || cur_player->race==6 || cur_player->race==7) && cur_player->level>=7) { prfmsg(914); outprf(usrnum); }
  else {
  cur_player->spells[0]=0; cur_player->spells[1]=0; cur_player->spells[2]=0;
- prfmsg(0x114,cur_player->name); outprf(usrnum);
+ prfmsg(276,cur_player->name); outprf(usrnum);
  if(cur_player->level==1) {
  cur_player->spells[2]|=1L;
  cur_player->spells[0]|=2L;
  }
  else if(cur_player->level==2) {
- prfmsg(0x113); outprf(usrnum);
+ prfmsg(275); outprf(usrnum);
  cur_player->spells[2]|=1L;
  cur_player->spells[0]|=2L;
  cur_player->spells[0]|=1L;
@@ -1726,7 +1726,7 @@ void far _loadds advance_cleric(void)
  cur_player->spells[2]|=2L;
  }
  else if(cur_player->level==4) {
- prfmsg(0x113); outprf(usrnum);
+ prfmsg(275); outprf(usrnum);
  cur_player->spells[2]|=1L;
  cur_player->spells[0]|=2L;
  cur_player->spells[0]|=1L;
@@ -1743,7 +1743,7 @@ void far _loadds advance_cleric(void)
  cur_player->spells[1]|=1L;
  }
  else if(cur_player->level==6) {
- prfmsg(0x113); outprf(usrnum);
+ prfmsg(275); outprf(usrnum);
  cur_player->spells[2]|=1L;
  cur_player->spells[0]|=2L;
  cur_player->spells[0]|=1L;
@@ -1764,7 +1764,7 @@ void far _loadds advance_cleric(void)
  cur_player->spells[0]|=8L;
  }
  else if(cur_player->level==8) {
- prfmsg(0x113); outprf(usrnum);
+ prfmsg(275); outprf(usrnum);
  cur_player->spells[2]|=1L;
  cur_player->spells[0]|=2L;
  cur_player->spells[0]|=1L;
@@ -1789,7 +1789,7 @@ void far _loadds advance_cleric(void)
  cur_player->spells[1]|=2L;
  }
  else if(cur_player->level==10) {
- prfmsg(0x113); outprf(usrnum);
+ prfmsg(275); outprf(usrnum);
  cur_player->spells[2]|=1L;
  cur_player->spells[0]|=2L;
  cur_player->spells[0]|=1L;
@@ -1818,7 +1818,7 @@ void far _loadds advance_cleric(void)
  cur_player->spells[2]|=16L;
  }
  else if(cur_player->level==12) {
- prfmsg(0x113); outprf(usrnum);
+ prfmsg(275); outprf(usrnum);
  cur_player->spells[2]|=1L;
  cur_player->spells[0]|=2L;
  cur_player->spells[0]|=1L;
@@ -1850,7 +1850,7 @@ void far _loadds advance_cleric(void)
  cur_player->spells[2]|=32L;
  cur_player->spells[2]|=64L;
  }
- else { if(cur_player->level==14) { prfmsg(0x113); outprf(usrnum); }  cur_player->spells[2]|=1L;
+ else { if(cur_player->level==14) { prfmsg(275); outprf(usrnum); }  cur_player->spells[2]|=1L;
  cur_player->spells[0]|=2L;
  cur_player->spells[0]|=1L;
  cur_player->spells[2]|=2L;
@@ -1892,18 +1892,18 @@ void far _loadds advance_fighter_cleric(void)
  cur_player->spells[0]=0;
  cur_player->spells[1]=0;
  cur_player->spells[2]=0;
- prfmsg(0x114,cur_player->name); outprf(usrnum);
+ prfmsg(276,cur_player->name); outprf(usrnum);
  if(cur_player->level==1) {
   cur_player->spells[2]|=1L; cur_player->spells[0]|=2L;
  } else if(cur_player->level==2) {
-  prfmsg(0x113); outprf(usrnum);
+  prfmsg(275); outprf(usrnum);
   cur_player->spells[2]|=1L; cur_player->spells[0]|=2L;
   cur_player->spells[0]|=1L; cur_player->spells[2]|=2L;
  } else if(cur_player->level==3) {
   cur_player->spells[2]|=1L; cur_player->spells[0]|=2L;
   cur_player->spells[0]|=1L; cur_player->spells[2]|=2L;
  } else if(cur_player->level==4) {
-  prfmsg(0x113); outprf(usrnum);
+  prfmsg(275); outprf(usrnum);
   cur_player->spells[2]|=1L; cur_player->spells[0]|=2L;
   cur_player->spells[0]|=1L; cur_player->spells[2]|=2L;
   cur_player->spells[1]|=4L; cur_player->spells[1]|=1L;
@@ -1912,7 +1912,7 @@ void far _loadds advance_fighter_cleric(void)
   cur_player->spells[0]|=1L; cur_player->spells[2]|=2L;
   cur_player->spells[1]|=4L; cur_player->spells[1]|=1L;
  } else if(cur_player->level==6) {
-  prfmsg(0x113); outprf(usrnum);
+  prfmsg(275); outprf(usrnum);
   cur_player->spells[2]|=1L; cur_player->spells[0]|=2L;
   cur_player->spells[0]|=1L; cur_player->spells[2]|=2L;
   cur_player->spells[1]|=4L; cur_player->spells[1]|=1L;

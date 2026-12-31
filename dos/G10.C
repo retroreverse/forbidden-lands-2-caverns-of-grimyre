@@ -281,7 +281,7 @@ void far _loadds rub_command(void)
     strip_articles();
     setmbk(text_msgs);
     if (margc == 1) {
-        prfmsg(0x384);
+        prfmsg(900);
         outprf(usrnum);
         return;
     }
@@ -290,12 +290,12 @@ void far _loadds rub_command(void)
         return;
     }
     if (cur_player->stone > 0) {
-        prfmsg(0x309);
+        prfmsg(777);
         outprf(usrnum);
         return;
     }
     if (cur_player->dead > 0) {
-        prfmsg(0x308);
+        prfmsg(776);
         outprf(usrnum);
         return;
     }
@@ -313,7 +313,7 @@ void far _loadds rub_command(void)
         cur_item->routine();
         return;
     }
-    prfmsg(0x383);
+    prfmsg(899);
     outprf(usrnum);
 }
 
@@ -329,17 +329,17 @@ void far _loadds point_command(void)
 {
     setmbk(text_msgs);
     if (margc == 1) {
-        prfmsg(0x384);
+        prfmsg(900);
         outprf(usrnum);
         return;
     }
     if (cur_player->stone > 0) {
-        prfmsg(0x309);
+        prfmsg(777);
         outprf(usrnum);
         return;
     }
     if (cur_player->dead > 0) {
-        prfmsg(0x308);
+        prfmsg(776);
         outprf(usrnum);
         return;
     }
@@ -356,7 +356,7 @@ void far _loadds point_command(void)
         cur_item->routine();
         return;
     }
-    prfmsg(0x383);
+    prfmsg(899);
     outprf(usrnum);
 }
 
@@ -373,17 +373,17 @@ void far _loadds drink_command(void)
     strip_articles();
     setmbk(text_msgs);
     if (margc == 1) {
-        prfmsg(0x35e);
+        prfmsg(862);
         outprf(usrnum);
         return;
     }
     if (cur_player->stone > 0) {
-        prfmsg(0x309);
+        prfmsg(777);
         outprf(usrnum);
         return;
     }
     if (cur_player->dead > 0) {
-        prfmsg(0x308);
+        prfmsg(776);
         outprf(usrnum);
         return;
     }
@@ -400,7 +400,7 @@ void far _loadds drink_command(void)
         cur_item->routine();
         return;
     }
-    prfmsg(0x383);
+    prfmsg(899);
     outprf(usrnum);
 }
 
@@ -417,17 +417,17 @@ void far _loadds eat_command(void)
     strip_articles();
     setmbk(text_msgs);
     if (margc == 1) {
-        prfmsg(0x35e);
+        prfmsg(862);
         outprf(usrnum);
         return;
     }
     if (cur_player->stone > 0) {
-        prfmsg(0x309);
+        prfmsg(777);
         outprf(usrnum);
         return;
     }
     if (cur_player->dead > 0) {
-        prfmsg(0x308);
+        prfmsg(776);
         outprf(usrnum);
         return;
     }
@@ -444,7 +444,7 @@ void far _loadds eat_command(void)
         cur_item->routine();
         return;
     }
-    prfmsg(0x383);
+    prfmsg(899);
     outprf(usrnum);
 }
 
@@ -469,14 +469,14 @@ void far _loadds potion_heal(void)
 {
     setmbk(text_msgs);
     if (cur_player->food <= 0) {
-        prfmsg(0x23f);
+        prfmsg(575);
     } else if (cur_player->diseased > 0) {
-        prfmsg(0x385);
+        prfmsg(901);
     } else {
         if (cur_player->hit_points < cur_player->hit_max) {
             cur_player->hit_points = cur_player->hit_max;
         }
-        prfmsg(0x117);
+        prfmsg(279);
     }
     outprf(usrnum);
     remove_my_pack_item(found_item_idx);
@@ -492,7 +492,7 @@ void far _loadds potion_cure_disease(void)
         cur_player->diseased = 0;
         prf(text_you_are_cured_2);
     } else {
-        prfmsg(0x117);
+        prfmsg(279);
     }
     outprf(usrnum);
     remove_my_pack_item(found_item_idx);
@@ -691,7 +691,7 @@ void far _loadds choose_character_name(int flag)
         strcpy(cur_player->shown_name, input);
         strcpy(cur_player->name, cur_player->shown_name);
         if (flag == 0) {
-            prfmsg(usrptr->substt = 0x92, cur_player->name);
+            prfmsg(usrptr->substt = 146, cur_player->name);
         }
     }
 }
@@ -737,9 +737,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -753,9 +753,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -769,9 +769,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -785,9 +785,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -801,9 +801,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -817,9 +817,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -833,9 +833,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -849,9 +849,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -865,9 +865,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -881,9 +881,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -897,9 +897,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -913,9 +913,9 @@ void far _loadds random_monster_attack(void)
         if (spawn_room->nmons < 6) {
             add_room_monster(spawn_room, &monster_table[mon]);
             enter_room_quietly(cur_player->room, cur_player);
-            prfmsg(0x22a, monster_table[mon].name);
+            prfmsg(554, monster_table[mon].name);
             outprf(usrnum);
-            prfmsg(0x22b, monster_table[mon].name);
+            prfmsg(555, monster_table[mon].name);
             send_to_room(cur_player->room);
             if (spawn_room->nmons == 1) {
                 cur_player->combat_state = 1;
@@ -955,16 +955,16 @@ int far _loadds name_is_valid(void)
     setmbk(text_msgs);
     rstrin();
     if (inplen < 3) {
-        prfmsg(0xc7);
+        prfmsg(199);
         return 0;
     }
     if (!isalpha(input[0])) {
-        prfmsg(0xc6);
+        prfmsg(198);
         return 0;
     }
     for (p = input; *p != '\0'; p++) {
         if (!isalnum(*p) && *p != ' ') {
-            prfmsg(0xc6);
+            prfmsg(198);
             return 0;
         }
     }
@@ -985,7 +985,7 @@ int far _loadds input_is_one_word(void)
     for (p = input; isalpha(*p); p++)
         ;
     if (*p != '\0') {
-        prfmsg(0x127);
+        prfmsg(295);
         return 0;
     }
     return 1;

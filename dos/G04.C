@@ -549,17 +549,17 @@ void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter
  if (cur_player->room < 2)
   cur_player->area = 11;
 
- if (cur_player->dead == 1) { prfmsg(0x238); outprf(usrnum); }
- else if (cur_player->stone > 0) { prfmsg(0x239); outprf(usrnum); }
- else if (cur_player->stun_timer > 0) { prfmsg(0xeb); outprf(usrnum); }
- else if (cur_player->web_timer > 0) { prfmsg(0xf3); outprf(usrnum); }
- else if (cur_player->sleep_timer > 0) { prfmsg(0xed); outprf(usrnum); }
- else if (dest == -1) { prfmsg(0x23a); outprf(usrnum); }
+ if (cur_player->dead == 1) { prfmsg(568); outprf(usrnum); }
+ else if (cur_player->stone > 0) { prfmsg(569); outprf(usrnum); }
+ else if (cur_player->stun_timer > 0) { prfmsg(235); outprf(usrnum); }
+ else if (cur_player->web_timer > 0) { prfmsg(243); outprf(usrnum); }
+ else if (cur_player->sleep_timer > 0) { prfmsg(237); outprf(usrnum); }
+ else if (dest == -1) { prfmsg(570); outprf(usrnum); }
  else if (dest == 1) {
-  if (haskey(syskey) && cur_player->class_num == 6) { prfmsg(0x237); outprf(usrnum); }
+  if (haskey(syskey) && cur_player->class_num == 6) { prfmsg(567); outprf(usrnum); }
   else if (cur_player->gold_rings > 0) { prf(text_your_ring_glows_and_a); outprf(usrnum); }
   else {
-   prfmsg(0x164); outprf(usrnum);
+   prfmsg(356); outprf(usrnum);
    if (cur_player->level == 1) { current_player_to_ghost(); }
    else { cur_player->hit_points = 0; current_player_dies(cur_player); }
   }
@@ -568,26 +568,26 @@ void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter
   prf(text_sorry_but_only); outprf(usrnum);
  }
  else if (dest > 0x1f8 || dest < -1 || dest == 0) {
-  if (cur_player->room == 0x97) { player_leaves_room(cur_player, msg_leave); enter_room(0x98, cur_player, msg_enter); }
-  else if (cur_player->room == 0x98) { player_leaves_room(cur_player, msg_leave); enter_room(0x97, cur_player, msg_enter); }
-  else if (cur_player->room == 0xb8) { player_leaves_room(cur_player, msg_leave); enter_room(0xb5, cur_player, msg_enter); }
-  else if (cur_player->room == 0xb5) { player_leaves_room(cur_player, msg_leave); enter_room(0xb8, cur_player, msg_enter); }
-  else if (cur_player->room == 0xd4) { player_leaves_room(cur_player, msg_leave); enter_room(0xd7, cur_player, msg_enter); }
-  else if (cur_player->room == 0xd7) { player_leaves_room(cur_player, msg_leave); enter_room(0xd4, cur_player, msg_enter); }
-  else if (cur_player->room == 0x182) { player_leaves_room(cur_player, msg_leave); enter_room(0x11b, cur_player, msg_enter); }
-  else if (cur_player->room == 0x11b) { player_leaves_room(cur_player, msg_leave); enter_room(0x182, cur_player, msg_enter); }
-  else if (cur_player->room == 0x150) { player_leaves_room(cur_player, msg_leave); enter_room(0x151, cur_player, msg_enter); }
-  else if (cur_player->room == 0x151) { player_leaves_room(cur_player, msg_leave); enter_room(0x150, cur_player, msg_enter); }
-  else if (cur_player->room == 0x1f3) { player_leaves_room(cur_player, msg_leave); enter_room(3, cur_player, msg_enter); }
+  if (cur_player->room == 151) { player_leaves_room(cur_player, msg_leave); enter_room(152, cur_player, msg_enter); }
+  else if (cur_player->room == 152) { player_leaves_room(cur_player, msg_leave); enter_room(151, cur_player, msg_enter); }
+  else if (cur_player->room == 184) { player_leaves_room(cur_player, msg_leave); enter_room(181, cur_player, msg_enter); }
+  else if (cur_player->room == 181) { player_leaves_room(cur_player, msg_leave); enter_room(184, cur_player, msg_enter); }
+  else if (cur_player->room == 212) { player_leaves_room(cur_player, msg_leave); enter_room(215, cur_player, msg_enter); }
+  else if (cur_player->room == 215) { player_leaves_room(cur_player, msg_leave); enter_room(212, cur_player, msg_enter); }
+  else if (cur_player->room == 386) { player_leaves_room(cur_player, msg_leave); enter_room(283, cur_player, msg_enter); }
+  else if (cur_player->room == 283) { player_leaves_room(cur_player, msg_leave); enter_room(386, cur_player, msg_enter); }
+  else if (cur_player->room == 336) { player_leaves_room(cur_player, msg_leave); enter_room(337, cur_player, msg_enter); }
+  else if (cur_player->room == 337) { player_leaves_room(cur_player, msg_leave); enter_room(336, cur_player, msg_enter); }
+  else if (cur_player->room == 499) { player_leaves_room(cur_player, msg_leave); enter_room(3, cur_player, msg_enter); }
   else if (cur_player->room < 0x182 || cur_player->room > 0x1f3) { player_leaves_room(cur_player, msg_leave); enter_room(0x1c, cur_player, msg_enter); }
-  else { player_leaves_room(cur_player, msg_leave); enter_room(0x182, cur_player, msg_enter); }
+  else { player_leaves_room(cur_player, msg_leave); enter_room(386, cur_player, msg_enter); }
  }
- else if (dest == 0xdb) {
-  if (haskey(syskey) && cur_player->class_num == 6) { prfmsg(0x237); outprf(usrnum); }
-  else if (cur_player->gold_rings > 0) { prfmsg(0x232); outprf(usrnum); cur_player->room = 0x4b; }
+ else if (dest == 219) {
+  if (haskey(syskey) && cur_player->class_num == 6) { prfmsg(567); outprf(usrnum); }
+  else if (cur_player->gold_rings > 0) { prfmsg(562); outprf(usrnum); cur_player->room = 75; }
   else {
-   prfmsg(0x164); outprf(usrnum);
-   if (cur_player->level == 1) { current_player_to_ghost(); cur_player->room = 0x4b; }
+   prfmsg(356); outprf(usrnum);
+   if (cur_player->level == 1) { current_player_to_ghost(); cur_player->room = 75; }
    else { cur_player->hit_points = 0; current_player_dies(cur_player); }
   }
  }
@@ -599,7 +599,7 @@ void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter
  else if (dest == 0x1f5 && (cur_player->alignment == 1 || cur_player->alignment == 3 || cur_player->alignment == 5) && !haskey(syskey)) {
   prf(text_an_image_of_xyntrix); outprf(usrnum);
  }
- else if (dest == 0x1c) {
+ else if (dest == 28) {
   cur_player->combat_state = 0;
   cur_player->target_monster = -1;
   player_leaves_room(cur_player, msg_leave);
@@ -607,23 +607,23 @@ void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter
   set_age_group();
  }
  else if ((dest == 0xe9 || dest == 0xf3 || dest == 0xfa) && cur_player->silver_rings == 0) {
-  prfmsg(0x236); outprf(usrnum);
+  prfmsg(566); outprf(usrnum);
  }
  else if (cur_player->action_count > 0) {
-  prfmsg(0x224); outprf(usrnum);
+  prfmsg(548); outprf(usrnum);
  }
  else if (room_array[cur_player->room].nmons >= 1 &&
           ((cur_player->room >= 0x75 && cur_player->room <= 0x8e) ||
            (cur_player->room >= 0x190 && cur_player->room <= 0x1e4)) &&
           roll < 50) {
   if (room_array[cur_player->room].nmons == 1) {
-   if (cur_player->hide_state > 1) prfmsg(0x325);
-   else prfmsg(0x233);
+   if (cur_player->hide_state > 1) prfmsg(805);
+   else prfmsg(563);
    outprf(usrnum);
    cur_player->combat_state = 1;
   } else {
-   if (cur_player->hide_state > 1) prfmsg(0x327);
-   else prfmsg(0x234);
+   if (cur_player->hide_state > 1) prfmsg(807);
+   else prfmsg(564);
    outprf(usrnum);
    cur_player->combat_state = 2;
   }
@@ -633,7 +633,7 @@ void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter
   player_leaves_room(cur_player, msg_leave);
   enter_room(dest, cur_player, msg_enter);
   setmbk(text_msgs);
-  prfmsg(0x235); outprf(usrnum);
+  prfmsg(565); outprf(usrnum);
   cur_player->combat_state = 1;
   cur_player->target_monster = -1;
   set_age_group();
@@ -735,11 +735,11 @@ void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter
 void far _loadds stats_command(void)
 {
  setmbk(text_msgs);
- if (margc==1 && cur_player->race==1) { prfmsg(0x2f7); outprf(usrnum); }
- else if (margc==1 && cur_player->alignment==0) { prfmsg(0x2f9); outprf(usrnum); }
- else if (cur_player->dead==1) { prfmsg(0x2f8); outprf(usrnum); }
- else if (cur_player->stone>0) { prfmsg(0x2fa); outprf(usrnum); }
- else if (cur_player->animal_timer>=1) { prfmsg(0x2fb); outprf(usrnum); }
+ if (margc==1 && cur_player->race==1) { prfmsg(759); outprf(usrnum); }
+ else if (margc==1 && cur_player->alignment==0) { prfmsg(761); outprf(usrnum); }
+ else if (cur_player->dead==1) { prfmsg(760); outprf(usrnum); }
+ else if (cur_player->stone>0) { prfmsg(762); outprf(usrnum); }
+ else if (cur_player->animal_timer>=1) { prfmsg(763); outprf(usrnum); }
  else if (margc==1 && (cur_player->weapon==0 && (cur_player->class_num==2))) stats_arcane_unarmed();
  else if (margc==1 && (cur_player->weapon>0 && (cur_player->class_num==2))) stats_arcane_armed();
  else if (margc==1 && (cur_player->weapon==0 && ((cur_player->class_num==4 || (cur_player->class_num==8)) && (cur_player->shield==0)))) stats_divine_unarmed();
@@ -760,7 +760,7 @@ void far _loadds stats_command(void)
  else if (margc==1 && (cur_player->weapon>0 && (cur_player->shield>0))) stats_armed_shield();
  else if (margc==1 && (cur_player->weapon==0 && (cur_player->class_num==9))) stats_assassin_unarmed();
  else if (margc==1 && (cur_player->weapon>0 && (cur_player->class_num==9))) stats_assassin_armed();
- else prfmsg(0xee);
+ else prfmsg(238);
  outprf(usrnum);
 }
 
@@ -771,7 +771,7 @@ void far _loadds stats_command(void)
 void far _loadds stats_unarmed(void)
 {
  setmbk(text_msgs);
- prfmsg(0x1a, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
+ prfmsg(26, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
  print_own_class_title();
 }
 
@@ -782,7 +782,7 @@ void far _loadds stats_unarmed(void)
 void far _loadds stats_armed(void)
 {
  setmbk(text_msgs);
- prfmsg(0x1b, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], weapon_names[cur_player->weapon]);
+ prfmsg(27, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], weapon_names[cur_player->weapon]);
  print_own_class_title();
 }
 
@@ -793,7 +793,7 @@ void far _loadds stats_armed(void)
 void far _loadds stats_divine_unarmed(void)
 {
  setmbk(text_msgs);
- prfmsg(0x1c, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, deity_names[cur_player->deity], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
+ prfmsg(28, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, deity_names[cur_player->deity], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
  print_own_class_title();
 }
 
@@ -804,7 +804,7 @@ void far _loadds stats_divine_unarmed(void)
 void far _loadds stats_divine_armed(void)
 {
  setmbk(text_msgs);
- prfmsg(0x1d, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, deity_names[cur_player->deity], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], weapon_names[cur_player->weapon]);
+ prfmsg(29, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, deity_names[cur_player->deity], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], weapon_names[cur_player->weapon]);
  print_own_class_title();
 }
 
@@ -815,7 +815,7 @@ void far _loadds stats_divine_armed(void)
 void far _loadds stats_divine_shield(void)
 {
  setmbk(text_msgs);
- prfmsg(0x21, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, deity_names[cur_player->deity], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield]);
+ prfmsg(33, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, deity_names[cur_player->deity], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield]);
  print_own_class_title();
 }
 
@@ -826,7 +826,7 @@ void far _loadds stats_divine_shield(void)
 void far _loadds stats_divine_armed_shield(void)
 {
  setmbk(text_msgs);
- prfmsg(0x1e, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, deity_names[cur_player->deity], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield], weapon_names[cur_player->weapon]);
+ prfmsg(30, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, deity_names[cur_player->deity], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield], weapon_names[cur_player->weapon]);
  print_own_class_title();
 }
 
@@ -837,7 +837,7 @@ void far _loadds stats_divine_armed_shield(void)
 void far _loadds stats_unarmed_shield(void)
 {
  setmbk(text_msgs);
- prfmsg(0x1f, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield]);
+ prfmsg(31, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield]);
  print_own_class_title();
 }
 
@@ -848,7 +848,7 @@ void far _loadds stats_unarmed_shield(void)
 void far _loadds stats_armed_shield(void)
 {
  setmbk(text_msgs);
- prfmsg(0x20, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield], weapon_names[cur_player->weapon]);
+ prfmsg(32, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield], weapon_names[cur_player->weapon]);
  print_own_class_title();
 }
 
@@ -859,7 +859,7 @@ void far _loadds stats_armed_shield(void)
 void far _loadds stats_martial_unarmed(void)
 {
  setmbk(text_msgs);
- prfmsg(0x22, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
+ prfmsg(34, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
  print_own_class_title();
 }
 
@@ -870,7 +870,7 @@ void far _loadds stats_martial_unarmed(void)
 void far _loadds stats_martial_gloved(void)
 {
  setmbk(text_msgs);
- prfmsg(0x23, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], glove_names[cur_player->gloves]);
+ prfmsg(35, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], glove_names[cur_player->gloves]);
  print_own_class_title();
 }
 
@@ -881,7 +881,7 @@ void far _loadds stats_martial_gloved(void)
 void far _loadds stats_arcane_unarmed(void)
 {
  setmbk(text_msgs);
- prfmsg(0x24, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
+ prfmsg(36, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
  print_own_class_title();
 }
 
@@ -892,7 +892,7 @@ void far _loadds stats_arcane_unarmed(void)
 void far _loadds stats_arcane_armed(void)
 {
  setmbk(text_msgs);
- prfmsg(0x25, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], weapon_names[cur_player->weapon]);
+ prfmsg(37, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], weapon_names[cur_player->weapon]);
  print_own_class_title();
 }
 
@@ -903,7 +903,7 @@ void far _loadds stats_arcane_armed(void)
 void far _loadds stats_hybrid_unarmed(void)
 {
  setmbk(text_msgs);
- prfmsg(0x26, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
+ prfmsg(38, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
  print_own_class_title();
 }
 
@@ -914,7 +914,7 @@ void far _loadds stats_hybrid_unarmed(void)
 void far _loadds print_statistics(void)
 {
  setmbk(text_msgs);
- prfmsg(0x27, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], weapon_names[cur_player->weapon]);
+ prfmsg(39, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], weapon_names[cur_player->weapon]);
  print_own_class_title();
 }
 
@@ -925,7 +925,7 @@ void far _loadds print_statistics(void)
 void far _loadds stats_hybrid_shield(void)
 {
  setmbk(text_msgs);
- prfmsg(0x28, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield]);
+ prfmsg(40, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield]);
  print_own_class_title();
 }
 
@@ -936,7 +936,7 @@ void far _loadds stats_hybrid_shield(void)
 void far _loadds stats_hybrid_armed_shield(void)
 {
  setmbk(text_msgs);
- prfmsg(0x29, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield], weapon_names[cur_player->weapon]);
+ prfmsg(41, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, familiar_names[cur_player->familiar], cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], shield_names[cur_player->shield], weapon_names[cur_player->weapon]);
  print_own_class_title();
 }
 
@@ -947,7 +947,7 @@ void far _loadds stats_hybrid_armed_shield(void)
 void far _loadds stats_immortal(void)
 {
  setmbk(text_msgs);
- prfmsg(0x2a, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count);
+ prfmsg(42, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count);
 }
 
 /* Print the statistics layout for assassin unarmed equipment.
@@ -957,7 +957,7 @@ void far _loadds stats_immortal(void)
 void far _loadds stats_assassin_unarmed(void)
 {
  setmbk(text_msgs);
- prfmsg(0x2b, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
+ prfmsg(43, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour]);
  print_own_class_title();
 }
 
@@ -968,7 +968,7 @@ void far _loadds stats_assassin_unarmed(void)
 void far _loadds stats_assassin_armed(void)
 {
  setmbk(text_msgs);
- prfmsg(0x2c, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], weapon_names[cur_player->weapon]);
+ prfmsg(44, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count, armour_names[cur_player->armour], weapon_names[cur_player->weapon]);
  print_own_class_title();
 }
 
@@ -981,26 +981,26 @@ void far _loadds health_command(void)
 {
  setmbk(text_msgs);
  if (margc==1) {
-  if (cur_player->dead==1) {prfmsg(0x22d);outprf(usrnum);}
-  else if (cur_player->stone>0) {prfmsg(0x22e);outprf(usrnum);}
+  if (cur_player->dead==1) {prfmsg(557);outprf(usrnum);}
+  else if (cur_player->stone>0) {prfmsg(558);outprf(usrnum);}
   else {
    if (cur_player->animal_timer>=1) {
-    prfmsg(0x22f,cur_player->hit_points,cur_player->hit_max,age_names[cur_player->age_group]);
+    prfmsg(559,cur_player->hit_points,cur_player->hit_max,age_names[cur_player->age_group]);
     print_health_effects();
     if (cur_player->diseased!=1) {outprf(usrnum);return;}
-    prfmsg(0x22c);outprf(usrnum);return;
+    prfmsg(556);outprf(usrnum);return;
    }
    if (cur_player->class_num==2 || cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {
-    prfmsg(0x230,cur_player->hit_points,cur_player->hit_max,cur_player->spell_points,cur_player->spell_max,age_names[cur_player->age_group]);
+    prfmsg(560,cur_player->hit_points,cur_player->hit_max,cur_player->spell_points,cur_player->spell_max,age_names[cur_player->age_group]);
     print_health_effects();
-    if (cur_player->diseased==1) prfmsg(0x22c);
+    if (cur_player->diseased==1) prfmsg(556);
    } else {
-    prfmsg(0x22f,cur_player->hit_points,cur_player->hit_max,age_names[cur_player->age_group]);
+    prfmsg(559,cur_player->hit_points,cur_player->hit_max,age_names[cur_player->age_group]);
     print_health_effects();
-    if (cur_player->diseased==1) prfmsg(0x22c);
+    if (cur_player->diseased==1) prfmsg(556);
    }
   }
- } else prfmsg(0xee);
+ } else prfmsg(238);
  outprf(usrnum);
 }
 
@@ -1015,9 +1015,9 @@ void far _loadds print_health_effects(void)
 {
  register int divisor;
  setmbk(text_msgs);
- if (cur_player->food>2) prfmsg(0x2fc,cur_player->food/(divisor=2,divisor));
- else if (cur_player->food==2) prfmsg(0x2fd);
- else prfmsg(0x2fe);
+ if (cur_player->food>2) prfmsg(764,cur_player->food/(divisor=2,divisor));
+ else if (cur_player->food==2) prfmsg(765);
+ else prfmsg(766);
 }
 
 /* Handle the say command.
@@ -1029,10 +1029,10 @@ void far _loadds print_health_effects(void)
 void far _loadds say_command(void)
 {
  setmbk(text_msgs);
- if (margc==1) { prfmsg(0xee); outprf(usrnum); }
- else if (pfnlvl==3) { prfmsg(0x2ff); outprf(usrnum); }
- else if (cur_player->stone>0) { prfmsg(0x300); outprf(usrnum); }
- else if (cur_player->animal_timer>=1) { prfmsg(0x301); outprf(usrnum); }
+ if (margc==1) { prfmsg(238); outprf(usrnum); }
+ else if (pfnlvl==3) { prfmsg(767); outprf(usrnum); }
+ else if (cur_player->stone>0) { prfmsg(768); outprf(usrnum); }
+ else if (cur_player->animal_timer>=1) { prfmsg(769); outprf(usrnum); }
  else {
   btuxmt(usrnum,text_empty_11);
   prf(text_empty_12,cur_player->shown_name);
@@ -1052,17 +1052,17 @@ void far _loadds whisper_command(void)
 {
  strip_filler_words();
  setmbk(text_msgs);
- if (margc<3) { prfmsg(0xee); outprf(usrnum); }
- else if (pfnlvl==3) { prfmsg(0x2ff); outprf(usrnum); }
- else if (cur_player->stone>0) { prfmsg(0x300); outprf(usrnum); }
- else if (cur_player->animal_timer>=1) { prfmsg(0x301); outprf(usrnum); }
- else if (sameas(margv[1],text_someone) || sameas(margv[1],text_someone_2)) { prfmsg(0x303); outprf(usrnum); }
+ if (margc<3) { prfmsg(238); outprf(usrnum); }
+ else if (pfnlvl==3) { prfmsg(767); outprf(usrnum); }
+ else if (cur_player->stone>0) { prfmsg(768); outprf(usrnum); }
+ else if (cur_player->animal_timer>=1) { prfmsg(769); outprf(usrnum); }
+ else if (sameas(margv[1],text_someone) || sameas(margv[1],text_someone_2)) { prfmsg(771); outprf(usrnum); }
  else if (find_player_in_my_room(margv[1])) {
   rstrin();
   prf(text_whispers,cur_player->name,margv[2]);
   outprf(target_player->channel);
   btuxmt(usrnum,text_empty_11);
- } else { prfmsg(0x304); outprf(usrnum); }
+ } else { prfmsg(772); outprf(usrnum); }
 }
 
 /* Handle the yell command.
@@ -1075,10 +1075,10 @@ void far _loadds yell_command(void)
 {
  char far *p;
  setmbk(text_msgs);
- if (margc==1) { prfmsg(0x302); outprf(usrnum); }
- else if (pfnlvl==3) { prfmsg(0x2ff); outprf(usrnum); }
- else if (cur_player->stone>0) { prfmsg(0x300); outprf(usrnum); }
- else if (cur_player->animal_timer>=1) { prfmsg(0x301); outprf(usrnum); }
+ if (margc==1) { prfmsg(770); outprf(usrnum); }
+ else if (pfnlvl==3) { prfmsg(767); outprf(usrnum); }
+ else if (cur_player->stone>0) { prfmsg(768); outprf(usrnum); }
+ else if (cur_player->animal_timer>=1) { prfmsg(769); outprf(usrnum); }
  else {
   btuxmt(usrnum,text_empty_11);
   if (pfnlvl<3) {
@@ -1109,9 +1109,9 @@ void far _loadds experience_command(void)
  else {
   if(margc==1) {
    if (cur_player->experience>=1000000UL)
-    { prfmsg(0xf0,l2as(cur_player->experience/1000UL)); outprf(usrnum); return; }
-   { prfmsg(0xef,l2as(cur_player->experience)); outprf(usrnum); return; }
-  } else prfmsg(0xee);
+    { prfmsg(240,l2as(cur_player->experience/1000UL)); outprf(usrnum); return; }
+   { prfmsg(239,l2as(cur_player->experience)); outprf(usrnum); return; }
+  } else prfmsg(238);
   outprf(usrnum);
  }
 }
@@ -1171,137 +1171,137 @@ void far _loadds look_command(void)
   prfmsg(cur_monster->look_msg);
   outprf(usrnum);
   if (cur_monster->hp<cur_monster->hp_max) {
-   if (cur_monster->hp>=cur_monster->hp_max/(divisor=2,divisor)) { prfmsg(0x217,cur_monster->name); outprf(usrnum); }
-   else if (cur_monster->hp<cur_monster->hp_max/(divisor=2,divisor) && cur_monster->hp>cur_monster->hp_max/3) { prfmsg(0x218,cur_monster->name); outprf(usrnum); }
-   else if (cur_monster->hp<=cur_monster->hp_max/3 && cur_monster->hp>cur_monster->hp_max/4) { prfmsg(0x219,cur_monster->name); outprf(usrnum); }
-   else { prfmsg(0x21a,cur_monster->name); outprf(usrnum); }
-  } else { prfmsg(0x21b,cur_monster->name); outprf(usrnum); }
+   if (cur_monster->hp>=cur_monster->hp_max/(divisor=2,divisor)) { prfmsg(535,cur_monster->name); outprf(usrnum); }
+   else if (cur_monster->hp<cur_monster->hp_max/(divisor=2,divisor) && cur_monster->hp>cur_monster->hp_max/3) { prfmsg(536,cur_monster->name); outprf(usrnum); }
+   else if (cur_monster->hp<=cur_monster->hp_max/3 && cur_monster->hp>cur_monster->hp_max/4) { prfmsg(537,cur_monster->name); outprf(usrnum); }
+   else { prfmsg(538,cur_monster->name); outprf(usrnum); }
+  } else { prfmsg(539,cur_monster->name); outprf(usrnum); }
   return;
  }
  if (margc>=2 && sameas(margv[1],cur_player->name)) {
-  prfmsg(0xf1);
+  prfmsg(241);
   outprf(usrnum);
   return;
  }
  if (margc>=2 && find_player_in_my_room(margv[1]) && target_player->god==1) {
-  prfmsg(0x165);
+  prfmsg(357);
   outprf(usrnum);
   return;
  }
  if (margc>=2 && find_player_in_my_room(margv[1]) && target_player->hide_state>=1) {
-  prfmsg(0x21c);
+  prfmsg(540);
   outprf(usrnum);
   return;
  }
  if (margc>=2 && find_player_in_my_room(margv[1]) && target_player->dead==1) {
-  prfmsg(0x21d,target_player->shown_name);
+  prfmsg(541,target_player->shown_name);
   outprf(usrnum);
   return;
  }
  if (margc>=2 && find_player_in_my_room(margv[1]) && target_player->stone>0) {
-  prfmsg(0x21e,target_player->shown_name);
+  prfmsg(542,target_player->shown_name);
   outprf(usrnum);
   return;
  }
  if (margc>=2 && find_player_in_my_room(margv[1]) && target_player->animal_timer>=1) {
-  if (target_player->lycanthropy==1) prfmsg(0x133);
-  else if (target_player->lycanthropy==2) prfmsg(0x170);
-  else prfmsg(0x171);
+  if (target_player->lycanthropy==1) prfmsg(307);
+  else if (target_player->lycanthropy==2) prfmsg(368);
+  else prfmsg(369);
   outprf(usrnum);
   return;
  }
  if (margc>=2 && find_player_in_my_room(margv[1]) && target_player->weapon>0 && target_player->shield==0) {
-  prfmsg(0x20b,age_names[target_player->age_group],alignment_names[target_player->alignment],sex_names[target_player->sex],race_names[target_player->race],subject_pronoun(target_player),weapon_names[target_player->weapon],armour_names[target_player->armour]);
+  prfmsg(523,age_names[target_player->age_group],alignment_names[target_player->alignment],sex_names[target_player->sex],race_names[target_player->race],subject_pronoun(target_player),weapon_names[target_player->weapon],armour_names[target_player->armour]);
   print_class_title();
   outprf(usrnum);
   if (haskey(syskey)) {
-   prfmsg(0x20c,target_player->userid,target_player->strength,target_player->dexterity,target_player->intelligence,target_player->wisdom,target_player->constitution,target_player->charisma,target_player->hit_points,target_player->hit_max,subject_pronoun(target_player),l2as(target_player->experience));
+   prfmsg(524,target_player->userid,target_player->strength,target_player->dexterity,target_player->intelligence,target_player->wisdom,target_player->constitution,target_player->charisma,target_player->hit_points,target_player->hit_max,subject_pronoun(target_player),l2as(target_player->experience));
    list_other_carried_items(target_player,1);
    outprf(usrnum);
   }
-  if (target_player->stun_timer>0) { prfmsg(0xf2,target_player->shown_name); outprf(usrnum); }
-  if (target_player->web_timer>0) { prfmsg(0xf3,target_player->shown_name); outprf(usrnum); }
+  if (target_player->stun_timer>0) { prfmsg(242,target_player->shown_name); outprf(usrnum); }
+  if (target_player->web_timer>0) { prfmsg(243,target_player->shown_name); outprf(usrnum); }
   if (target_player->hit_points<target_player->hit_max) {
-   if (target_player->hit_points>=target_player->hit_max/(divisor=2,divisor)) { prfmsg(0x10b,target_player->shown_name); outprf(usrnum); }
-   else if (target_player->hit_points<target_player->hit_max/(divisor=2,divisor) && target_player->hit_points>target_player->hit_max/3) { prfmsg(0x10c,target_player->shown_name); outprf(usrnum); }
-   else if (target_player->hit_points<=target_player->hit_max/3 && target_player->hit_points>target_player->hit_max/4) { prfmsg(0x10d,target_player->shown_name); outprf(usrnum); }
-   else { prfmsg(0x10e,target_player->shown_name); outprf(usrnum); }
+   if (target_player->hit_points>=target_player->hit_max/(divisor=2,divisor)) { prfmsg(267,target_player->shown_name); outprf(usrnum); }
+   else if (target_player->hit_points<target_player->hit_max/(divisor=2,divisor) && target_player->hit_points>target_player->hit_max/3) { prfmsg(268,target_player->shown_name); outprf(usrnum); }
+   else if (target_player->hit_points<=target_player->hit_max/3 && target_player->hit_points>target_player->hit_max/4) { prfmsg(269,target_player->shown_name); outprf(usrnum); }
+   else { prfmsg(270,target_player->shown_name); outprf(usrnum); }
   }
   return;
  }
  if (margc>=2 && find_player_in_my_room(margv[1]) && target_player->weapon==0 && target_player->shield>0) {
-  prfmsg(0x20d,age_names[target_player->age_group],alignment_names[target_player->alignment],sex_names[target_player->sex],race_names[target_player->race],subject_pronoun(target_player),armour_names[target_player->armour],shield_names[target_player->shield]);
+  prfmsg(525,age_names[target_player->age_group],alignment_names[target_player->alignment],sex_names[target_player->sex],race_names[target_player->race],subject_pronoun(target_player),armour_names[target_player->armour],shield_names[target_player->shield]);
   print_class_title();
   outprf(usrnum);
   if (haskey(syskey)) {
-   prfmsg(0x20e,target_player->userid,target_player->strength,target_player->dexterity,target_player->intelligence,target_player->wisdom,target_player->constitution,target_player->charisma,target_player->hit_points,target_player->hit_max,subject_pronoun(target_player),l2as(target_player->experience));
+   prfmsg(526,target_player->userid,target_player->strength,target_player->dexterity,target_player->intelligence,target_player->wisdom,target_player->constitution,target_player->charisma,target_player->hit_points,target_player->hit_max,subject_pronoun(target_player),l2as(target_player->experience));
    list_other_carried_items(target_player,1);
    outprf(usrnum);
   }
-  if (target_player->stun_timer>0) { prfmsg(0xf2,target_player->shown_name); outprf(usrnum); }
-  if (target_player->web_timer>0) { prfmsg(0xf3,target_player->shown_name); outprf(usrnum); }
+  if (target_player->stun_timer>0) { prfmsg(242,target_player->shown_name); outprf(usrnum); }
+  if (target_player->web_timer>0) { prfmsg(243,target_player->shown_name); outprf(usrnum); }
   if (target_player->hit_points<target_player->hit_max) {
-   if (target_player->hit_points>=target_player->hit_max/(divisor=2,divisor)) { prfmsg(0x10b,target_player->shown_name); outprf(usrnum); }
-   else if (target_player->hit_points<target_player->hit_max/(divisor=2,divisor) && target_player->hit_points>target_player->hit_max/3) { prfmsg(0x10c,target_player->shown_name); outprf(usrnum); }
-   else if (target_player->hit_points<=target_player->hit_max/3 && target_player->hit_points>target_player->hit_max/4) { prfmsg(0x10d,target_player->shown_name); outprf(usrnum); }
-   else { prfmsg(0x10e,target_player->shown_name); outprf(usrnum); }
+   if (target_player->hit_points>=target_player->hit_max/(divisor=2,divisor)) { prfmsg(267,target_player->shown_name); outprf(usrnum); }
+   else if (target_player->hit_points<target_player->hit_max/(divisor=2,divisor) && target_player->hit_points>target_player->hit_max/3) { prfmsg(268,target_player->shown_name); outprf(usrnum); }
+   else if (target_player->hit_points<=target_player->hit_max/3 && target_player->hit_points>target_player->hit_max/4) { prfmsg(269,target_player->shown_name); outprf(usrnum); }
+   else { prfmsg(270,target_player->shown_name); outprf(usrnum); }
   }
   return;
  }
  if (margc>=2 && find_player_in_my_room(margv[1]) && target_player->weapon>0 && target_player->shield>0) {
-  prfmsg(0x20f,age_names[target_player->age_group],alignment_names[target_player->alignment],sex_names[target_player->sex],race_names[target_player->race],subject_pronoun(target_player),weapon_names[target_player->weapon],armour_names[target_player->armour],shield_names[target_player->shield]);
+  prfmsg(527,age_names[target_player->age_group],alignment_names[target_player->alignment],sex_names[target_player->sex],race_names[target_player->race],subject_pronoun(target_player),weapon_names[target_player->weapon],armour_names[target_player->armour],shield_names[target_player->shield]);
   print_class_title();
   outprf(usrnum);
   if (haskey(syskey)) {
-   prfmsg(0x210,target_player->userid,target_player->strength,target_player->dexterity,target_player->intelligence,target_player->wisdom,target_player->constitution,target_player->charisma,target_player->hit_points,target_player->hit_max,subject_pronoun(target_player),l2as(target_player->experience));
+   prfmsg(528,target_player->userid,target_player->strength,target_player->dexterity,target_player->intelligence,target_player->wisdom,target_player->constitution,target_player->charisma,target_player->hit_points,target_player->hit_max,subject_pronoun(target_player),l2as(target_player->experience));
    list_other_carried_items(target_player,1);
    outprf(usrnum);
   }
-  if (target_player->stun_timer>0) { prfmsg(0xf2,target_player->shown_name); outprf(usrnum); }
-  if (target_player->web_timer>0) { prfmsg(0xf3,target_player->shown_name); outprf(usrnum); }
+  if (target_player->stun_timer>0) { prfmsg(242,target_player->shown_name); outprf(usrnum); }
+  if (target_player->web_timer>0) { prfmsg(243,target_player->shown_name); outprf(usrnum); }
   if (target_player->hit_points<target_player->hit_max) {
-   if (target_player->hit_points>=target_player->hit_max/(divisor=2,divisor)) { prfmsg(0x10b,target_player->shown_name); outprf(usrnum); }
-   else if (target_player->hit_points<target_player->hit_max/(divisor=2,divisor) && target_player->hit_points>target_player->hit_max/3) { prfmsg(0x10c,target_player->shown_name); outprf(usrnum); }
-   else if (target_player->hit_points<=target_player->hit_max/3 && target_player->hit_points>target_player->hit_max/4) { prfmsg(0x10d,target_player->shown_name); outprf(usrnum); }
-   else { prfmsg(0x10e,target_player->shown_name); outprf(usrnum); }
+   if (target_player->hit_points>=target_player->hit_max/(divisor=2,divisor)) { prfmsg(267,target_player->shown_name); outprf(usrnum); }
+   else if (target_player->hit_points<target_player->hit_max/(divisor=2,divisor) && target_player->hit_points>target_player->hit_max/3) { prfmsg(268,target_player->shown_name); outprf(usrnum); }
+   else if (target_player->hit_points<=target_player->hit_max/3 && target_player->hit_points>target_player->hit_max/4) { prfmsg(269,target_player->shown_name); outprf(usrnum); }
+   else { prfmsg(270,target_player->shown_name); outprf(usrnum); }
   }
   return;
  }
  if (margc>=2 && find_player_in_my_room(margv[1]) && target_player->gloves>0) {
-  prfmsg(0x211,age_names[target_player->age_group],alignment_names[target_player->alignment],sex_names[target_player->sex],race_names[target_player->race],subject_pronoun(target_player),glove_names[target_player->gloves],armour_names[target_player->armour]);
+  prfmsg(529,age_names[target_player->age_group],alignment_names[target_player->alignment],sex_names[target_player->sex],race_names[target_player->race],subject_pronoun(target_player),glove_names[target_player->gloves],armour_names[target_player->armour]);
   print_class_title();
   outprf(usrnum);
   if (haskey(syskey)) {
-   prfmsg(0x212,target_player->userid,target_player->strength,target_player->dexterity,target_player->intelligence,target_player->wisdom,target_player->constitution,target_player->charisma,target_player->hit_points,target_player->hit_max,subject_pronoun(target_player),l2as(target_player->experience));
+   prfmsg(530,target_player->userid,target_player->strength,target_player->dexterity,target_player->intelligence,target_player->wisdom,target_player->constitution,target_player->charisma,target_player->hit_points,target_player->hit_max,subject_pronoun(target_player),l2as(target_player->experience));
    list_other_carried_items(target_player,1);
    outprf(usrnum);
   }
-  if (target_player->stun_timer>0) { prfmsg(0xf2,target_player->shown_name); outprf(usrnum); }
-  if (target_player->web_timer>0) { prfmsg(0xf3,target_player->shown_name); outprf(usrnum); }
+  if (target_player->stun_timer>0) { prfmsg(242,target_player->shown_name); outprf(usrnum); }
+  if (target_player->web_timer>0) { prfmsg(243,target_player->shown_name); outprf(usrnum); }
   if (target_player->hit_points<target_player->hit_max) {
-   if (target_player->hit_points>=target_player->hit_max/(divisor=2,divisor)) { prfmsg(0x10b,target_player->shown_name); outprf(usrnum); }
-   else if (target_player->hit_points<target_player->hit_max/(divisor=2,divisor) && target_player->hit_points>target_player->hit_max/3) { prfmsg(0x10c,target_player->shown_name); outprf(usrnum); }
-   else if (target_player->hit_points<=target_player->hit_max/3 && target_player->hit_points>target_player->hit_max/4) { prfmsg(0x10d,target_player->shown_name); outprf(usrnum); }
-   else { prfmsg(0x10e,target_player->shown_name); outprf(usrnum); }
+   if (target_player->hit_points>=target_player->hit_max/(divisor=2,divisor)) { prfmsg(267,target_player->shown_name); outprf(usrnum); }
+   else if (target_player->hit_points<target_player->hit_max/(divisor=2,divisor) && target_player->hit_points>target_player->hit_max/3) { prfmsg(268,target_player->shown_name); outprf(usrnum); }
+   else if (target_player->hit_points<=target_player->hit_max/3 && target_player->hit_points>target_player->hit_max/4) { prfmsg(269,target_player->shown_name); outprf(usrnum); }
+   else { prfmsg(270,target_player->shown_name); outprf(usrnum); }
   }
   return;
  }
  if (margc>=2 && find_player_in_my_room(margv[1]) && target_player->weapon==0 && target_player->shield==0) {
-  prfmsg(0x213,age_names[target_player->age_group],alignment_names[target_player->alignment],sex_names[target_player->sex],race_names[target_player->race],subject_pronoun(target_player),armour_names[target_player->armour]);
+  prfmsg(531,age_names[target_player->age_group],alignment_names[target_player->alignment],sex_names[target_player->sex],race_names[target_player->race],subject_pronoun(target_player),armour_names[target_player->armour]);
   print_class_title();
   outprf(usrnum);
   if (haskey(syskey)) {
-   prfmsg(0x214,target_player->userid,target_player->strength,target_player->dexterity,target_player->intelligence,target_player->wisdom,target_player->constitution,target_player->charisma,target_player->hit_points,target_player->hit_max,subject_pronoun(target_player),l2as(target_player->experience));
+   prfmsg(532,target_player->userid,target_player->strength,target_player->dexterity,target_player->intelligence,target_player->wisdom,target_player->constitution,target_player->charisma,target_player->hit_points,target_player->hit_max,subject_pronoun(target_player),l2as(target_player->experience));
    list_other_carried_items(target_player,1);
    outprf(usrnum);
   }
-  if (target_player->stun_timer>0) { prfmsg(0xf2,target_player->shown_name); outprf(usrnum); }
-  if (target_player->web_timer>0) { prfmsg(0xf3,target_player->shown_name); outprf(usrnum); }
+  if (target_player->stun_timer>0) { prfmsg(242,target_player->shown_name); outprf(usrnum); }
+  if (target_player->web_timer>0) { prfmsg(243,target_player->shown_name); outprf(usrnum); }
   if (target_player->hit_points<target_player->hit_max) {
-   if (target_player->hit_points>=target_player->hit_max/(divisor=2,divisor)) { prfmsg(0x10b,target_player->shown_name); outprf(usrnum); }
-   else if (target_player->hit_points<target_player->hit_max/(divisor=2,divisor) && target_player->hit_points>target_player->hit_max/3) { prfmsg(0x10c,target_player->shown_name); outprf(usrnum); }
-   else if (target_player->hit_points<=target_player->hit_max/3 && target_player->hit_points>target_player->hit_max/4) { prfmsg(0x10d,target_player->shown_name); outprf(usrnum); }
-   else { prfmsg(0x10e,target_player->shown_name); outprf(usrnum); }
+   if (target_player->hit_points>=target_player->hit_max/(divisor=2,divisor)) { prfmsg(267,target_player->shown_name); outprf(usrnum); }
+   else if (target_player->hit_points<target_player->hit_max/(divisor=2,divisor) && target_player->hit_points>target_player->hit_max/3) { prfmsg(268,target_player->shown_name); outprf(usrnum); }
+   else if (target_player->hit_points<=target_player->hit_max/3 && target_player->hit_points>target_player->hit_max/4) { prfmsg(269,target_player->shown_name); outprf(usrnum); }
+   else { prfmsg(270,target_player->shown_name); outprf(usrnum); }
   }
   return;
  }
@@ -1310,19 +1310,19 @@ void far _loadds look_command(void)
    list_known_spells();
    return;
   }
-  prfmsg(0x215);
+  prfmsg(533);
   outprf(usrnum);
   return;
  }
  if (cur_player->action_count>0) {
-  prfmsg(0x226);
+  prfmsg(550);
   outprf(usrnum);
   return;
  }
  enter_room_quietly(cur_player->room,cur_player);
  if (room_array[cur_player->room].nitems==0) {
   setmbk(text_msgs);
-  prfmsg(0x216);
+  prfmsg(534);
   outprf(usrnum);
   return;
  }
@@ -1349,31 +1349,31 @@ void far _loadds fix_command(void)
  setmbk(text_msgs);
  if (haskey(syskey)) {
   if (margc>=2 && find_player_in_my_room(margv[1]) && !sameas(margv[1],cur_player->name)) {
-   prfmsg(0x305,target_player->shown_name);outprf(usrnum);
+   prfmsg(773,target_player->shown_name);outprf(usrnum);
    target_player->dead=0;
-   target_player->food=0x78;
+   target_player->food=120;
    target_player->stone=0;
    target_player->hit_max=target_player->hit_base;
    target_player->hit_points=target_player->hit_max;
    target_player->diseased=0;
    target_player->lycanthropy=0;
-   target_player->change_timer=0x46;
+   target_player->change_timer=70;
    target_player->blind_timer=0;
    target_player->stun_timer=0;
    target_player->web_timer=0;
    target_player->age_group=3;
-   target_player->age=0x32c8;
+   target_player->age=13000;
    target_player->spell_points=target_player->spell_max; return;
   } else if(margc>=2 && sameas(margv[1],cur_player->name)) {
-   prfmsg(0x306);outprf(usrnum);
+   prfmsg(774);outprf(usrnum);
    cur_player->dead=0;
-   cur_player->food=0xb4;
+   cur_player->food=180;
    cur_player->stone=0;
    cur_player->hit_max=cur_player->hit_base;
    cur_player->hit_points=cur_player->hit_max;
    cur_player->diseased=0;
    cur_player->lycanthropy=0;
-   cur_player->change_timer=0x46;
+   cur_player->change_timer=70;
    cur_player->blind_timer=0;
    cur_player->stun_timer=0;
    cur_player->web_timer=0;
@@ -1381,8 +1381,8 @@ void far _loadds fix_command(void)
    cur_player->age_group=1;
    cur_player->age=1; return;
   }
-  prfmsg(0x304);outprf(usrnum); return;
- } else {prfmsg(0x2ea);outprf(usrnum);}
+  prfmsg(772);outprf(usrnum); return;
+ } else {prfmsg(746);outprf(usrnum);}
 }
 
 /* Handle the read command.
@@ -1402,13 +1402,13 @@ void far _loadds read_command(void)
 {
  strip_articles();setmbk(text_msgs);
  if (!sameas(margv[1],text_spell) && !sameas(margv[1],text_book)) {
-  if ((cur_item=find_item_in_my_pack(margv[1]))!=0) {prfmsg(0x32e);outprf(usrnum);return;}
-  prfmsg(0x32f);outprf(usrnum);return;
+  if ((cur_item=find_item_in_my_pack(margv[1]))!=0) {prfmsg(814);outprf(usrnum);return;}
+  prfmsg(815);outprf(usrnum);return;
  }
- if (cur_player->dead==1) {prfmsg(0x330);outprf(usrnum);}
- else if (cur_player->stone>0) {prfmsg(0x331);outprf(usrnum);}
- else if (cur_player->blind_timer>0) {prfmsg(0x332);outprf(usrnum);}
- else if (cur_player->animal_timer>=1) {prfmsg(0x333);outprf(usrnum);}
+ if (cur_player->dead==1) {prfmsg(816);outprf(usrnum);}
+ else if (cur_player->stone>0) {prfmsg(817);outprf(usrnum);}
+ else if (cur_player->blind_timer>0) {prfmsg(818);outprf(usrnum);}
+ else if (cur_player->animal_timer>=1) {prfmsg(819);outprf(usrnum);}
  else look_command();
 }
 
@@ -1424,9 +1424,9 @@ void far _loadds read_command(void)
 void far _loadds give_command(void)
 {
  strip_articles(); strip_one_word(text_pieces); setmbk(text_msgs);
- if (cur_player->stone>0) { prfmsg(0x309); outprf(usrnum); return; }
+ if (cur_player->stone>0) { prfmsg(777); outprf(usrnum); return; }
  if (cur_player->animal_timer>1) { prf(text_animals_can_t_do_that); outprf(usrnum); return; }
- if (cur_player->dead==1) { prfmsg(0x308); outprf(usrnum); return; }
+ if (cur_player->dead==1) { prfmsg(776); outprf(usrnum); return; }
  if (margc==5 && sameas(margv[2],text_gol) && sameas(margv[3],text_to_2)) {
   if (sameas(margv[4],cur_player->shown_name)) { prf(text_you_can_t_give_money_to); outprf(usrnum); }
   else give_gold_to_player(1,4);
@@ -1459,7 +1459,7 @@ void far _loadds give_gold_to_player(register int a,int b)
  else if (!find_player_in_my_room(margv[b])) btuxmt(usrnum,text_give_to_whom);
  else if (target_player->stone>0) { prf(text_why_waste_money_on_a);outprf(usrnum); }
  else if (target_player->lycanthropy>1) { prf(text_animals_have_no_pockets);outprf(usrnum); }
- else if (target_player->dead>0) { prfmsg(0x308);outprf(usrnum); }
+ else if (target_player->dead>0) { prfmsg(776);outprf(usrnum); }
  else {
   btuxmt(usrnum,text_ok);
   prf(text_has_just_given_you_gold,cur_player->name,a,a==1 ? text_empty_10 : text_s);
@@ -1485,7 +1485,7 @@ void far _loadds give_gold_to_player(register int a,int b)
 void far _loadds ready_weapon(void)
 {
  if (cur_item==&item_table[46]) {
-  if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); return; }
+  if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(251); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=46;
@@ -1493,13 +1493,13 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=3;
    cur_player->damage_max=9;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[47]) {
-  if (cur_player->class_num==2) { prfmsg(0xfb); outprf(usrnum); return; }
-  if (cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); return; }
+  if (cur_player->class_num==2) { prfmsg(251); outprf(usrnum); return; }
+  if (cur_player->class_num==4) { prfmsg(251); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=47;
@@ -1507,12 +1507,12 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=3;
    cur_player->damage_max=10;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[48]) {
-  if (cur_player->class_num==2) { prfmsg(0xfb); outprf(usrnum); return; }
+  if (cur_player->class_num==2) { prfmsg(251); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=48;
@@ -1520,12 +1520,12 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=2;
    cur_player->damage_max=7;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[49]) {
-  if (cur_player->class_num==2) { prfmsg(0xfb); outprf(usrnum); return; }
+  if (cur_player->class_num==2) { prfmsg(251); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=49;
@@ -1533,12 +1533,12 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=3;
    cur_player->damage_max=8;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[50]) {
-  if (cur_player->shield>0) { prfmsg(0x313); outprf(usrnum); return; }
+  if (cur_player->shield>0) { prfmsg(787); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=50;
@@ -1546,12 +1546,12 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=2;
    cur_player->damage_max=7;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[51]) {
-  if (cur_player->shield>0) { prfmsg(0x313); outprf(usrnum); return; }
+  if (cur_player->shield>0) { prfmsg(787); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=51;
@@ -1559,12 +1559,12 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=3;
    cur_player->damage_max=8;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[54]) {
-  if (cur_player->class_num==2) { prfmsg(0xfb); outprf(usrnum); return; }
+  if (cur_player->class_num==2) { prfmsg(251); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=54;
@@ -1572,13 +1572,13 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=3;
    cur_player->damage_max=10;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[55]) {
-  if (cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); return; }
-  if (cur_player->shield>0) { prfmsg(0x313); outprf(usrnum); return; }
+  if (cur_player->class_num==4) { prfmsg(251); outprf(usrnum); return; }
+  if (cur_player->shield>0) { prfmsg(787); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=55;
@@ -1586,12 +1586,12 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=3;
    cur_player->damage_max=10;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[56]) {
-  if (cur_player->class_num!=3) { prfmsg(0xfb); outprf(usrnum); return; }
+  if (cur_player->class_num!=3) { prfmsg(251); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=56;
@@ -1599,12 +1599,12 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=2;
    cur_player->damage_max=9;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[71]) {
-  if (cur_player->class_num!=2) { prfmsg(0xfb); outprf(usrnum); return; }
+  if (cur_player->class_num!=2) { prfmsg(251); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=71;
@@ -1612,12 +1612,12 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=8;
    cur_player->damage_max=32;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[72]) {
-  if (cur_player->class_num!=5) { prfmsg(0xfb); outprf(usrnum); return; }
+  if (cur_player->class_num!=5) { prfmsg(251); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=72;
@@ -1625,12 +1625,12 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=9;
    cur_player->damage_max=35;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[73]) {
-  if (cur_player->class_num>=2 && cur_player->class_num<=4) { prfmsg(0xfb); outprf(usrnum); return; }
+  if (cur_player->class_num>=2 && cur_player->class_num<=4) { prfmsg(251); outprf(usrnum); return; }
   {
    if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
    cur_player->weapon_item=73;
@@ -1638,17 +1638,17 @@ void far _loadds ready_weapon(void)
    cur_player->damage_min=10;
    cur_player->damage_max=40;
    cur_player->magic_weapon_held=1;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
  else if (cur_item==&item_table[62]) {
-  if (!haskey(syskey)) { prfmsg(0x318); outprf(usrnum); return; }
+  if (!haskey(syskey)) { prfmsg(792); outprf(usrnum); return; }
   {
    cur_player->weapon=28;
    cur_player->damage_min=75;
    cur_player->damage_max=100;
-   prfmsg(0xfc,weapon_names[cur_player->weapon]);
+   prfmsg(252,weapon_names[cur_player->weapon]);
   }
   outprf(usrnum); return;
  }
@@ -1667,184 +1667,184 @@ void far _loadds ready_weapon(void)
 void far _loadds ready_command(void)
 {
  strip_articles(); setmbk(text_msgs);
- if (margc==1) { prfmsg(0x307); outprf(usrnum); }
+ if (margc==1) { prfmsg(775); outprf(usrnum); }
  else if ((cur_item=find_item_in_my_pack(margv[1]))==0) tell_dont_have_one();
- else if (cur_player->dead==1) { prfmsg(0x308); outprf(usrnum); }
- else if (cur_player->stone>0) { prfmsg(0x309); outprf(usrnum); }
- else if (cur_player->animal_timer>=1) { prfmsg(0x30a); outprf(usrnum); }
- else if (cur_player->class_num==1) { prfmsg(0x30b); outprf(usrnum); }
+ else if (cur_player->dead==1) { prfmsg(776); outprf(usrnum); }
+ else if (cur_player->stone>0) { prfmsg(777); outprf(usrnum); }
+ else if (cur_player->animal_timer>=1) { prfmsg(778); outprf(usrnum); }
+ else if (cur_player->class_num==1) { prfmsg(779); outprf(usrnum); }
  else if (cur_player->class_num==3) {
   if (cur_item==&item_table[56]) {
    if (cur_player->gloves>0) { prf(text_you_must_be_empty); outprf(usrnum); }
    else {
     if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
     cur_player->weapon_item=56; cur_player->weapon=27; cur_player->damage_min=5; cur_player->damage_max=15; cur_player->magic_weapon_held=1;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   } else { prf(text_you_may_only_ready_one); outprf(usrnum); }
  } else if (cur_item->flags&0x10) {
-  if (cur_player->weapon>0) { prfmsg(0x30d); outprf(usrnum); }
+  if (cur_player->weapon>0) { prfmsg(781); outprf(usrnum); }
   else if (cur_item==&item_table[11]) {
-   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=1; cur_player->damage_min=1; cur_player->damage_max=6;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[5]) {
-   if (cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==4) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=2; cur_player->damage_min=1; cur_player->damage_max=4;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[6]) {
-   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=3; cur_player->damage_min=2; cur_player->damage_max=8;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[7]) {
-   if (cur_player->class_num>=2 && cur_player->class_num<=4) { prfmsg(0xfb); outprf(usrnum); }
-   else if (cur_player->shield>0) { prfmsg(0x313); outprf(usrnum); }
+   if (cur_player->class_num>=2 && cur_player->class_num<=4) { prfmsg(251); outprf(usrnum); }
+   else if (cur_player->shield>0) { prfmsg(787); outprf(usrnum); }
    else {
     cur_player->weapon=4; cur_player->damage_min=2; cur_player->damage_max=9;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[8]) {
-   if (cur_player->class_num==2) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==2) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=5; cur_player->damage_min=1; cur_player->damage_max=6;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[9]) {
-   if (cur_player->class_num==2) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==2) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=6; cur_player->damage_min=1; cur_player->damage_max=5;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[10]) {
-   if (cur_player->shield>0) { prfmsg(0x313); outprf(usrnum); }
+   if (cur_player->shield>0) { prfmsg(787); outprf(usrnum); }
    else {
     cur_player->weapon=7; cur_player->damage_min=1; cur_player->damage_max=6;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[4]) {
    {
     cur_player->weapon=8; cur_player->damage_min=1; cur_player->damage_max=2;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[12]) {
-   if (cur_player->class_num==2) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==2) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=9; cur_player->damage_min=1; cur_player->damage_max=4;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[22]) {
-   if (cur_player->class_num>=2 && cur_player->class_num<=4) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num>=2 && cur_player->class_num<=4) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=10; cur_player->damage_min=2; cur_player->damage_max=8;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[23]) {
-   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); }
-   else if (cur_player->shield>0) { prfmsg(0x313); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(251); outprf(usrnum); }
+   else if (cur_player->shield>0) { prfmsg(787); outprf(usrnum); }
    else {
     cur_player->weapon=11; cur_player->damage_min=1; cur_player->damage_max=6;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[24]) {
-   if (cur_player->class_num==2) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==2) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=12; cur_player->damage_min=1; cur_player->damage_max=6;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[39]) {
-   if (cur_player->class_num==2 || cur_player->class_num==3 || cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); }
-   else if (cur_player->shield>0) { prfmsg(0x313); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==3 || cur_player->class_num==4) { prfmsg(251); outprf(usrnum); }
+   else if (cur_player->shield>0) { prfmsg(787); outprf(usrnum); }
    else {
     if (cur_player->weapon_charges==0) cur_player->weapon_charges=500;
     cur_player->weapon_item=39;
     cur_player->weapon=13; cur_player->damage_min=4; cur_player->damage_max=12;
     cur_player->magic_weapon_held=1;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[28]) {
-   if (cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==4) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=14; cur_player->damage_min=1; cur_player->damage_max=5;
     cur_player->magic_weapon_held=1;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[29]) {
-   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=15; cur_player->damage_min=2; cur_player->damage_max=8;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[30]) {
-   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=16; cur_player->damage_min=1; cur_player->damage_max=6;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[31]) {
-   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); }
-   else if (cur_player->shield>0) { prfmsg(0x313); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(251); outprf(usrnum); }
+   else if (cur_player->shield>0) { prfmsg(787); outprf(usrnum); }
    else {
     cur_player->weapon=17; cur_player->damage_min=3; cur_player->damage_max=9;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[13]) {
-   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(0xfb); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==4) { prfmsg(251); outprf(usrnum); }
    else {
     cur_player->weapon=18; cur_player->damage_min=1; cur_player->damage_max=3;
-    prfmsg(0xfc,weapon_names[cur_player->weapon]); outprf(usrnum);
+    prfmsg(252,weapon_names[cur_player->weapon]); outprf(usrnum);
    }
   }
   else ready_weapon();
- } else if ((cur_item->flags&0x100) && cur_player->shield!=0) { prfmsg(0x317); outprf(usrnum); }
- else if ((cur_item->flags&0x100) && haskey(syskey) && cur_player->class_num==6) { prfmsg(0x316); outprf(usrnum); }
+ } else if ((cur_item->flags&0x100) && cur_player->shield!=0) { prfmsg(791); outprf(usrnum); }
+ else if ((cur_item->flags&0x100) && haskey(syskey) && cur_player->class_num==6) { prfmsg(790); outprf(usrnum); }
  else if (cur_item->flags&0x100) {
   if (cur_player->class_num==9) { prf(text_an_assassin_may_not_use); outprf(usrnum); }
-  else if (cur_player->weapon==4 || cur_player->weapon==15 || cur_player->weapon==7 || cur_player->weapon==12 || cur_player->weapon==19 || cur_player->weapon==28 || cur_player->weapon==29 || cur_player->weapon==33) { prfmsg(0x314); outprf(usrnum); }
+  else if (cur_player->weapon==4 || cur_player->weapon==15 || cur_player->weapon==7 || cur_player->weapon==12 || cur_player->weapon==19 || cur_player->weapon==28 || cur_player->weapon==29 || cur_player->weapon==33) { prfmsg(788); outprf(usrnum); }
   else if (cur_item==&item_table[21]) {
-   if (cur_player->class_num==2 || cur_player->class_num==3) { prfmsg(0xfd); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==3) { prfmsg(253); outprf(usrnum); }
    else {
     cur_player->shield=1; cur_player->armour_class--;
-    prfmsg(0xfe); outprf(usrnum);
+    prfmsg(254); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[59]) {
-   if (cur_player->class_num==2 || cur_player->class_num==3) { prfmsg(0xfd); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==3) { prfmsg(253); outprf(usrnum); }
    else {
     cur_player->shield=2; cur_player->armour_class+=-2;
-    prfmsg(0xfe); outprf(usrnum);
+    prfmsg(254); outprf(usrnum);
    }
   }
   else if (cur_item==&item_table[60]) {
-   if (cur_player->class_num==2 || cur_player->class_num==3) { prfmsg(0xfd); outprf(usrnum); }
+   if (cur_player->class_num==2 || cur_player->class_num==3) { prfmsg(253); outprf(usrnum); }
    else {
     cur_player->shield=3; cur_player->armour_class+=-4;
-    prfmsg(0xfe); outprf(usrnum);
+    prfmsg(254); outprf(usrnum);
    }
   }
- } else { prfmsg(0x315); outprf(usrnum); }
+ } else { prfmsg(789); outprf(usrnum); }
 }
 
 /* Handle the disarm command.
@@ -1856,8 +1856,8 @@ void far _loadds disarm_command(void)
 {
  strip_articles();
  setmbk(text_msgs);
- if (margc==1) { prfmsg(0x319); outprf(usrnum); }
- else if (cur_player->weapon==0) { prfmsg(0x31a); outprf(usrnum); }
+ if (margc==1) { prfmsg(793); outprf(usrnum); }
+ else if (cur_player->weapon==0) { prfmsg(794); outprf(usrnum); }
  else if ((cur_item=find_item_in_my_pack(margv[1]))==0) tell_dont_have_one();
  else {
   if (cur_item->flags&0x4000) {
@@ -1872,9 +1872,9 @@ void far _loadds disarm_command(void)
    }
    cur_player->magic_weapon_held=0;
    remove_my_pack_item(found_item_idx);
-   prfmsg(0x31b); outprf(usrnum);
+   prfmsg(795); outprf(usrnum);
   }
-  prfmsg(0x31c); outprf(usrnum);
+  prfmsg(796); outprf(usrnum);
   cur_player->weapon=0;
   cur_player->damage_min=0;
   cur_player->damage_max=0;
@@ -1898,98 +1898,98 @@ void far _loadds remove_command(void)
  else if ((cur_item=find_item_in_my_pack(margv[1]))==0) tell_dont_have_one();
  else if ((cur_item->flags&0x20) || (cur_item->flags&0x100) || (cur_item->flags&0x400)) {
   if (cur_item==&item_table[15] && cur_player->armour==2) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class++;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[16] && cur_player->armour==3) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class+=2;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[17] && cur_player->armour==4) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class+=3;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[18] && cur_player->armour==5) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class+=4;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[19] && cur_player->armour==6) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class+=5;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[20] && cur_player->armour==7) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class+=6;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[40] && cur_player->armour==8) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class+=7;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[74] && cur_player->armour==9) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class+=8;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[41] && cur_player->armour==10) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class+=8;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[42] && cur_player->armour==11) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class+=10;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[58] && cur_player->armour==12) {
-   prfmsg(0xff);
+   prfmsg(255);
    cur_player->armour=1;
    cur_player->armour_class+=8;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[21] && cur_player->shield==1) {
-   prfmsg(0x100);
+   prfmsg(256);
    cur_player->shield=0;
    cur_player->armour_class++;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[59] && cur_player->shield==2) {
-   prfmsg(0x100);
+   prfmsg(256);
    cur_player->shield=0;
    cur_player->armour_class+=2;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[60] && cur_player->shield==3) {
-   prfmsg(0x100);
+   prfmsg(256);
    cur_player->shield=0;
    cur_player->armour_class+=4;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[14] && cur_player->gloves==1) {
-   prfmsg(0x101);
+   prfmsg(257);
    cur_player->gloves=0;
    cur_player->damage_min=3;
    cur_player->damage_max=7;
    outprf(usrnum);
   }
   else if (cur_item==&item_table[52] && cur_player->gloves==2) {
-   prfmsg(0x101);
+   prfmsg(257);
    cur_player->gloves=0;
    cur_player->damage_min=3;
    cur_player->damage_max=7;
@@ -1997,7 +1997,7 @@ void far _loadds remove_command(void)
    outprf(usrnum);
   }
   else if (cur_item==&item_table[53] && cur_player->gloves==3) {
-   prfmsg(0x101);
+   prfmsg(257);
    cur_player->gloves=0;
    cur_player->damage_min=3;
    cur_player->damage_max=7;
@@ -2005,7 +2005,7 @@ void far _loadds remove_command(void)
    outprf(usrnum);
   }
   else if (cur_item==&item_table[57] && cur_player->gloves==4) {
-   prfmsg(0x101);
+   prfmsg(257);
    cur_player->gloves=0;
    cur_player->damage_min=3;
    cur_player->damage_max=7;
@@ -2013,7 +2013,7 @@ void far _loadds remove_command(void)
    outprf(usrnum);
   }
   else if (cur_item==&item_table[25] && cur_player->brass_rings>=1) {
-   prfmsg(0x16d);
+   prfmsg(365);
    cur_player->brass_rings--;
    cur_player->dexterity--;
    cur_player->ring_count--;
@@ -2021,14 +2021,14 @@ void far _loadds remove_command(void)
    outprf(usrnum);
   }
   else if (cur_item==&item_table[26] && cur_player->glass_rings>=1) {
-   prfmsg(0x16d);
+   prfmsg(365);
    cur_player->glass_rings--;
    cur_player->ring_count--;
    remove_my_pack_item(found_item_idx);
    outprf(usrnum);
   }
   else if (cur_item==&item_table[32] && cur_player->crystal_rings>=1) {
-   prfmsg(0x16d);
+   prfmsg(365);
    cur_player->crystal_rings--;
    cur_player->constitution--;
    cur_player->ring_count--;
@@ -2036,7 +2036,7 @@ void far _loadds remove_command(void)
    outprf(usrnum);
   }
   else if (cur_item==&item_table[33] && cur_player->jade_rings>=1) {
-   prfmsg(0x16d);
+   prfmsg(365);
    cur_player->jade_rings--;
    cur_player->armour_class--;
    cur_player->ring_count--;
@@ -2044,7 +2044,7 @@ void far _loadds remove_command(void)
    outprf(usrnum);
   }
   else if (cur_item==&item_table[43] && cur_player->platinum_rings>=1) {
-   prfmsg(0x16d);
+   prfmsg(365);
    cur_player->platinum_rings--;
    cur_player->intelligence--;
    cur_player->ring_count--;
@@ -2052,7 +2052,7 @@ void far _loadds remove_command(void)
    outprf(usrnum);
   }
   else if (cur_item==&item_table[61] && cur_player->iron_rings>=1) {
-   prfmsg(0x16d);
+   prfmsg(365);
    cur_player->iron_rings--;
    cur_player->strength--;
    cur_player->ring_count--;
@@ -2060,14 +2060,14 @@ void far _loadds remove_command(void)
    outprf(usrnum);
   }
   else if (cur_item==&item_table[69] && cur_player->gold_rings>=1) {
-   prfmsg(0x16d);
+   prfmsg(365);
    cur_player->gold_rings--;
    cur_player->ring_count--;
    remove_my_pack_item(found_item_idx);
    outprf(usrnum);
   }
   else if (cur_item==&item_table[70] && cur_player->silver_rings>=1) {
-   prfmsg(0x16d);
+   prfmsg(365);
    cur_player->silver_rings--;
    cur_player->ring_count--;
    remove_my_pack_item(found_item_idx);
@@ -2087,38 +2087,38 @@ void far _loadds remove_command(void)
 #pragma option -Ob
 void far _loadds help_command(void)
 {
- if (margc==1) { prfmsg(0x55); outprf(usrnum); }
- else if (sameas(margv[1],text_commands)) { prfmsg(0x56); outprf(usrnum); }
- else if (sameas(margv[1],text_spells)) { prfmsg(0x57); outprf(usrnum); }
- else if (sameas(margv[1],text_classes)) { prfmsg(0x58); outprf(usrnum); }
- else if (sameas(margv[1],text_hits)) { prfmsg(0x59); outprf(usrnum); }
- else if (sameas(margv[1],text_alignment)) { prfmsg(0x18); outprf(usrnum); }
- else if (sameas(margv[1],text_experience)) { prfmsg(0x5a); outprf(usrnum); }
- else if (sameas(margv[1],text_monsters)) { prfmsg(0x5b); outprf(usrnum); }
- else if (sameas(margv[1],text_weapons)) { prfmsg(0x5c); outprf(usrnum); }
- else if (sameas(margv[1],text_armor)) { prfmsg(0x5d); outprf(usrnum); }
- else if (sameas(margv[1],text_talk)) { prfmsg(0x5e); outprf(usrnum); }
- else if (sameas(margv[1],text_fighter_2)) { prfmsg(0x13); outprf(usrnum); }
- else if (sameas(margv[1],text_cleric_2)) { prfmsg(0x15); outprf(usrnum); }
- else if (sameas(margv[1],text_ninja_2)) { prfmsg(0x14); outprf(usrnum); }
- else if (sameas(margv[1],text_magic_user_2)) { prfmsg(0x16); outprf(usrnum); }
- else if (sameas(margv[1],text_elves)) { prfmsg(0xd); outprf(usrnum); }
- else if (sameas(margv[1],text_dwarves)) { prfmsg(0xe); outprf(usrnum); }
- else if (sameas(margv[1],text_gnomes)) { prfmsg(0xf); outprf(usrnum); }
- else if (sameas(margv[1],text_humans)) { prfmsg(0x10); outprf(usrnum); }
- else if (sameas(margv[1],text_half_orcs)) { prfmsg(0x11); outprf(usrnum); }
- else if (sameas(margv[1],text_half_elves)) { prfmsg(0x12); outprf(usrnum); }
- else if (sameas(margv[1],text_spell_list)) { prfmsg(0x19); outprf(usrnum); }
- else if (sameas(margv[1],text_background)) { prfmsg(0xc); outprf(usrnum); }
- else if (sameas(margv[1],text_aging)) { prfmsg(0x85); outprf(usrnum); }
- else if (sameas(margv[1],text_fighting)) { prfmsg(0x87); outprf(usrnum); }
- else if (sameas(margv[1],text_death)) { prfmsg(0x90); outprf(usrnum); }
- else if (sameas(margv[1],text_keys)) { prfmsg(0x91); outprf(usrnum); }
- else if (sameas(margv[1],text_names)) { prfmsg(0x94); outprf(usrnum); }
- else if (sameas(margv[1],text_karma)) { prfmsg(0x9e); outprf(usrnum); }
- else if (sameas(margv[1],text_disease)) { prfmsg(0x9f); outprf(usrnum); }
- else if (sameas(margv[1],text_bank)) { prfmsg(0xa9); outprf(usrnum); }
- else if (sameas(margv[1],text_training)) { prfmsg(0xaa); outprf(usrnum); }
+ if (margc==1) { prfmsg(85); outprf(usrnum); }
+ else if (sameas(margv[1],text_commands)) { prfmsg(86); outprf(usrnum); }
+ else if (sameas(margv[1],text_spells)) { prfmsg(87); outprf(usrnum); }
+ else if (sameas(margv[1],text_classes)) { prfmsg(88); outprf(usrnum); }
+ else if (sameas(margv[1],text_hits)) { prfmsg(89); outprf(usrnum); }
+ else if (sameas(margv[1],text_alignment)) { prfmsg(24); outprf(usrnum); }
+ else if (sameas(margv[1],text_experience)) { prfmsg(90); outprf(usrnum); }
+ else if (sameas(margv[1],text_monsters)) { prfmsg(91); outprf(usrnum); }
+ else if (sameas(margv[1],text_weapons)) { prfmsg(92); outprf(usrnum); }
+ else if (sameas(margv[1],text_armor)) { prfmsg(93); outprf(usrnum); }
+ else if (sameas(margv[1],text_talk)) { prfmsg(94); outprf(usrnum); }
+ else if (sameas(margv[1],text_fighter_2)) { prfmsg(19); outprf(usrnum); }
+ else if (sameas(margv[1],text_cleric_2)) { prfmsg(21); outprf(usrnum); }
+ else if (sameas(margv[1],text_ninja_2)) { prfmsg(20); outprf(usrnum); }
+ else if (sameas(margv[1],text_magic_user_2)) { prfmsg(22); outprf(usrnum); }
+ else if (sameas(margv[1],text_elves)) { prfmsg(13); outprf(usrnum); }
+ else if (sameas(margv[1],text_dwarves)) { prfmsg(14); outprf(usrnum); }
+ else if (sameas(margv[1],text_gnomes)) { prfmsg(15); outprf(usrnum); }
+ else if (sameas(margv[1],text_humans)) { prfmsg(16); outprf(usrnum); }
+ else if (sameas(margv[1],text_half_orcs)) { prfmsg(17); outprf(usrnum); }
+ else if (sameas(margv[1],text_half_elves)) { prfmsg(18); outprf(usrnum); }
+ else if (sameas(margv[1],text_spell_list)) { prfmsg(25); outprf(usrnum); }
+ else if (sameas(margv[1],text_background)) { prfmsg(12); outprf(usrnum); }
+ else if (sameas(margv[1],text_aging)) { prfmsg(133); outprf(usrnum); }
+ else if (sameas(margv[1],text_fighting)) { prfmsg(135); outprf(usrnum); }
+ else if (sameas(margv[1],text_death)) { prfmsg(144); outprf(usrnum); }
+ else if (sameas(margv[1],text_keys)) { prfmsg(145); outprf(usrnum); }
+ else if (sameas(margv[1],text_names)) { prfmsg(148); outprf(usrnum); }
+ else if (sameas(margv[1],text_karma)) { prfmsg(158); outprf(usrnum); }
+ else if (sameas(margv[1],text_disease)) { prfmsg(159); outprf(usrnum); }
+ else if (sameas(margv[1],text_bank)) { prfmsg(169); outprf(usrnum); }
+ else if (sameas(margv[1],text_training)) { prfmsg(170); outprf(usrnum); }
  else help_general_topics();
 }
 
@@ -2133,29 +2133,29 @@ void far _loadds help_command(void)
 #pragma option -Ob
 void far _loadds help_combat_topics(void)
 {
- if (sameas(margv[1],text_look)) { prfmsg(0xd8); outprf(usrnum); }
- else if (sameas(margv[1],text_exit_2)) { prfmsg(0xd9); outprf(usrnum); }
- else if (sameas(margv[1],text_attack) || sameas(margv[1],text_fight) || sameas(margv[1],text_hit) || sameas(margv[1],text_kill) || sameas(margv[1],text_stab)) { prfmsg(0xda); outprf(usrnum); }
- else if (sameas(margv[1],text_get)) { prfmsg(0xdb); outprf(usrnum); }
- else if (sameas(margv[1],text_give_2)) { prfmsg(0x123); outprf(usrnum); }
- else if (sameas(margv[1],text_take)) { prfmsg(0xdb); outprf(usrnum); }
- else if (sameas(margv[1],text_health)) { prfmsg(0xdc); outprf(usrnum); }
- else if (sameas(margv[1],text_help)) { prfmsg(0xdd); outprf(usrnum); }
- else if (sameas(margv[1],text_inventory)) { prfmsg(0xde); outprf(usrnum); }
- else if (sameas(margv[1],text_jump)) { prfmsg(0xdf); outprf(usrnum); }
- else if (sameas(margv[1],text_kick)) { prfmsg(0xe0); outprf(usrnum); }
- else if (sameas(margv[1],text_punch)) { prfmsg(0xe1); outprf(usrnum); }
- else if (sameas(margv[1],text_read)) { prfmsg(0xe2); outprf(usrnum); }
- else if (sameas(margv[1],text_ready)) { prfmsg(0xe3); outprf(usrnum); }
- else if (sameas(margv[1],text_remove)) { prfmsg(0xe4); outprf(usrnum); }
- else if (sameas(margv[1],text_rub)) { prfmsg(0xe5); outprf(usrnum); }
- else if (sameas(margv[1],text_toss)) { prfmsg(0x124); outprf(usrnum); }
- else if (sameas(margv[1],text_say)) { prfmsg(0x5e); outprf(usrnum); }
- else if (sameas(margv[1],text_search)) { prfmsg(0xe6); outprf(usrnum); }
- else if (sameas(margv[1],text_stats)) { prfmsg(0xe7); outprf(usrnum); }
- else if (sameas(margv[1],text_wear)) { prfmsg(0xe8); outprf(usrnum); }
- else if (sameas(margv[1],text_whisper)) { prfmsg(0xe9); outprf(usrnum); }
- else if (sameas(margv[1],text_yell)) { prfmsg(0xea); outprf(usrnum); }
+ if (sameas(margv[1],text_look)) { prfmsg(216); outprf(usrnum); }
+ else if (sameas(margv[1],text_exit_2)) { prfmsg(217); outprf(usrnum); }
+ else if (sameas(margv[1],text_attack) || sameas(margv[1],text_fight) || sameas(margv[1],text_hit) || sameas(margv[1],text_kill) || sameas(margv[1],text_stab)) { prfmsg(218); outprf(usrnum); }
+ else if (sameas(margv[1],text_get)) { prfmsg(219); outprf(usrnum); }
+ else if (sameas(margv[1],text_give_2)) { prfmsg(291); outprf(usrnum); }
+ else if (sameas(margv[1],text_take)) { prfmsg(219); outprf(usrnum); }
+ else if (sameas(margv[1],text_health)) { prfmsg(220); outprf(usrnum); }
+ else if (sameas(margv[1],text_help)) { prfmsg(221); outprf(usrnum); }
+ else if (sameas(margv[1],text_inventory)) { prfmsg(222); outprf(usrnum); }
+ else if (sameas(margv[1],text_jump)) { prfmsg(223); outprf(usrnum); }
+ else if (sameas(margv[1],text_kick)) { prfmsg(224); outprf(usrnum); }
+ else if (sameas(margv[1],text_punch)) { prfmsg(225); outprf(usrnum); }
+ else if (sameas(margv[1],text_read)) { prfmsg(226); outprf(usrnum); }
+ else if (sameas(margv[1],text_ready)) { prfmsg(227); outprf(usrnum); }
+ else if (sameas(margv[1],text_remove)) { prfmsg(228); outprf(usrnum); }
+ else if (sameas(margv[1],text_rub)) { prfmsg(229); outprf(usrnum); }
+ else if (sameas(margv[1],text_toss)) { prfmsg(292); outprf(usrnum); }
+ else if (sameas(margv[1],text_say)) { prfmsg(94); outprf(usrnum); }
+ else if (sameas(margv[1],text_search)) { prfmsg(230); outprf(usrnum); }
+ else if (sameas(margv[1],text_stats)) { prfmsg(231); outprf(usrnum); }
+ else if (sameas(margv[1],text_wear)) { prfmsg(232); outprf(usrnum); }
+ else if (sameas(margv[1],text_whisper)) { prfmsg(233); outprf(usrnum); }
+ else if (sameas(margv[1],text_yell)) { prfmsg(234); outprf(usrnum); }
  else help_magic_topics();
 }
 
@@ -2170,28 +2170,28 @@ void far _loadds help_combat_topics(void)
 #pragma option -Ob
 void far _loadds help_general_topics(void)
 {
- if (margc==1) { prfmsg(0x55); }
- else if (sameas(margv[1],text_ba)) { prfmsg(0xc8); outprf(usrnum); }
- else if (sameas(margv[1],text_deposit_2)) { prfmsg(0xc9); outprf(usrnum); }
- else if (sameas(margv[1],text_withdraw_2)) { prfmsg(0xca); outprf(usrnum); }
- else if (sameas(margv[1],text_buy_2)) { prfmsg(0xcb); outprf(usrnum); }
- else if (sameas(margv[1],text_sell_2)) { prfmsg(0xcc); outprf(usrnum); }
- else if (sameas(margv[1],text_cast)) { prfmsg(0xcd); outprf(usrnum); }
- else if (sameas(margv[1],text_chant)) { prfmsg(0xce); outprf(usrnum); }
- else if (sameas(margv[1],text_count)) { prfmsg(0xcf); outprf(usrnum); }
- else if (sameas(margv[1],text_credits)) { prfmsg(0x129); outprf(usrnum); }
- else if (sameas(margv[1],text_dow)) { prfmsg(0xd0); outprf(usrnum); }
- else if (sameas(margv[1],text_up)) { prfmsg(0xd1); outprf(usrnum); }
- else if (sameas(margv[1],text_east)) { prfmsg(0xd2); outprf(usrnum); }
- else if (sameas(margv[1],text_west)) { prfmsg(0xd3); outprf(usrnum); }
- else if (sameas(margv[1],text_north)) { prfmsg(0xd4); outprf(usrnum); }
- else if (sameas(margv[1],text_south)) { prfmsg(0xd5); outprf(usrnum); }
- else if (sameas(margv[1],text_disarm)) { prfmsg(0xe4); outprf(usrnum); }
- else if (sameas(margv[1],text_drink_2)) { prfmsg(0xd6); outprf(usrnum); }
- else if (sameas(margv[1],text_drop)) { prfmsg(0xd7); outprf(usrnum); }
- else if (sameas(margv[1],text_examine)) { prfmsg(0xd8); outprf(usrnum); }
- else if (sameas(margv[1],text_players)) { prfmsg(0x397); outprf(usrnum); }
- else if (sameas(margv[1],text_summon)) { prfmsg(0x3a4); outprf(usrnum); }
+ if (margc==1) { prfmsg(85); }
+ else if (sameas(margv[1],text_ba)) { prfmsg(200); outprf(usrnum); }
+ else if (sameas(margv[1],text_deposit_2)) { prfmsg(201); outprf(usrnum); }
+ else if (sameas(margv[1],text_withdraw_2)) { prfmsg(202); outprf(usrnum); }
+ else if (sameas(margv[1],text_buy_2)) { prfmsg(203); outprf(usrnum); }
+ else if (sameas(margv[1],text_sell_2)) { prfmsg(204); outprf(usrnum); }
+ else if (sameas(margv[1],text_cast)) { prfmsg(205); outprf(usrnum); }
+ else if (sameas(margv[1],text_chant)) { prfmsg(206); outprf(usrnum); }
+ else if (sameas(margv[1],text_count)) { prfmsg(207); outprf(usrnum); }
+ else if (sameas(margv[1],text_credits)) { prfmsg(297); outprf(usrnum); }
+ else if (sameas(margv[1],text_dow)) { prfmsg(208); outprf(usrnum); }
+ else if (sameas(margv[1],text_up)) { prfmsg(209); outprf(usrnum); }
+ else if (sameas(margv[1],text_east)) { prfmsg(210); outprf(usrnum); }
+ else if (sameas(margv[1],text_west)) { prfmsg(211); outprf(usrnum); }
+ else if (sameas(margv[1],text_north)) { prfmsg(212); outprf(usrnum); }
+ else if (sameas(margv[1],text_south)) { prfmsg(213); outprf(usrnum); }
+ else if (sameas(margv[1],text_disarm)) { prfmsg(228); outprf(usrnum); }
+ else if (sameas(margv[1],text_drink_2)) { prfmsg(214); outprf(usrnum); }
+ else if (sameas(margv[1],text_drop)) { prfmsg(215); outprf(usrnum); }
+ else if (sameas(margv[1],text_examine)) { prfmsg(216); outprf(usrnum); }
+ else if (sameas(margv[1],text_players)) { prfmsg(919); outprf(usrnum); }
+ else if (sameas(margv[1],text_summon)) { prfmsg(932); outprf(usrnum); }
  else help_combat_topics();
 }
 
@@ -2206,32 +2206,32 @@ void far _loadds help_general_topics(void)
 #pragma option -Ob
 void far _loadds help_magic_topics(void)
 {
- if (margc==1) { prfmsg(0x55); outprf(usrnum); }
- else if (sameas(margv[1],text_statistics)) { prfmsg(0xe7); outprf(usrnum); }
- else if (sameas(margv[1],text_limits)) { prfmsg(0x12a); outprf(usrnum); }
- else if (sameas(margv[1],text_turn)) { prfmsg(0x16f); outprf(usrnum); }
- else if (sameas(margv[1],text_fumble)) { prfmsg(0x16e); outprf(usrnum); }
- else if (sameas(margv[1],text_lycanthropy)) { prfmsg(0x172); outprf(usrnum); }
- else if (sameas(margv[1],text_equip)) { prfmsg(0x176); outprf(usrnum); }
- else if (sameas(margv[1],text_rings)) { prfmsg(0x177); outprf(usrnum); }
- else if (sameas(margv[1],text_graphics)) { prfmsg(0x178); outprf(usrnum); }
- else if (sameas(margv[1],text_familiars)) { prfmsg(0x17a); outprf(usrnum); }
- else if (sameas(margv[1],text_dietys)) { prfmsg(0x17b); outprf(usrnum); }
- else if (sameas(margv[1],text_food)) { prfmsg(0x191); outprf(usrnum); }
- else if (sameas(margv[1],text_eat)) { prfmsg(0x192); outprf(usrnum); }
- else if (sameas(margv[1],text_open)) { prfmsg(0x193); outprf(usrnum); }
- else if (sameas(margv[1],text_chests)) { prfmsg(0x194); outprf(usrnum); }
- else if (sameas(margv[1],text_suicide)) { prfmsg(0x198); outprf(usrnum); }
- else if (sameas(margv[1],text_advanced)) { prfmsg(0x1a8); outprf(usrnum); }
- else if (sameas(margv[1],text_wands)) { prfmsg(0x1e6); outprf(usrnum); }
- else if (sameas(margv[1],text_point)) { prfmsg(0x1e7); outprf(usrnum); }
- else if (sameas(margv[1],text_begger)) { prfmsg(0x1f0); outprf(usrnum); }
- else if (sameas(margv[1],text_donate_2)) { prfmsg(0x1f1); outprf(usrnum); }
- else if (sameas(margv[1],text_multi_class)) { prfmsg(0x199); outprf(usrnum); }
- else if (sameas(margv[1],text_assassin_2)) { prfmsg(0x17); outprf(usrnum); }
- else if (sameas(margv[1],text_sysop) && haskey(syskey)) { prfmsg(0x395); outprf(usrnum); }
- else if (sameas(margv[1],text_items) && haskey(syskey)) { prfmsg(0x396); outprf(usrnum); }
- else { prfmsg(0x55); outprf(usrnum); }
+ if (margc==1) { prfmsg(85); outprf(usrnum); }
+ else if (sameas(margv[1],text_statistics)) { prfmsg(231); outprf(usrnum); }
+ else if (sameas(margv[1],text_limits)) { prfmsg(298); outprf(usrnum); }
+ else if (sameas(margv[1],text_turn)) { prfmsg(367); outprf(usrnum); }
+ else if (sameas(margv[1],text_fumble)) { prfmsg(366); outprf(usrnum); }
+ else if (sameas(margv[1],text_lycanthropy)) { prfmsg(370); outprf(usrnum); }
+ else if (sameas(margv[1],text_equip)) { prfmsg(374); outprf(usrnum); }
+ else if (sameas(margv[1],text_rings)) { prfmsg(375); outprf(usrnum); }
+ else if (sameas(margv[1],text_graphics)) { prfmsg(376); outprf(usrnum); }
+ else if (sameas(margv[1],text_familiars)) { prfmsg(378); outprf(usrnum); }
+ else if (sameas(margv[1],text_dietys)) { prfmsg(379); outprf(usrnum); }
+ else if (sameas(margv[1],text_food)) { prfmsg(401); outprf(usrnum); }
+ else if (sameas(margv[1],text_eat)) { prfmsg(402); outprf(usrnum); }
+ else if (sameas(margv[1],text_open)) { prfmsg(403); outprf(usrnum); }
+ else if (sameas(margv[1],text_chests)) { prfmsg(404); outprf(usrnum); }
+ else if (sameas(margv[1],text_suicide)) { prfmsg(408); outprf(usrnum); }
+ else if (sameas(margv[1],text_advanced)) { prfmsg(424); outprf(usrnum); }
+ else if (sameas(margv[1],text_wands)) { prfmsg(486); outprf(usrnum); }
+ else if (sameas(margv[1],text_point)) { prfmsg(487); outprf(usrnum); }
+ else if (sameas(margv[1],text_begger)) { prfmsg(496); outprf(usrnum); }
+ else if (sameas(margv[1],text_donate_2)) { prfmsg(497); outprf(usrnum); }
+ else if (sameas(margv[1],text_multi_class)) { prfmsg(409); outprf(usrnum); }
+ else if (sameas(margv[1],text_assassin_2)) { prfmsg(23); outprf(usrnum); }
+ else if (sameas(margv[1],text_sysop) && haskey(syskey)) { prfmsg(917); outprf(usrnum); }
+ else if (sameas(margv[1],text_items) && haskey(syskey)) { prfmsg(918); outprf(usrnum); }
+ else { prfmsg(85); outprf(usrnum); }
 }
 
 /* Handle the count command.
@@ -2281,35 +2281,35 @@ void far _loadds get_command(void)
 #pragma option -Oe -Ob
 void far _loadds get_special_item(void)
 {
- if (cur_player->weapon==6 && sameas(margv[1],text_hammer_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==7 && sameas(margv[1],text_staff_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==8 && sameas(margv[1],text_rock_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==9 && sameas(margv[1],text_whip_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==10 && sameas(margv[1],text_battleaxe_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==11 && sameas(margv[1],text_spear_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==12 && sameas(margv[1],text_club_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==13 && sameas(margv[1],text_broadsword_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==14 && sameas(margv[1],text_knife_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==15 && sameas(margv[1],text_bastardsword_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==16 && sameas(margv[1],text_handaxe_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==17 && sameas(margv[1],text_halberd_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==18 && sameas(margv[1],text_foil_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==19 && sameas(margv[1],text_ivorysword_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==20 && sameas(margv[1],text_crystalsword_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==21 && sameas(margv[1],text_cudgel_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==22 && sameas(margv[1],text_tusk_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==23 && sameas(margv[1],text_lance_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==24 && sameas(margv[1],text_pike_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==25 && sameas(margv[1],text_sledgehammer_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==26 && sameas(margv[1],text_bladed_pole_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==27 && sameas(margv[1],text_katana_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==28 && sameas(margv[1],text_thunderbolt_2)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==29 && sameas(margv[1],text_powerstaff_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==30 && sameas(margv[1],text_masmune_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->weapon==31 && sameas(margv[1],text_runeblade_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30d); outprf(usrnum); barrier=0; return; }
- if (cur_player->shield==1 && sameas(margv[1],text_shield_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30e); outprf(usrnum); barrier=0; return; }
- if (cur_player->shield==2 && sameas(margv[1],text_buckler_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30e); outprf(usrnum); barrier=0; return; }
- if (cur_player->shield==3 && sameas(margv[1],text_shell_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(0x30e); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==6 && sameas(margv[1],text_hammer_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==7 && sameas(margv[1],text_staff_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==8 && sameas(margv[1],text_rock_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==9 && sameas(margv[1],text_whip_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==10 && sameas(margv[1],text_battleaxe_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==11 && sameas(margv[1],text_spear_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==12 && sameas(margv[1],text_club_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==13 && sameas(margv[1],text_broadsword_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==14 && sameas(margv[1],text_knife_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==15 && sameas(margv[1],text_bastardsword_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==16 && sameas(margv[1],text_handaxe_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==17 && sameas(margv[1],text_halberd_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==18 && sameas(margv[1],text_foil_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==19 && sameas(margv[1],text_ivorysword_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==20 && sameas(margv[1],text_crystalsword_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==21 && sameas(margv[1],text_cudgel_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==22 && sameas(margv[1],text_tusk_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==23 && sameas(margv[1],text_lance_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==24 && sameas(margv[1],text_pike_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==25 && sameas(margv[1],text_sledgehammer_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==26 && sameas(margv[1],text_bladed_pole_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==27 && sameas(margv[1],text_katana_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==28 && sameas(margv[1],text_thunderbolt_2)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==29 && sameas(margv[1],text_powerstaff_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==30 && sameas(margv[1],text_masmune_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->weapon==31 && sameas(margv[1],text_runeblade_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
+ if (cur_player->shield==1 && sameas(margv[1],text_shield_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(782); outprf(usrnum); barrier=0; return; }
+ if (cur_player->shield==2 && sameas(margv[1],text_buckler_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(782); outprf(usrnum); barrier=0; return; }
+ if (cur_player->shield==3 && sameas(margv[1],text_shell_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(782); outprf(usrnum); barrier=0; return; }
  if (cur_player->gloves>=1 && (sameas(margv[1],text_gloves_3) || sameas(margv[1],text_gauntlets_3) || sameas(margv[1],text_talons_3) || sameas(margv[1],text_dragonclaws_3))) { btuxmt(usrnum,text_you_will_have_to_remove); return; }
  if (cur_room->nitems>=15) {
   if (sameas(margv[1],text_wand_2)) cur_player->wand_charges=0;
@@ -2319,16 +2319,16 @@ void far _loadds get_special_item(void)
   if (sameas(margv[1],text_branch_2)) cur_player->branch_charges=0;
   if (cur_item->flags&0x4000) cur_player->has_magic_weapon=0;
   if (sameas(margv[1],text_key_2) && cur_player->key_room>0) cur_player->key_room=0;
-  remove_my_pack_item(found_item_idx); prfmsg(0x30f); outprf(usrnum);
-  prfmsg(0x310,cur_player->shown_name,possessive_pronoun(cur_player),cur_item->name);
+  remove_my_pack_item(found_item_idx); prfmsg(783); outprf(usrnum);
+  prfmsg(784,cur_player->shown_name,possessive_pronoun(cur_player),cur_item->name);
  } else {
   remove_my_pack_item(found_item_idx);
-  if (sameas(margv[1],text_wand_2)) { cur_player->wand_charges=0; prfmsg(0x311); outprf(usrnum); }
-  if (sameas(margv[1],text_rod_2)) { cur_player->rod_charges=0; prfmsg(0x311); outprf(usrnum); }
-  if (sameas(margv[1],text_baton_2)) { cur_player->baton_charges=0; prfmsg(0x311); outprf(usrnum); }
-  if (sameas(margv[1],text_stick_2)) { cur_player->stick_charges=0; prfmsg(0x311); outprf(usrnum); }
-  if (sameas(margv[1],text_branch_2)) { cur_player->branch_charges=0; prfmsg(0x311); outprf(usrnum); }
-  if (cur_item->flags&0x4000) { cur_player->has_magic_weapon=0; prfmsg(0x312); outprf(usrnum); }
+  if (sameas(margv[1],text_wand_2)) { cur_player->wand_charges=0; prfmsg(785); outprf(usrnum); }
+  if (sameas(margv[1],text_rod_2)) { cur_player->rod_charges=0; prfmsg(785); outprf(usrnum); }
+  if (sameas(margv[1],text_baton_2)) { cur_player->baton_charges=0; prfmsg(785); outprf(usrnum); }
+  if (sameas(margv[1],text_stick_2)) { cur_player->stick_charges=0; prfmsg(785); outprf(usrnum); }
+  if (sameas(margv[1],text_branch_2)) { cur_player->branch_charges=0; prfmsg(785); outprf(usrnum); }
+  if (cur_item->flags&0x4000) { cur_player->has_magic_weapon=0; prfmsg(786); outprf(usrnum); }
   if (sameas(margv[1],text_key_2) && cur_player->key_room>0) cur_player->key_room=0;
   add_item_here(cur_item); enter_room_quietly(cur_player->room,cur_player);
   btuxmt(usrnum,text_dropped);
@@ -2370,11 +2370,11 @@ void far _loadds drop_command(void)
        (cur_player->iron_rings>=1 && sameas(margv[1],text_iron_ring_2)) ||
        (cur_player->gold_rings>=1 && sameas(margv[1],text_gold_ring_2)) ||
        (cur_player->silver_rings>=1 && sameas(margv[1],text_silver_ring_2))) btuxmt(usrnum,text_you_will_have_to_rem_2);
-   else if (cur_player->weapon==1 && sameas(margv[1],text_shortsword_3)) { prfmsg(0x30d); outprf(usrnum); }
-   else if (cur_player->weapon==2 && sameas(margv[1],text_dagger_3)) { prfmsg(0x30d); outprf(usrnum); }
-   else if (cur_player->weapon==3 && sameas(margv[1],text_longsword_3)) { prfmsg(0x30d); outprf(usrnum); }
-   else if (cur_player->weapon==4 && sameas(margv[1],text_greatsword_3)) { prfmsg(0x30d); outprf(usrnum); }
-   else if (cur_player->weapon==5 && sameas(margv[1],text_mace_3)) { prfmsg(0x30d); outprf(usrnum); }
+   else if (cur_player->weapon==1 && sameas(margv[1],text_shortsword_3)) { prfmsg(781); outprf(usrnum); }
+   else if (cur_player->weapon==2 && sameas(margv[1],text_dagger_3)) { prfmsg(781); outprf(usrnum); }
+   else if (cur_player->weapon==3 && sameas(margv[1],text_longsword_3)) { prfmsg(781); outprf(usrnum); }
+   else if (cur_player->weapon==4 && sameas(margv[1],text_greatsword_3)) { prfmsg(781); outprf(usrnum); }
+   else if (cur_player->weapon==5 && sameas(margv[1],text_mace_3)) { prfmsg(781); outprf(usrnum); }
    else get_special_item();
   } else btuxmt(usrnum,text_you_don_t_have_one);
  } else btuxmt(usrnum,text_i_don_t_understand_2);
@@ -2394,56 +2394,56 @@ void far _loadds take_item_by_name(char far *key)
 {
  register int duration=4,roll;
  roll=random_in_range(1,1000); setmbk(text_msgs);
- if ((cur_item=find_item_here(key))==0) { prfmsg(0x31d,key); outprf(usrnum); }
+ if ((cur_item=find_item_here(key))==0) { prfmsg(797,key); outprf(usrnum); }
  else if (!(cur_item->flags&4)) { prfmsg(cur_item->read_msg); outprf(usrnum); }
- else if (cur_player->nitems>=15) { prfmsg(0x31e); outprf(usrnum); }
+ else if (cur_player->nitems>=15) { prfmsg(798); outprf(usrnum); }
  else if (room_array[cur_player->room].nmons==1 && ((cur_player->room>=56 && cur_player->room<=183) || cur_player->room==218 || (cur_player->room>=233 && cur_player->room<=289) || (cur_player->room>=295 && cur_player->room<=385) || (cur_player->room>=394 && cur_player->room<=500) || cur_player->room==2) && cur_player->room!=489) {
   if (haskey(syskey) && cur_player->class_num==6) {
-   if (sameas(margv[1],text_wand_2)) { if (cur_player->wand_charges>0) { prfmsg(0x31f); outprf(usrnum); } else cur_player->wand_charges=duration; }
-   if (sameas(margv[1],text_rod_2)) { if (cur_player->rod_charges>0) { prfmsg(0x320); outprf(usrnum); } else cur_player->rod_charges=duration; }
-   if (sameas(margv[1],text_baton_2)) { if (cur_player->baton_charges>0) { prfmsg(0x321); outprf(usrnum); } else cur_player->baton_charges=duration; }
-   if (sameas(margv[1],text_stick_2)) { if (cur_player->stick_charges>0) { prfmsg(0x322); outprf(usrnum); } else cur_player->stick_charges=duration; }
-   if (sameas(margv[1],text_branch_2)) { if (cur_player->branch_charges>0) { prfmsg(0x323); outprf(usrnum); } else cur_player->branch_charges=duration; }
+   if (sameas(margv[1],text_wand_2)) { if (cur_player->wand_charges>0) { prfmsg(799); outprf(usrnum); } else cur_player->wand_charges=duration; }
+   if (sameas(margv[1],text_rod_2)) { if (cur_player->rod_charges>0) { prfmsg(800); outprf(usrnum); } else cur_player->rod_charges=duration; }
+   if (sameas(margv[1],text_baton_2)) { if (cur_player->baton_charges>0) { prfmsg(801); outprf(usrnum); } else cur_player->baton_charges=duration; }
+   if (sameas(margv[1],text_stick_2)) { if (cur_player->stick_charges>0) { prfmsg(802); outprf(usrnum); } else cur_player->stick_charges=duration; }
+   if (sameas(margv[1],text_branch_2)) { if (cur_player->branch_charges>0) { prfmsg(803); outprf(usrnum); } else cur_player->branch_charges=duration; }
    remove_item_here(found_item_idx); add_my_pack_item(cur_item,0); enter_room_quietly(cur_player->room,cur_player); btuxmt(usrnum,text_taken);
   }
   if (cur_player->hide_state>=1 && roll>=950) {
-   if (sameas(margv[1],text_wand_2)) { if (cur_player->wand_charges>0) { prfmsg(0x31f); outprf(usrnum); } else cur_player->wand_charges=duration; }
-   if (sameas(margv[1],text_rod_2)) { if (cur_player->rod_charges>0) { prfmsg(0x320); outprf(usrnum); } else cur_player->rod_charges=duration; }
-   if (sameas(margv[1],text_baton_2)) { if (cur_player->baton_charges>0) { prfmsg(0x321); outprf(usrnum); } else cur_player->baton_charges=duration; }
-   if (sameas(margv[1],text_stick_2)) { if (cur_player->stick_charges>0) { prfmsg(0x322); outprf(usrnum); } else cur_player->stick_charges=duration; }
-   if (sameas(margv[1],text_branch_2)) { if (cur_player->branch_charges>0) { prfmsg(0x323); outprf(usrnum); } else cur_player->branch_charges=duration; }
-   if ((cur_item->flags&0x4000) && cur_player->has_magic_weapon>0) { prfmsg(0x324); outprf(usrnum); }
+   if (sameas(margv[1],text_wand_2)) { if (cur_player->wand_charges>0) { prfmsg(799); outprf(usrnum); } else cur_player->wand_charges=duration; }
+   if (sameas(margv[1],text_rod_2)) { if (cur_player->rod_charges>0) { prfmsg(800); outprf(usrnum); } else cur_player->rod_charges=duration; }
+   if (sameas(margv[1],text_baton_2)) { if (cur_player->baton_charges>0) { prfmsg(801); outprf(usrnum); } else cur_player->baton_charges=duration; }
+   if (sameas(margv[1],text_stick_2)) { if (cur_player->stick_charges>0) { prfmsg(802); outprf(usrnum); } else cur_player->stick_charges=duration; }
+   if (sameas(margv[1],text_branch_2)) { if (cur_player->branch_charges>0) { prfmsg(803); outprf(usrnum); } else cur_player->branch_charges=duration; }
+   if ((cur_item->flags&0x4000) && cur_player->has_magic_weapon>0) { prfmsg(804); outprf(usrnum); }
    if ((cur_item->flags&0x4000) && cur_player->has_magic_weapon==0) cur_player->has_magic_weapon=1;
    remove_item_here(found_item_idx); add_my_pack_item(cur_item,0); enter_room_quietly(cur_player->room,cur_player); btuxmt(usrnum,text_taken);
-  } else if (cur_player->hide_state>=1 && roll<950) { prfmsg(0x325); outprf(usrnum); }
-  else { prfmsg(0x326); outprf(usrnum); }
+  } else if (cur_player->hide_state>=1 && roll<950) { prfmsg(805); outprf(usrnum); }
+  else { prfmsg(806); outprf(usrnum); }
  }
  else if (room_array[cur_player->room].nmons>1 && ((cur_player->room>=56 && cur_player->room<=183) || cur_player->room==218 || (cur_player->room>=233 && cur_player->room<=289) || (cur_player->room>=295 && cur_player->room<=385) || cur_player->room==2 || (cur_player->room>=394 && cur_player->room<=500)) && cur_player->room!=489) {
   if (haskey(syskey)) {
-   if (sameas(margv[1],text_wand_2)) { if (cur_player->wand_charges>0) { prfmsg(0x31f); outprf(usrnum); } else cur_player->wand_charges=duration; }
-   if (sameas(margv[1],text_rod_2)) { if (cur_player->rod_charges>0) { prfmsg(0x320); outprf(usrnum); } else cur_player->rod_charges=duration; }
-   if (sameas(margv[1],text_baton_2)) { if (cur_player->baton_charges>0) { prfmsg(0x321); outprf(usrnum); } else cur_player->baton_charges=duration; }
-   if (sameas(margv[1],text_stick_2)) { if (cur_player->stick_charges>0) { prfmsg(0x322); outprf(usrnum); } else cur_player->stick_charges=duration; }
-   if (sameas(margv[1],text_branch_2)) { if (cur_player->branch_charges>0) { prfmsg(0x323); outprf(usrnum); } else cur_player->branch_charges=duration; }
+   if (sameas(margv[1],text_wand_2)) { if (cur_player->wand_charges>0) { prfmsg(799); outprf(usrnum); } else cur_player->wand_charges=duration; }
+   if (sameas(margv[1],text_rod_2)) { if (cur_player->rod_charges>0) { prfmsg(800); outprf(usrnum); } else cur_player->rod_charges=duration; }
+   if (sameas(margv[1],text_baton_2)) { if (cur_player->baton_charges>0) { prfmsg(801); outprf(usrnum); } else cur_player->baton_charges=duration; }
+   if (sameas(margv[1],text_stick_2)) { if (cur_player->stick_charges>0) { prfmsg(802); outprf(usrnum); } else cur_player->stick_charges=duration; }
+   if (sameas(margv[1],text_branch_2)) { if (cur_player->branch_charges>0) { prfmsg(803); outprf(usrnum); } else cur_player->branch_charges=duration; }
    remove_item_here(found_item_idx); add_my_pack_item(cur_item,0); enter_room_quietly(cur_player->room,cur_player); btuxmt(usrnum,text_taken);
   } else if (cur_player->hide_state>=1 && roll>=950) {
-   if (sameas(margv[1],text_wand_2)) { if (cur_player->wand_charges>0) { prfmsg(0x31f); outprf(usrnum); } else cur_player->wand_charges=duration; }
-   if (sameas(margv[1],text_rod_2)) { if (cur_player->rod_charges>0) { prfmsg(0x320); outprf(usrnum); } else cur_player->rod_charges=duration; }
-   if (sameas(margv[1],text_baton_2)) { if (cur_player->baton_charges>0) { prfmsg(0x321); outprf(usrnum); } else cur_player->baton_charges=duration; }
-   if (sameas(margv[1],text_stick_2)) { if (cur_player->stick_charges>0) { prfmsg(0x322); outprf(usrnum); } else cur_player->stick_charges=duration; }
-   if (sameas(margv[1],text_branch_2)) { if (cur_player->branch_charges>0) { prfmsg(0x323); outprf(usrnum); } else cur_player->branch_charges=duration; }
-   if ((cur_item->flags&0x4000) && cur_player->has_magic_weapon>0) { prfmsg(0x324); outprf(usrnum); }
+   if (sameas(margv[1],text_wand_2)) { if (cur_player->wand_charges>0) { prfmsg(799); outprf(usrnum); } else cur_player->wand_charges=duration; }
+   if (sameas(margv[1],text_rod_2)) { if (cur_player->rod_charges>0) { prfmsg(800); outprf(usrnum); } else cur_player->rod_charges=duration; }
+   if (sameas(margv[1],text_baton_2)) { if (cur_player->baton_charges>0) { prfmsg(801); outprf(usrnum); } else cur_player->baton_charges=duration; }
+   if (sameas(margv[1],text_stick_2)) { if (cur_player->stick_charges>0) { prfmsg(802); outprf(usrnum); } else cur_player->stick_charges=duration; }
+   if (sameas(margv[1],text_branch_2)) { if (cur_player->branch_charges>0) { prfmsg(803); outprf(usrnum); } else cur_player->branch_charges=duration; }
+   if ((cur_item->flags&0x4000) && cur_player->has_magic_weapon>0) { prfmsg(804); outprf(usrnum); }
    else if ((cur_item->flags&0x4000) && cur_player->has_magic_weapon==0) cur_player->has_magic_weapon=1;
    remove_item_here(found_item_idx); add_my_pack_item(cur_item,0); enter_room_quietly(cur_player->room,cur_player); btuxmt(usrnum,text_taken);
-  } else if (cur_player->hide_state>=1 && roll<950) { prfmsg(0x327); outprf(usrnum); }
-  else { prfmsg(0x328); outprf(usrnum); }
+  } else if (cur_player->hide_state>=1 && roll<950) { prfmsg(807); outprf(usrnum); }
+  else { prfmsg(808); outprf(usrnum); }
  } else {
-   if (sameas(margv[1],text_wand_2)) { if (cur_player->wand_charges>0) { prfmsg(0x31f); outprf(usrnum); } else cur_player->wand_charges=duration; }
-   if (sameas(margv[1],text_rod_2)) { if (cur_player->rod_charges>0) { prfmsg(0x320); outprf(usrnum); } else cur_player->rod_charges=duration; }
-   if (sameas(margv[1],text_baton_2)) { if (cur_player->baton_charges>0) { prfmsg(0x321); outprf(usrnum); } else cur_player->baton_charges=duration; }
-   if (sameas(margv[1],text_stick_2)) { if (cur_player->stick_charges>0) { prfmsg(0x322); outprf(usrnum); } else cur_player->stick_charges=duration; }
-   if (sameas(margv[1],text_branch_2)) { if (cur_player->branch_charges>0) { prfmsg(0x323); outprf(usrnum); } else cur_player->branch_charges=duration; }
-   if ((cur_item->flags&0x4000) && cur_player->has_magic_weapon>0) { prfmsg(0x324); outprf(usrnum); }
+   if (sameas(margv[1],text_wand_2)) { if (cur_player->wand_charges>0) { prfmsg(799); outprf(usrnum); } else cur_player->wand_charges=duration; }
+   if (sameas(margv[1],text_rod_2)) { if (cur_player->rod_charges>0) { prfmsg(800); outprf(usrnum); } else cur_player->rod_charges=duration; }
+   if (sameas(margv[1],text_baton_2)) { if (cur_player->baton_charges>0) { prfmsg(801); outprf(usrnum); } else cur_player->baton_charges=duration; }
+   if (sameas(margv[1],text_stick_2)) { if (cur_player->stick_charges>0) { prfmsg(802); outprf(usrnum); } else cur_player->stick_charges=duration; }
+   if (sameas(margv[1],text_branch_2)) { if (cur_player->branch_charges>0) { prfmsg(803); outprf(usrnum); } else cur_player->branch_charges=duration; }
+   if ((cur_item->flags&0x4000) && cur_player->has_magic_weapon>0) { prfmsg(804); outprf(usrnum); }
    else if ((cur_item->flags&0x4000) && cur_player->has_magic_weapon==0) cur_player->has_magic_weapon=1;
    remove_item_here(found_item_idx); add_my_pack_item(cur_item,0); enter_room_quietly(cur_player->room,cur_player); btuxmt(usrnum,text_taken);
   prf(text_has_taken_the,cur_player->shown_name,cur_item->name); send_to_others_in_room();
@@ -2466,7 +2466,7 @@ void far _loadds offer_item_command(void)
   if (sameas(margv[1],text_corpse)) {
    if (a<=25) {
     remove_item_here(found_item_idx); enter_room_quietly(cur_player->room,cur_player);
-    prfmsg(0x102); prfmsg(0x107); outprf(usrnum);
+    prfmsg(258); prfmsg(263); outprf(usrnum);
    } else if (a>25 && a<=50) {
     if (cur_player->room>=50 && cur_player->room<=69) { a=random_in_range(10,100); random_in_range(1,5); }
     else if (cur_player->room>=70 && cur_player->room<=141) { a=random_in_range(100,750); }
@@ -2476,7 +2476,7 @@ void far _loadds offer_item_command(void)
     else if (cur_player->room>=283 && cur_player->room<=499) { a=random_in_range(1000,10000);  }
     else { a=random_in_range(1,50); random_in_range(1,15); }
     remove_item_here(found_item_idx); enter_room_quietly(cur_player->room,cur_player);
-    prfmsg(0x108,a); outprf(usrnum); cur_player->gold+=a;
+    prfmsg(264,a); outprf(usrnum); cur_player->gold+=a;
    } else if (a>50 && a<=75) {
     if (cur_player->room>=50 && cur_player->room<=69) { random_in_range(10,100); b=random_in_range(1,5); }
     else if (cur_player->room>=70 && cur_player->room<=141) { random_in_range(100,750); b=110; }
@@ -2487,7 +2487,7 @@ void far _loadds offer_item_command(void)
     else { random_in_range(1,50); b=random_in_range(1,15); }
     remove_item_here(found_item_idx); add_item_here(&item_table[b]);
     enter_room_quietly(cur_player->room,cur_player);
-    prfmsg(0x109,item_table[b].name); outprf(usrnum);
+    prfmsg(265,item_table[b].name); outprf(usrnum);
    } else {
     if (cur_player->room>=50 && cur_player->room<=69) { a=random_in_range(10,100); b=random_in_range(1,5); }
     else if (cur_player->room>=70 && cur_player->room<=141) { a=random_in_range(100,750); b=110; }
@@ -2498,13 +2498,13 @@ void far _loadds offer_item_command(void)
     else { a=random_in_range(1,50); b=random_in_range(1,15); }
     remove_item_here(found_item_idx); add_item_here(&item_table[b]);
     enter_room_quietly(cur_player->room,cur_player);
-    prfmsg(0x10a,item_table[b].name,a); outprf(usrnum);
+    prfmsg(266,item_table[b].name,a); outprf(usrnum);
     cur_player->gold+=a;
    }
-  } else { prfmsg(0x102); outprf(usrnum); }
+  } else { prfmsg(258); outprf(usrnum); }
  } else {
-  if (margc>=2 && (cur_item=find_item_here(margv[1]))!=0) { prfmsg(0x102); outprf(usrnum); }
-  else { prfmsg(0x102); outprf(usrnum); }
+  if (margc>=2 && (cur_item=find_item_here(margv[1]))!=0) { prfmsg(258); outprf(usrnum); }
+  else { prfmsg(258); outprf(usrnum); }
  }
 }
 
@@ -2519,13 +2519,13 @@ void far _loadds search_command(void)
 {
  strip_articles(); setmbk(text_msgs);
  if (!sameas(margv[1],text_corpse)) {
-  if (cur_player->dead==1) { prfmsg(0x329); outprf(usrnum); }
-  else if (cur_player->stone>0) { prfmsg(0x32a); outprf(usrnum); }
-  else if ((cur_item=find_item_in_my_pack(margv[1]))!=0) { prfmsg(0x32b); outprf(usrnum); }
-  else { prfmsg(0x32c); outprf(usrnum); }
+  if (cur_player->dead==1) { prfmsg(809); outprf(usrnum); }
+  else if (cur_player->stone>0) { prfmsg(810); outprf(usrnum); }
+  else if ((cur_item=find_item_in_my_pack(margv[1]))!=0) { prfmsg(811); outprf(usrnum); }
+  else { prfmsg(812); outprf(usrnum); }
  } else {
-  if (cur_player->dead==1) { prfmsg(0x329); outprf(usrnum); }
-  else if (cur_player->stone>0) { prfmsg(0x32a); outprf(usrnum); }
+  if (cur_player->dead==1) { prfmsg(809); outprf(usrnum); }
+  else if (cur_player->stone>0) { prfmsg(810); outprf(usrnum); }
   else offer_item_command();
  }
 }
@@ -2545,7 +2545,7 @@ void far _loadds search_item_here(void)
  if (margc>=2 && (cur_item=find_item_here(margv[1]))!=0) {
   if (sameas(margv[1],text_chest)) {
    if (a<=25) {
-    remove_item_here(found_item_idx); prfmsg(0x102); prfmsg(0x103); outprf(usrnum);
+    remove_item_here(found_item_idx); prfmsg(258); prfmsg(259); outprf(usrnum);
    } else if (a>25 && a<=50) {
     if (cur_player->room>=50 && cur_player->room<=69) { b=random_in_range(10,100); random_in_range(1,5); }
     else if (cur_player->room>=70 && cur_player->room<=151) { b=random_in_range(100,750); random_in_range(1,27); }
@@ -2553,7 +2553,7 @@ void far _loadds search_item_here(void)
     else if (cur_player->room>=214 && cur_player->room<=282) { b=random_in_range(750,2500); random_in_range(40,54); }
     else if (cur_player->room>=283 && cur_player->room<=499) { b=random_in_range(1000,5000); random_in_range(63,105); }
     else { b=random_in_range(1,50); random_in_range(1,15); }
-    remove_item_here(found_item_idx); prfmsg(0x104,b); outprf(usrnum);
+    remove_item_here(found_item_idx); prfmsg(260,b); outprf(usrnum);
     cur_player->gold+=b;
    } else if (a>50 && a<=75) {
     if (cur_player->room>=50 && cur_player->room<=69) { random_in_range(10,100); a=random_in_range(1,5); }
@@ -2564,7 +2564,7 @@ void far _loadds search_item_here(void)
     else { random_in_range(1,50); a=random_in_range(1,15); }
     if (a==62) a=random_in_range(63,71);
     remove_item_here(found_item_idx); add_item_here(&item_table[a]);
-    prfmsg(0x105,item_table[a].name); outprf(usrnum);
+    prfmsg(261,item_table[a].name); outprf(usrnum);
    } else {
     if (cur_player->room>=50 && cur_player->room<=69) { b=random_in_range(10,100); a=random_in_range(1,5); }
     else if (cur_player->room>=70 && cur_player->room<=151) { b=random_in_range(100,750); a=random_in_range(1,27); }
@@ -2574,13 +2574,13 @@ void far _loadds search_item_here(void)
     else { b=random_in_range(1,50); a=random_in_range(1,15); }
     if (a==62) a=random_in_range(63,71);
     remove_item_here(found_item_idx); add_item_here(&item_table[a]);
-    prfmsg(0x106,item_table[a].name,b); outprf(usrnum);
+    prfmsg(262,item_table[a].name,b); outprf(usrnum);
     cur_player->gold+=b;
    }
-  } else { prfmsg(0x102); outprf(usrnum); }
+  } else { prfmsg(258); outprf(usrnum); }
  } else {
-  if (margc>=2 && (cur_item=find_item_here(margv[1]))!=0) { prfmsg(0x102); outprf(usrnum); }
-  else { prfmsg(0x102); outprf(usrnum); }
+  if (margc>=2 && (cur_item=find_item_here(margv[1]))!=0) { prfmsg(258); outprf(usrnum); }
+  else { prfmsg(258); outprf(usrnum); }
  }
 }
 
@@ -2602,24 +2602,24 @@ void far _loadds open_command(void)
  d=random_in_range(1,11);
  strip_articles(); setmbk(text_msgs);
  if (!sameas(margv[1],text_chest)) {
-  if (cur_player->dead==1) { prfmsg(0x329); outprf(usrnum); }
-  else if (cur_player->stone>0) { prfmsg(0x32a); outprf(usrnum); }
-  else if ((cur_item=find_item_in_my_pack(margv[1]))!=0) { prfmsg(0x32d); outprf(usrnum); }
-  else { prfmsg(0x32c); outprf(usrnum); }
- } else if (cur_player->dead==1) { prfmsg(0x329); outprf(usrnum); }
- else if (cur_player->stone>0) { prfmsg(0x32a); outprf(usrnum); }
+  if (cur_player->dead==1) { prfmsg(809); outprf(usrnum); }
+  else if (cur_player->stone>0) { prfmsg(810); outprf(usrnum); }
+  else if ((cur_item=find_item_in_my_pack(margv[1]))!=0) { prfmsg(813); outprf(usrnum); }
+  else { prfmsg(812); outprf(usrnum); }
+ } else if (cur_player->dead==1) { prfmsg(809); outprf(usrnum); }
+ else if (cur_player->stone>0) { prfmsg(810); outprf(usrnum); }
  else {
   if (cur_player->class_num!=3 && (cur_player->dexterity<14 || d>10) && a>20) {
-   if ((cur_item=find_item_here(margv[1]))==0) { prfmsg(0x102); outprf(usrnum); }
+   if ((cur_item=find_item_here(margv[1]))==0) { prfmsg(258); outprf(usrnum); }
    else {
-    if (b<=30) { prfmsg(0x21f); outprf(usrnum); cur_player->diseased=1; search_item_here(); }
-    else if (b>30 && b<=70) { prfmsg(0x220); outprf(usrnum); cur_player->blind_timer=4; search_item_here(); }
+    if (b<=30) { prfmsg(543); outprf(usrnum); cur_player->diseased=1; search_item_here(); }
+    else if (b>30 && b<=70) { prfmsg(544); outprf(usrnum); cur_player->blind_timer=4; search_item_here(); }
     else if (b>70 && b<=90) {
-     prfmsg(0x221,c); outprf(usrnum); cur_player->hit_points-=c;
+     prfmsg(545,c); outprf(usrnum); cur_player->hit_points-=c;
      current_player_dies(cur_player); remove_item_here(110);
-    } else if (b>90 && b<=95) { prfmsg(0x222); outprf(usrnum); cur_player->stone=1; }
+    } else if (b>90 && b<=95) { prfmsg(546); outprf(usrnum); cur_player->stone=1; }
     else {
-     prfmsg(0x223); outprf(usrnum);
+     prfmsg(547); outprf(usrnum);
      cur_player->hit_max-=2;
      cur_player->hit_points=cur_player->hit_max;
      cur_player->hit_base=cur_player->hit_max;

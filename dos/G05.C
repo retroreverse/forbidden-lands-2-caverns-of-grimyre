@@ -242,23 +242,23 @@ int far _loadds can_cast_here(void)
      (cur_player->room>=184 && cur_player->room<=189) ||
      (cur_player->room>=226 && cur_player->room<=232) ||
      (cur_player->room>=386 && cur_player->room<=393)) {
-  prfmsg(0x128); outprf(usrnum);
+  prfmsg(296); outprf(usrnum);
   cur_player->spell_points=0;
   return 0;
  }
- if (cur_player->animal_timer>=1) { prfmsg(0x344); outprf(usrnum); return 0; }
- else if (cur_player->dead>=1) { prfmsg(0x345); outprf(usrnum); return 0; }
+ if (cur_player->animal_timer>=1) { prfmsg(836); outprf(usrnum); return 0; }
+ else if (cur_player->dead>=1) { prfmsg(837); outprf(usrnum); return 0; }
  else if (cur_player->intelligence<14 && (cur_player->class_num==2 || cur_player->class_num==7)) {
-  prfmsg(0x346); outprf(usrnum); return 0;
+  prfmsg(838); outprf(usrnum); return 0;
  }
  else if (cur_player->wisdom<14 && (cur_player->class_num==4 || cur_player->class_num==8)) {
-  prfmsg(0x347); outprf(usrnum); return 0;
+  prfmsg(839); outprf(usrnum); return 0;
  }
- else if (cur_player->stone>0) { prfmsg(0x348); outprf(usrnum); return 0; }
+ else if (cur_player->stone>0) { prfmsg(840); outprf(usrnum); return 0; }
  else if ((cur_player->class_num==2 || cur_player->class_num==7) && cur_player->familiar==0) {
-  prfmsg(0x349); outprf(usrnum); return 0;
+  prfmsg(841); outprf(usrnum); return 0;
  }
- else if (cur_player->action_count>0) { prfmsg(0x226); outprf(usrnum); return 0; }
+ else if (cur_player->action_count>0) { prfmsg(550); outprf(usrnum); return 0; }
  return 1;
 }
 
@@ -275,11 +275,11 @@ void far _loadds spell_heal(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room==-1 || !can_cast_here()) return;
    if (margc>=3 && find_player_in_my_room(margv[2])) {
-    if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); return; }
-    if (target_player->diseased==1) { prfmsg(0x351); outprf(usrnum); return; }
-    if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); return; }
-    if (target_player->dead>0) { prfmsg(0x118); outprf(usrnum); return; }
-    prfmsg(0x353,target_player->shown_name); outprf(usrnum);
+    if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); return; }
+    if (target_player->diseased==1) { prfmsg(849); outprf(usrnum); return; }
+    if (target_player->stone>0) { prfmsg(280); outprf(usrnum); return; }
+    if (target_player->dead>0) { prfmsg(280); outprf(usrnum); return; }
+    prfmsg(851,target_player->shown_name); outprf(usrnum);
     prf(text_casts_heal_on_you,cur_player->shown_name); outprf(target_player->channel);
     cur_player->experience+=cur_player->level+5;
     target_player->hit_points+=roll+cur_player->level;
@@ -287,13 +287,13 @@ void far _loadds spell_heal(void)
     target_player->hit_points=target_player->hit_max; return;
    } else if (margc==2) {
     if (cur_player->diseased==1) { prf(text_you_must_be_cured); outprf(usrnum); return; }
-    prfmsg(0x117); outprf(usrnum);
+    prfmsg(279); outprf(usrnum);
     cur_player->experience+=cur_player->level+5;
     cur_player->hit_points+=roll+cur_player->level;
     cur_player->hit_max=cur_player->hit_base;
     if (cur_player->hit_points<=cur_player->hit_max) return;
     cur_player->hit_points=cur_player->hit_max; return;
-   } else { prfmsg(0x118); outprf(usrnum); }
+   } else { prfmsg(280); outprf(usrnum); }
 
 }
 
@@ -312,17 +312,17 @@ void far _loadds spell_wounds(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room==-1 || !can_cast_here()) return;
  if (margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
-  if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->dead>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); return; }
-  prfmsg(0x11e,target_player->shown_name,roll1); outprf(usrnum);
-  prfmsg(0x120,cur_player->shown_name,cur_player->level+roll2);
+  if (target_player->stone>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->dead>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); return; }
+  prfmsg(286,target_player->shown_name,roll1); outprf(usrnum);
+  prfmsg(288,cur_player->shown_name,cur_player->level+roll2);
   target_player->hit_points-=cur_player->level+roll2;
   outprf(target_player->channel);
   cur_player->experience+=cur_player->level+5;
   if (target_player->hit_points>0) return;
   cur_player->experience+=target_player->level+5;
-  prfmsg(0x11d,target_player->shown_name);
+  prfmsg(285,target_player->shown_name);
   if (target_player->alignment==1 || target_player->alignment==2) {
    cur_player->good_kills++;
    criminal_alignment_slide();
@@ -335,14 +335,14 @@ void far _loadds spell_wounds(void)
   add_room_item(drop_room,&item_table[112]);
   return;
  } else if (margc>=3 && (cur_monster=find_monster_here(margv[2]))!=0) {
-  prfmsg(0x111,cur_monster->name,cur_player->level+roll2); outprf(usrnum);
+  prfmsg(273,cur_monster->name,cur_player->level+roll2); outprf(usrnum);
   cur_player->experience+=cur_player->level+5;
   cur_monster->hp-=cur_player->level+roll2;
   cur_player->combat_state=0;
   end_fights_in_room();
   if (cur_monster->hp<=0) {
-   prfmsg(0x350); outprf(usrnum);
-   prfmsg(0x35f,cur_monster->name); send_to_room(cur_player->room);
+   prfmsg(848); outprf(usrnum);
+   prfmsg(863,cur_monster->name); send_to_room(cur_player->room);
    cur_player->experience+=cur_monster->experience;
    cur_monster->hp=cur_monster->hp_max;
    remove_monster_here(found_monster_idx);
@@ -353,7 +353,7 @@ void far _loadds spell_wounds(void)
   cur_player->combat_state=cur_monster->number+2;
   return;
  }
- prfmsg(0x118); outprf(usrnum);
+ prfmsg(280); outprf(usrnum);
 }
 
 /* Cast hammer and apply its room and player effects.
@@ -370,17 +370,17 @@ void far _loadds spell_hammer(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room==-1 || !can_cast_here()) return;
  if (margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
-  if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->dead>0) { prfmsg(0x118); outprf(usrnum); return; }
-  prfmsg(0x11e,target_player->shown_name,roll+cur_player->level); outprf(usrnum);
-  prfmsg(0x120,cur_player->shown_name,roll+cur_player->level);
+  if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->stone>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->dead>0) { prfmsg(280); outprf(usrnum); return; }
+  prfmsg(286,target_player->shown_name,roll+cur_player->level); outprf(usrnum);
+  prfmsg(288,cur_player->shown_name,roll+cur_player->level);
   target_player->hit_points-=roll+cur_player->level;
   outprf(target_player->channel);
   cur_player->experience+=cur_player->level+5;
   if (target_player->hit_points>0) return;
   cur_player->experience+=target_player->level+5;
-  prfmsg(0x11d,target_player->shown_name); outprf(usrnum);
+  prfmsg(285,target_player->shown_name); outprf(usrnum);
   cur_player->experience+=target_player->level+5;
   if (target_player->alignment>0 && target_player->alignment<6) {
    cur_player->good_kills++;
@@ -392,14 +392,14 @@ void far _loadds spell_hammer(void)
   add_room_item(drop_room,&item_table[112]);
   return;
  } else if (margc>=3 && (cur_monster=find_monster_here(margv[2]))!=0) {
-  prfmsg(0x111,cur_monster->name,roll+cur_player->level); outprf(usrnum);
+  prfmsg(273,cur_monster->name,roll+cur_player->level); outprf(usrnum);
   cur_player->experience+=cur_player->level+5;
   cur_monster->hp-=roll+cur_player->level;
   cur_player->combat_state=0;
   end_fights_in_room();
   if (cur_monster->hp<=0) {
-   prfmsg(0x350); outprf(usrnum);
-   prfmsg(0x35f,cur_monster->name); send_to_room(cur_player->room);
+   prfmsg(848); outprf(usrnum);
+   prfmsg(863,cur_monster->name); send_to_room(cur_player->room);
    cur_player->experience+=cur_monster->experience;
    cur_monster->hp=cur_monster->hp_max;
    remove_monster_here(found_monster_idx);
@@ -410,7 +410,7 @@ void far _loadds spell_hammer(void)
   cur_player->combat_state=cur_monster->number+2;
   return;
  }
- prfmsg(0x118); outprf(usrnum);
+ prfmsg(280); outprf(usrnum);
 }
 
 /* Cast light and apply its room and player effects.
@@ -438,8 +438,8 @@ void far _loadds spell_light(void)
    cur_player->combat_state=0;
    end_fights_in_room();
    if (cur_monster->hp<=0) {
-    prfmsg(0x350); outprf(usrnum);
-    prfmsg(0x35f,cur_monster->name); send_to_room(cur_player->room);
+    prfmsg(848); outprf(usrnum);
+    prfmsg(863,cur_monster->name); send_to_room(cur_player->room);
     cur_player->experience+=cur_monster->experience;
     cur_monster->hp=cur_monster->hp_max;
     remove_monster_here(found_monster_idx);
@@ -453,7 +453,7 @@ void far _loadds spell_light(void)
   prf(text_the_laughs_at_your_puny,cur_monster->name); outprf(usrnum);
   return;
  }
- prfmsg(0x118); outprf(usrnum);
+ prfmsg(280); outprf(usrnum);
 }
 
 /* Cast protect and apply its room and player effects.
@@ -465,11 +465,11 @@ void far _loadds spell_protect(void)
  setmbk(text_msgs);
  if (can_cast_here()) {
   if (margc==2 && cur_player->protect_timer==0) {
-   prfmsg(0x11f); outprf(usrnum);
+   prfmsg(287); outprf(usrnum);
    cur_player->armour_class+=-2;
    cur_player->protect_timer=11;
    cur_player->experience+=cur_player->level+10;
-  } else { prfmsg(0x118); outprf(usrnum); }
+  } else { prfmsg(280); outprf(usrnum); }
  }
 }
 
@@ -499,7 +499,7 @@ void far _loadds spell_stun(void)
     } else { cur_player->combat_state=0; prf(text_the_monsters_eyes_glaze); outprf(usrnum); return; }
    }
   } while (0);
-  prfmsg(0x118); outprf(usrnum);
+  prfmsg(280); outprf(usrnum);
  }
 }
 
@@ -516,11 +516,11 @@ void far _loadds spell_cure(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room==-1 || !can_cast_here()) return;
  if (margc>=3 && find_player_in_my_room(margv[2])) {
-  if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->diseased==1) { prfmsg(0x351); outprf(usrnum); return; }
-  if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->dead>0) { prfmsg(0x118); outprf(usrnum); return; }
-  prfmsg(0x353,target_player->shown_name); outprf(usrnum);
+  if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->diseased==1) { prfmsg(849); outprf(usrnum); return; }
+  if (target_player->stone>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->dead>0) { prfmsg(280); outprf(usrnum); return; }
+  prfmsg(851,target_player->shown_name); outprf(usrnum);
   prf(text_casts_heal_on_you_2,cur_player->shown_name); outprf(target_player->channel);
   cur_player->experience+=cur_player->level+10;
   target_player->hit_points+=roll+cur_player->level;
@@ -528,13 +528,13 @@ void far _loadds spell_cure(void)
   target_player->hit_points=target_player->hit_max; return;
  } else if (margc==2) {
   if (cur_player->diseased==1) { prf(text_you_are_diseased_and); outprf(usrnum); return; }
-  prfmsg(0x117); outprf(usrnum);
+  prfmsg(279); outprf(usrnum);
   cur_player->experience+=cur_player->level+10;
   cur_player->hit_points+=roll+cur_player->level;
   cur_player->hit_max=cur_player->hit_base;
   if (cur_player->hit_points<=cur_player->hit_max) return;
   cur_player->hit_points=cur_player->hit_max; return;
- } else { prfmsg(0x118); outprf(usrnum); }
+ } else { prfmsg(280); outprf(usrnum); }
 }
 
 /* Cast slash and apply its room and player effects.
@@ -551,16 +551,16 @@ void far _loadds spell_slash(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room==-1 || !can_cast_here()) return;
  if (margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
-  if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->dead>0) { prfmsg(0x118); outprf(usrnum); return; }
-  prfmsg(0x11e,target_player->shown_name,roll); outprf(usrnum);
-  prfmsg(0x120,cur_player->shown_name,roll); outprf(target_player->channel);
+  if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->stone>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->dead>0) { prfmsg(280); outprf(usrnum); return; }
+  prfmsg(286,target_player->shown_name,roll); outprf(usrnum);
+  prfmsg(288,cur_player->shown_name,roll); outprf(target_player->channel);
   cur_player->experience+=cur_player->level+15;
   target_player->hit_points-=roll;
   if (target_player->hit_points>0) return;
   cur_player->experience+=target_player->level+5;
-  prfmsg(0x11d,target_player->shown_name); outprf(usrnum);
+  prfmsg(285,target_player->shown_name); outprf(usrnum);
   if (target_player->alignment>0 && target_player->alignment<6) {
    cur_player->good_kills++;
    criminal_alignment_slide();
@@ -571,16 +571,16 @@ void far _loadds spell_slash(void)
   add_room_item(drop_room,&item_table[112]);
   return;
  } else if (margc>=3 && (cur_monster=find_monster_here(margv[2]))!=0) {
-  prfmsg(0x111,cur_monster->name,roll); outprf(usrnum);
+  prfmsg(273,cur_monster->name,roll); outprf(usrnum);
   cur_player->experience+=cur_player->level+15;
   cur_monster->hp-=roll;
   cur_player->combat_state=0;
   end_fights_in_room();
   if (cur_monster->hp<=0) {
-   prfmsg(0x350);
+   prfmsg(848);
    cur_player->experience+=cur_monster->experience;
    outprf(usrnum);
-   prfmsg(0x35f,cur_monster->name); send_to_room(cur_player->room);
+   prfmsg(863,cur_monster->name); send_to_room(cur_player->room);
    cur_monster->hp=cur_monster->hp_max;
    remove_monster_here(found_monster_idx);
    if (cur_room->nitems>=6) return;
@@ -590,7 +590,7 @@ void far _loadds spell_slash(void)
   cur_player->combat_state=cur_monster->number+2;
   return;
  }
- prfmsg(0x118); outprf(usrnum);
+ prfmsg(280); outprf(usrnum);
 }
 
 /* Cast cdisease and apply its room and player effects.
@@ -619,7 +619,7 @@ void far _loadds spell_cdisease(void)
    cur_player->diseased=0; return;
   }
   } while (0);
-  prfmsg(0x118); outprf(usrnum);
+  prfmsg(280); outprf(usrnum);
  }
 }
 
@@ -638,7 +638,7 @@ void far _loadds spell_flesh(void)
    cur_player->experience+=cur_player->level+20;
    prf(text_casts_stone_to_flesh_on,cur_player->shown_name); outprf(target_player->channel);
    target_player->stone=0;
-  } else { prfmsg(0x118); outprf(usrnum); }
+  } else { prfmsg(280); outprf(usrnum); }
  }
 }
 
@@ -657,9 +657,9 @@ void far _loadds spell_disease(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room==-1 || !can_cast_here()) return;
  if (margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name) && roll2<=75) {
-  if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->dead>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); return; }
+  if (target_player->stone>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->dead>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); return; }
   prf(text_is_infected,target_player->shown_name); outprf(usrnum);
   if (target_player->alignment>0 && target_player->alignment<6) {
    cur_player->good_kills++;
@@ -675,8 +675,8 @@ void far _loadds spell_disease(void)
   cur_player->combat_state=0;
   end_fights_in_room();
   if (cur_monster->hp<=0) {
-   prfmsg(0x350); outprf(usrnum);
-   prfmsg(0x35f,cur_monster->name); send_to_room(cur_player->room);
+   prfmsg(848); outprf(usrnum);
+   prfmsg(863,cur_monster->name); send_to_room(cur_player->room);
    cur_player->experience+=cur_monster->experience;
    cur_monster->hp=cur_monster->hp_max;
    remove_monster_here(found_monster_idx);
@@ -687,7 +687,7 @@ void far _loadds spell_disease(void)
   cur_player->combat_state=cur_monster->number+2;
   return;
  }
- prfmsg(0x118); outprf(usrnum);
+ prfmsg(280); outprf(usrnum);
 }
 
 /* Cast megaheal and apply its room and player effects.
@@ -705,18 +705,18 @@ void far _loadds spell_megaheal(void)
    if (target_player->hide_state>=1 || target_player->stone>0 || target_player->dead>0) {
     break;
    }
-    prfmsg(0x353,target_player->shown_name); outprf(usrnum);
+    prfmsg(851,target_player->shown_name); outprf(usrnum);
     cur_player->experience+=cur_player->level+20;
     prf(text_casts_heal_on_you,cur_player->shown_name); outprf(target_player->channel);
     target_player->hit_points=target_player->hit_max; return;
 
   } else if (margc==2) {
-   prfmsg(0x117); outprf(usrnum);
+   prfmsg(279); outprf(usrnum);
    cur_player->experience+=cur_player->level+20;
    cur_player->hit_points=cur_player->hit_max; return;
   }
   } while (0);
-  prfmsg(0x118); outprf(usrnum);
+  prfmsg(280); outprf(usrnum);
  }
 }
 
@@ -733,18 +733,18 @@ void far _loadds spell_recall(void)
  setmbk(text_msgs);
  if (can_cast_here()) {
   if (margc==2 && cur_player->wisdom>=15) {
-   prfmsg(0x122); outprf(usrnum);
+   prfmsg(290); outprf(usrnum);
    cur_player->experience+=cur_player->level+25;
-   prfmsg(0x71); send_to_room(room);
+   prfmsg(113); send_to_room(room);
    cur_player->combat_state=0;
-   if (cur_player->gate_state==2) enter_room(0x182,cur_player,text_appeared_in_a_clap_o_2); else enter_room(3,cur_player,text_appeared_in_a_clap_o_2);
+   if (cur_player->gate_state==2) enter_room(386,cur_player,text_appeared_in_a_clap_o_2); else enter_room(3,cur_player,text_appeared_in_a_clap_o_2);
   } else if (margc==2 && roll>=25) {
-   prfmsg(0x122); outprf(usrnum);
+   prfmsg(290); outprf(usrnum);
    cur_player->experience+=cur_player->level+25;
-   prfmsg(0x71); send_to_room(room);
+   prfmsg(113); send_to_room(room);
    cur_player->combat_state=0;
-   if (cur_player->gate_state==2) enter_room(0x182,cur_player,text_appeared_in_a_clap_o_2); else enter_room(3,cur_player,text_appeared_in_a_clap_o_2);
-  } else { prfmsg(0x118); outprf(usrnum); }
+   if (cur_player->gate_state==2) enter_room(386,cur_player,text_appeared_in_a_clap_o_2); else enter_room(3,cur_player,text_appeared_in_a_clap_o_2);
+  } else { prfmsg(280); outprf(usrnum); }
  }
 }
 
@@ -762,9 +762,9 @@ void far _loadds spell_restore(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room==-1 || !can_cast_here()) return;
  if (margc>=3 && find_player_in_my_room(margv[2])) {
-  if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->dead>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); return; }
+  if (target_player->stone>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->dead>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); return; }
   if (target_player->age_group<3) { prf(text_it_is_useless_to); outprf(usrnum); return; }
   if (roll2>=90) {
    prf(text_the_spell_has_been,target_player->shown_name); outprf(usrnum);
@@ -788,7 +788,7 @@ void far _loadds spell_restore(void)
   cur_player->age=11000;
   cur_player->age_group=3;
   return;
- } else { prfmsg(0x118); outprf(usrnum); }
+ } else { prfmsg(280); outprf(usrnum); }
 }
 
 /* Cast flame and apply its room and player effects.
@@ -805,15 +805,15 @@ void far _loadds spell_flame(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room==-1 || !can_cast_here()) return;
  if (margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
-  if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->dead>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); return; }
-  prfmsg(0x11e,target_player->shown_name,roll); outprf(usrnum);
+  if (target_player->stone>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->dead>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); return; }
+  prfmsg(286,target_player->shown_name,roll); outprf(usrnum);
   prf(text_casts_sheets_of_flame,cur_player->shown_name,roll); outprf(target_player->channel);
   target_player->hit_points-=roll;
   if (target_player->hit_points>0) return;
   cur_player->experience+=target_player->level+5;
-  prfmsg(0x11d,target_player->shown_name); outprf(usrnum);
+  prfmsg(285,target_player->shown_name); outprf(usrnum);
   if (target_player->alignment>0 && target_player->alignment<6) {
    cur_player->good_kills++;
    criminal_alignment_slide();
@@ -824,16 +824,16 @@ void far _loadds spell_flame(void)
   add_room_item(drop_room,&item_table[112]);
   return;
  } else if (margc>=3 && (cur_monster=find_monster_here(margv[2]))!=0) {
-  prfmsg(0x111,cur_monster->name,roll); outprf(usrnum);
+  prfmsg(273,cur_monster->name,roll); outprf(usrnum);
   cur_player->experience+=cur_player->level+25;
   cur_monster->hp-=roll;
   cur_player->combat_state=0;
   end_fights_in_room();
   if (cur_monster->hp<=0) {
-   prfmsg(0x350);
+   prfmsg(848);
    cur_player->experience+=cur_monster->experience;
    outprf(usrnum);
-   prfmsg(0x35f,cur_monster->name); send_to_room(cur_player->room);
+   prfmsg(863,cur_monster->name); send_to_room(cur_player->room);
    cur_monster->hp=cur_monster->hp_max;
    remove_monster_here(found_monster_idx);
    if (cur_room->nitems>=6) return;
@@ -843,7 +843,7 @@ void far _loadds spell_flame(void)
   cur_player->combat_state=cur_monster->number+2;
   return;
  }
- prfmsg(0x118); outprf(usrnum);
+ prfmsg(280); outprf(usrnum);
 }
 
 /* Cast raisedead and apply its room and player effects.
@@ -860,12 +860,12 @@ void far _loadds spell_raisedead(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room!=-1 && can_cast_here()) {
   if (margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
-   if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); }
+   if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); }
    else {
-    if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); }
+    if (target_player->stone>0) { prfmsg(280); outprf(usrnum); }
     else {
      if (roll<=5) {
-      prfmsg(0x118);
+      prfmsg(280);
       prf(text_has_been_destroyed,target_player->shown_name); outprf(usrnum);
       prf(text_has_miscast_and,cur_player->shown_name); outprf(target_player->channel);
       target_player->raised=1;
@@ -904,7 +904,7 @@ void far _loadds spell_raisedead(void)
    }
    return;
   }
-  prfmsg(0x118); outprf(usrnum);
+  prfmsg(280); outprf(usrnum);
   cur_player->age+=500;
  }
 }
@@ -923,16 +923,16 @@ void far _loadds spell_missile(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room==-1 || !can_cast_here()) return;
  if (margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
-  if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->dead>0) { prfmsg(0x118); outprf(usrnum); return; }
-  prfmsg(0x11e,target_player->shown_name,roll*cur_player->level); outprf(usrnum);
+  if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->stone>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->dead>0) { prfmsg(280); outprf(usrnum); return; }
+  prfmsg(286,target_player->shown_name,roll*cur_player->level); outprf(usrnum);
   cur_player->experience+=cur_player->level+5;
-  prfmsg(0x120,cur_player->shown_name,roll*cur_player->level); outprf(target_player->channel);
+  prfmsg(288,cur_player->shown_name,roll*cur_player->level); outprf(target_player->channel);
   target_player->hit_points-=roll*cur_player->level;
   if (target_player->hit_points>0) return;
   cur_player->experience+=target_player->level+5;
-  prfmsg(0x11d,target_player->shown_name);
+  prfmsg(285,target_player->shown_name);
   if (target_player->alignment>0 && target_player->alignment<6) {
    cur_player->good_kills++;
    criminal_alignment_slide();
@@ -944,14 +944,14 @@ void far _loadds spell_missile(void)
   add_room_item(drop_room,&item_table[112]);
   return;
  } else if (margc>=3 && (cur_monster=find_monster_here(margv[2]))!=0) {
-  prfmsg(0x111,cur_monster->name,roll*cur_player->level); outprf(usrnum);
+  prfmsg(273,cur_monster->name,roll*cur_player->level); outprf(usrnum);
   cur_player->experience+=cur_player->level+5;
   cur_monster->hp-=roll*cur_player->level;
   cur_player->combat_state=0;
   end_fights_in_room();
   if (cur_monster->hp<=0) {
-   prfmsg(0x350); outprf(usrnum);
-   prfmsg(0x35f,cur_monster->name); send_to_room(cur_player->room);
+   prfmsg(848); outprf(usrnum);
+   prfmsg(863,cur_monster->name); send_to_room(cur_player->room);
    cur_player->experience+=cur_monster->experience;
    cur_monster->hp=cur_monster->hp_max;
    remove_monster_here(found_monster_idx);
@@ -962,7 +962,7 @@ void far _loadds spell_missile(void)
   cur_player->combat_state=cur_monster->number+2;
   return;
  }
- prfmsg(0x118); outprf(usrnum);
+ prfmsg(280); outprf(usrnum);
 }
 
 /* Cast cloud and apply its room and player effects.
@@ -979,9 +979,9 @@ void far _loadds spell_cloud(void)
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room==-1 || !can_cast_here()) return;
  if (margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
-  if (target_player->hide_state>=1) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->stone>0) { prfmsg(0x118); outprf(usrnum); return; }
-  if (target_player->dead>0) { prfmsg(0x118); outprf(usrnum); return; }
+  if (target_player->hide_state>=1) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->stone>0) { prfmsg(280); outprf(usrnum); return; }
+  if (target_player->dead>0) { prfmsg(280); outprf(usrnum); return; }
   prf(text_is_infected_with,target_player->shown_name); outprf(usrnum);
   prf(text_just_infected_you_with,cur_player->shown_name); outprf(target_player->channel);
   cur_player->experience+=cur_player->level+5;
@@ -998,8 +998,8 @@ void far _loadds spell_cloud(void)
   cur_player->combat_state=0;
   end_fights_in_room();
   if (cur_monster->hp<=0) {
-   prfmsg(0x350); outprf(usrnum);
-   prfmsg(0x35f,cur_monster->name); send_to_room(cur_player->room);
+   prfmsg(848); outprf(usrnum);
+   prfmsg(863,cur_monster->name); send_to_room(cur_player->room);
    cur_player->experience+=cur_monster->experience;
    cur_monster->hp=cur_monster->hp_max;
    remove_monster_here(found_monster_idx);
@@ -1010,7 +1010,7 @@ void far _loadds spell_cloud(void)
   cur_player->combat_state=cur_monster->number+2;
   return;
  }
- prfmsg(0x118); outprf(usrnum);
+ prfmsg(280); outprf(usrnum);
 }
 
 /* Cast shield and apply its room and player effects.
@@ -1024,14 +1024,14 @@ void far _loadds spell_shield(void)
  setmbk(text_msgs);
  if (can_cast_here()) {
   if (margc==2 && cur_player->intelligence>=15 && cur_player->protect_timer==0) {
-   prfmsg(0x11f); outprf(usrnum);
+   prfmsg(287); outprf(usrnum);
    cur_player->experience += cur_player->level+10;
    cur_player->armour_class+=-2; cur_player->protect_timer=11;
   } else if (margc==2 && roll>=25 && cur_player->protect_timer==0) {
-   prfmsg(0x11f); outprf(usrnum);
+   prfmsg(287); outprf(usrnum);
    cur_player->experience += cur_player->level+10;
    cur_player->armour_class+=-2; cur_player->protect_timer=11;
-  } else { prfmsg(0x118); outprf(usrnum); }
+  } else { prfmsg(280); outprf(usrnum); }
  }
 }
 
@@ -1057,7 +1057,7 @@ void far _loadds spell_sleep(void)
    prf(text_the_yawns_briefly_then,cur_monster->name); outprf(usrnum); return;
   }
   } while (0);
-  prfmsg(0x118); outprf(usrnum);
+  prfmsg(280); outprf(usrnum);
  }
 }
 
@@ -1078,12 +1078,12 @@ void far _loadds spell_fireball(void)
   do {
    if(margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
     if(target_player->hide_state>=1 || target_player->stone>0 || target_player->dead>0) break;
-    prfmsg(0x11e,target_player->shown_name,roll*cur_player->level);outprf(usrnum);
+    prfmsg(286,target_player->shown_name,roll*cur_player->level);outprf(usrnum);
     prf(text_casts_a_fireball_and,cur_player->shown_name,roll*cur_player->level);outprf(target_player->channel);
     target_player->hit_points-=roll*cur_player->level;
     if(target_player->hit_points<=0) {
      cur_player->experience+=target_player->level+5;
-     prfmsg(0x11d,target_player->shown_name);
+     prfmsg(285,target_player->shown_name);
      if(target_player->alignment>0 && target_player->alignment<6) {cur_player->good_kills++;criminal_alignment_slide();}
      target_player->gold=0L;outprf(usrnum);other_player_dies();
      if(cur_room->nitems<6) add_room_item(drop_room,&item_table[112]);
@@ -1091,12 +1091,12 @@ void far _loadds spell_fireball(void)
     return;
    }
    if(margc>=3 && (cur_monster=find_monster_here(margv[2]))!=0) {
-    prfmsg(0x111,cur_monster->name,roll*cur_player->level);outprf(usrnum);
+    prfmsg(273,cur_monster->name,roll*cur_player->level);outprf(usrnum);
     cur_player->experience+=cur_player->level+15;
     cur_monster->hp-=roll*cur_player->level;cur_player->combat_state=0;end_fights_in_room();
     if(cur_monster->hp<=0) {
-     prfmsg(0x350);cur_player->experience+=cur_monster->experience;outprf(usrnum);
-     prfmsg(0x35f,cur_monster->name);send_to_room(cur_player->room);
+     prfmsg(848);cur_player->experience+=cur_monster->experience;outprf(usrnum);
+     prfmsg(863,cur_monster->name);send_to_room(cur_player->room);
      cur_monster->hp=cur_monster->hp_max;remove_monster_here(found_monster_idx);
      if(cur_room->nitems<6) add_room_item(drop_room,&item_table[112]);
      return;
@@ -1105,7 +1105,7 @@ void far _loadds spell_fireball(void)
     return;
    }
   } while(0);
-  prfmsg(0x118);outprf(usrnum);
+  prfmsg(280);outprf(usrnum);
  }
 }
 
@@ -1132,7 +1132,7 @@ void far _loadds spell_knock(void)
    if(sameas(margv[2],text_chest_2)) {
     if(chance<=5) {remove_item_here(found_item_idx);enter_room_quietly(cur_player->room,cur_player);prf(text_the_spell_backfires_and);outprf(usrnum);return;}
     else if(roll<=25) {
-     remove_item_here(found_item_idx);prfmsg(0x102);prfmsg(0x103);outprf(usrnum);
+     remove_item_here(found_item_idx);prfmsg(258);prfmsg(259);outprf(usrnum);
      cur_player->experience+=cur_player->level+15;
      cur_player->age+=100;return;
     } else if(roll>25 && roll<=50) {
@@ -1143,7 +1143,7 @@ void far _loadds spell_knock(void)
      else if(cur_player->room>=283 && cur_player->room<=499) {roll=random_in_range(1000,10000);random_in_range(31,62);}
      else {roll=random_in_range(1,50);random_in_range(1,15);}
      remove_item_here(found_item_idx);enter_room_quietly(cur_player->room,cur_player);
-     prfmsg(0x104,roll);outprf(usrnum);cur_player->gold+=roll;
+     prfmsg(260,roll);outprf(usrnum);cur_player->gold+=roll;
      cur_player->experience+=cur_player->level+15;
      cur_player->age+=100;return;
     } else if(roll>50 && roll<=75) {
@@ -1154,7 +1154,7 @@ void far _loadds spell_knock(void)
      else if(cur_player->room>=283 && cur_player->room<=499) {random_in_range(1000,10000);item=random_in_range(31,62);}
      else {random_in_range(1,50);item=random_in_range(1,15);}
      remove_item_here(found_item_idx);add_item_here(&item_table[item]);enter_room_quietly(cur_player->room,cur_player);
-     prfmsg(0x105,item_table[item].name);outprf(usrnum);
+     prfmsg(261,item_table[item].name);outprf(usrnum);
      cur_player->experience+=cur_player->level+15;
      cur_player->age+=100;return;
     } else {
@@ -1165,13 +1165,13 @@ void far _loadds spell_knock(void)
      else if(cur_player->room>=283 && cur_player->room<=499) {roll=random_in_range(1000,10000);item=random_in_range(31,62);}
      else {roll=random_in_range(1,50);item=random_in_range(1,15);}
      remove_item_here(found_item_idx);add_item_here(&item_table[item]);enter_room_quietly(cur_player->room,cur_player);
-     prfmsg(0x106,item_table[item].name,roll);outprf(usrnum);cur_player->gold+=roll;
+     prfmsg(262,item_table[item].name,roll);outprf(usrnum);cur_player->gold+=roll;
      cur_player->experience+=cur_player->level+15;
      cur_player->age+=100;return;
     }
-   } else {prfmsg(0x118);outprf(usrnum);return;}
+   } else {prfmsg(280);outprf(usrnum);return;}
   } else {
-   if(margc>=2 && (cur_item=find_item_here(margv[1]))!=0) prfmsg(0x118);else prfmsg(0x118);
+   if(margc>=2 && (cur_item=find_item_here(margv[1]))!=0) prfmsg(280);else prfmsg(280);
    outprf(usrnum);
   }
   cur_player->age+=100;
@@ -1188,13 +1188,13 @@ void far _loadds spell_invisible(void)
  if (margc==2 && cur_player->intelligence>=14 && cur_player->hide_state==0) {
   if (cur_player->lycanthropy>0) { prf(text_you_can_t_cast_this); outprf(usrnum); return; }
   else if (target_player->stone<=0 && target_player->dead<=0) {
-   prfmsg(0x352); outprf(usrnum);
+   prfmsg(850); outprf(usrnum);
    cur_player->experience += cur_player->level+20;
    strcpy(cur_player->shown_name,text_someone_3);
    cur_player->hide_state=11; return;
   }
  }
- prfmsg(0x118); outprf(usrnum);
+ prfmsg(280); outprf(usrnum);
 }
 
 /* Cast fear and apply its room and player effects.
@@ -1220,8 +1220,8 @@ void far _loadds spell_fear(void)
     prf(text_the_panics_and_runs,cur_monster->name); send_to_room(location);
     cur_player->experience += reward;
     cur_monster->hp=cur_monster->hp_max; remove_monster_here(found_monster_idx); return;
-   } else prfmsg(0x118);
-  } else prfmsg(0x118);
+   } else prfmsg(280);
+  } else prfmsg(280);
   outprf(usrnum);
  }
 }
@@ -1243,13 +1243,13 @@ void far _loadds spell_lightning(void)
   do {
    if(margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
     if(target_player->hide_state>=1 || target_player->stone>0 || target_player->dead>0) break;
-    prfmsg(0x11e,target_player->shown_name,roll+cur_player->level);outprf(usrnum);
+    prfmsg(286,target_player->shown_name,roll+cur_player->level);outprf(usrnum);
     cur_player->experience+=target_player->level+20;
     prf(text_casts_a_lightning_bolt,cur_player->shown_name,roll+cur_player->level);outprf(target_player->channel);
     target_player->hit_points-=roll+cur_player->level;
     if(target_player->hit_points<=0) {
      cur_player->experience+=target_player->level+20;
-     prfmsg(0x11d,target_player->shown_name);
+     prfmsg(285,target_player->shown_name);
      if(target_player->alignment>0 && target_player->alignment<6) {cur_player->good_kills++;criminal_alignment_slide();}
      target_player->gold=0L;outprf(usrnum);other_player_dies();
      if(cur_room->nitems<6) add_room_item(drop_room,&item_table[112]);
@@ -1257,11 +1257,11 @@ void far _loadds spell_lightning(void)
     return;
    }
    if(margc>=3 && (cur_monster=find_monster_here(margv[2]))!=0) {
-    prfmsg(0x111,cur_monster->name,roll+cur_player->level);outprf(usrnum);
+    prfmsg(273,cur_monster->name,roll+cur_player->level);outprf(usrnum);
     cur_monster->hp-=roll+cur_player->level;cur_player->combat_state=0;end_fights_in_room();
     if(cur_monster->hp<=0) {
-     prfmsg(0x350);cur_player->experience+=cur_monster->experience;outprf(usrnum);
-     prfmsg(0x35f,cur_monster->name);send_to_room(cur_player->room);
+     prfmsg(848);cur_player->experience+=cur_monster->experience;outprf(usrnum);
+     prfmsg(863,cur_monster->name);send_to_room(cur_player->room);
      cur_monster->hp=cur_monster->hp_max;remove_monster_here(found_monster_idx);
      if(cur_room->nitems<6) add_room_item(drop_room,&item_table[112]);
      return;
@@ -1270,7 +1270,7 @@ void far _loadds spell_lightning(void)
     return;
    }
   } while(0);
-  prfmsg(0x118);outprf(usrnum);
+  prfmsg(280);outprf(usrnum);
  }
 }
 
@@ -1286,7 +1286,7 @@ void far _loadds spell_makedoor(void)
  if (can_cast_here()) {
   if (game_registered==0) { prf(text_sorry_but_this_spell); outprf(usrnum); }
   else if (margc==2) {
-   prfmsg(0x121); outprf(usrnum);
+   prfmsg(289); outprf(usrnum);
    cur_player->experience += cur_player->level+25;
    prf(text_been_sucked_through_a,cur_player->shown_name);
    send_to_room(location);
@@ -1298,7 +1298,7 @@ void far _loadds spell_makedoor(void)
     cur_player->combat_state=0;
     enter_room(roll,cur_player,text_appeared_through_a_wall); return;
    }
-  } else { prfmsg(0x118); outprf(usrnum); }
+  } else { prfmsg(280); outprf(usrnum); }
  }
 }
 
@@ -1332,7 +1332,7 @@ void far _loadds spell_djinn(void)
     send_to_room(location); return;
    }
   }
-  prfmsg(0x118); outprf(usrnum);
+  prfmsg(280); outprf(usrnum);
  }
 }
 
@@ -1348,7 +1348,7 @@ void far _loadds spell_teleport(void)
  if (can_cast_here()) {
   if (game_registered==0) { prf(text_sorry_but_this_spell); outprf(usrnum); }
   else if (margc==2) {
-   prfmsg(0x122); outprf(usrnum);
+   prfmsg(290); outprf(usrnum);
    prfmsg(113); send_to_room(location);
    cur_player->combat_state=0;
    cur_player->experience += cur_player->level+30;
@@ -1360,7 +1360,7 @@ void far _loadds spell_teleport(void)
     cur_player->combat_state=0;
     enter_room(roll,cur_player,text_appeared_looking_2); return;
    }
-  } else { prfmsg(0x118); outprf(usrnum); }
+  } else { prfmsg(280); outprf(usrnum); }
  }
 }
 
@@ -1385,13 +1385,13 @@ void far _loadds spell_icestorm(void)
   do {
    if(margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
     if(target_player->hide_state>=1 || target_player->stone>0 || target_player->dead>0) break;
-    prfmsg(0x11e,target_player->shown_name,roll);outprf(usrnum);
+    prfmsg(286,target_player->shown_name,roll);outprf(usrnum);
     prf(text_casts_an_icestorm_and,cur_player->shown_name,roll+cur_player->level);outprf(target_player->channel);
     cur_player->experience+=cur_player->level+30;
     target_player->hit_points-=roll+cur_player->level;
     if(target_player->hit_points<=0) {
      cur_player->experience+=target_player->level+30;
-     prfmsg(0x11d,target_player->shown_name);
+     prfmsg(285,target_player->shown_name);
      if(target_player->alignment>0 && target_player->alignment<4) {cur_player->good_kills++;criminal_alignment_slide();}
      target_player->gold=0L;outprf(usrnum);other_player_dies();
      if(cur_room->nitems<6) add_room_item(drop_room,&item_table[112]);
@@ -1399,13 +1399,13 @@ void far _loadds spell_icestorm(void)
     return;
    }
    if(margc>=3 && (cur_monster=find_monster_here(margv[2]))!=0) {
-    prfmsg(0x111,cur_monster->name,roll+cur_player->level);outprf(usrnum);
+    prfmsg(273,cur_monster->name,roll+cur_player->level);outprf(usrnum);
     prf(text_casts_an_icestorm_at,cur_player->shown_name,cur_monster->name);send_to_others_in_room();
     cur_player->experience+=cur_player->level+30;
     cur_monster->hp-=roll+cur_player->level;cur_player->combat_state=0;end_fights_in_room();
     if(cur_monster->hp<=0) {
-     prfmsg(0x350);cur_player->experience+=cur_monster->experience;outprf(usrnum);
-     prfmsg(0x35f,cur_monster->name);send_to_room(cur_player->room);
+     prfmsg(848);cur_player->experience+=cur_monster->experience;outprf(usrnum);
+     prfmsg(863,cur_monster->name);send_to_room(cur_player->room);
      cur_monster->hp=cur_monster->hp_max;remove_monster_here(found_monster_idx);
      if(cur_room->nitems<6) add_room_item(drop_room,&item_table[112]);
      return;
@@ -1414,7 +1414,7 @@ void far _loadds spell_icestorm(void)
     return;
    }
   } while(0);
-  prfmsg(0x118);outprf(usrnum);
+  prfmsg(280);outprf(usrnum);
  }
 }
 
@@ -1427,11 +1427,11 @@ void far _loadds spell_globe(void)
  setmbk(text_msgs);
  if (can_cast_here()) {
   if (margc==2 && cur_player->protect_timer==0) {
-   prfmsg(0x11f); outprf(usrnum);
+   prfmsg(287); outprf(usrnum);
    cur_player->experience += cur_player->level+30;
    cur_player->armour_class+=-2;
    cur_player->protect_timer=26;
-  } else { prfmsg(0x118); outprf(usrnum); }
+  } else { prfmsg(280); outprf(usrnum); }
  }
 }
 
@@ -1463,10 +1463,10 @@ void far _loadds spell_dstrike(void)
     cur_player->experience+=cur_player->level*10;
     outprf(usrnum);cur_monster->hp=cur_monster->hp_max;remove_monster_here(found_monster_idx);return;
    } else {
-    prfmsg(0x118);outprf(usrnum);cur_player->combat_state=cur_monster->number+2;return;
+    prfmsg(280);outprf(usrnum);cur_player->combat_state=cur_monster->number+2;return;
    }
   }
-  prfmsg(0x118);outprf(usrnum);
+  prfmsg(280);outprf(usrnum);
  }
 }
 
@@ -1491,26 +1491,26 @@ void far _loadds spell_meteor(void)
   do {
    if(margc>=3 && find_player_in_my_room(margv[2]) && !sameas(margv[2],cur_player->name)) {
     if(target_player->hide_state>=1 || target_player->stone>0 || target_player->dead>0) break;
-    prfmsg(0x11e,target_player->shown_name,roll+cur_player->level);outprf(usrnum);
+    prfmsg(286,target_player->shown_name,roll+cur_player->level);outprf(usrnum);
     prf(text_casts_a_meteor_shower,cur_player->shown_name,roll+cur_player->level);outprf(target_player->channel);
     cur_player->experience+=cur_player->level+35;
     target_player->hit_points-=roll+cur_player->level;
     if(target_player->hit_points<=0) {
      cur_player->experience+=target_player->level+35;
-     prfmsg(0x11d,target_player->shown_name);
+     prfmsg(285,target_player->shown_name);
      if(target_player->alignment>0 && target_player->alignment<6) {cur_player->good_kills++;criminal_alignment_slide();}
      target_player->gold=0L;outprf(usrnum);other_player_dies();
     }
     return;
    }
    if(margc>=3 && (cur_monster=find_monster_here(margv[2]))!=0) {
-    prfmsg(0x111,cur_monster->name,roll+cur_player->level);outprf(usrnum);
+    prfmsg(273,cur_monster->name,roll+cur_player->level);outprf(usrnum);
     prf(text_casts_a_meteor_showe_2,cur_player->shown_name,cur_monster->name);send_to_others_in_room();
     cur_player->experience+=cur_player->level+35;
     cur_monster->hp-=roll+cur_player->level;cur_player->combat_state=0;end_fights_in_room();
     if(cur_monster->hp<=0) {
-     prfmsg(0x350);cur_player->experience+=cur_monster->experience;outprf(usrnum);
-     prfmsg(0x35f,cur_monster->name);send_to_room(cur_player->room);
+     prfmsg(848);cur_player->experience+=cur_monster->experience;outprf(usrnum);
+     prfmsg(863,cur_monster->name);send_to_room(cur_player->room);
      cur_monster->hp=cur_monster->hp_max;remove_monster_here(found_monster_idx);
      if(cur_room->nitems<6) add_room_item(drop_room,&item_table[112]);
      return;
@@ -1519,7 +1519,7 @@ void far _loadds spell_meteor(void)
     return;
    }
   } while(0);
-  prfmsg(0x118);outprf(usrnum);
+  prfmsg(280);outprf(usrnum);
  }
 }
 
@@ -1580,66 +1580,66 @@ void far _loadds list_known_spells(void)
 void far _loadds warm_spell_command(void)
 {
  if(margc>=2 && sameas(margv[1],text_thestapoo)) {
-  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<5) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=21;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<5) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=21;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_gallanngo)) {
-  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<5) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=22;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<5) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=22;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_distraint)) {
-  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<7) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=23;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<7) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=23;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_rispittyr)) {
-  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<7) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=24;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<7) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=24;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_oftostatt)) {
-  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<9) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=25;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<9) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=25;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_recassque)) {
-  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<9) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=26;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<9) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=26;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_uhglastme)) {
-  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<11) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=27;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<11) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=27;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_sedenteso)) {
-  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<11) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=28;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<11) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=28;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_hennvatra)) {
-  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<13) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=29;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<13) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=29;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_otastared)) {
-  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<13) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=30;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<13) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=30;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_tedscerot)) {
-  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<15) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=31;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<15) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=31;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_ferternut)) {
-  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<15) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=32;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==7 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<15) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=32;prfmsg(282);outprf(usrnum);return;
  }
- else prfmsg(0x34a);
+ else prfmsg(842);
  outprf(usrnum);
 }
 
@@ -1658,106 +1658,106 @@ void far _loadds warm_spell_command(void)
 void far _loadds chant_command(void)
 {
  setmbk(text_msgs);
- if(margc==1) {prfmsg(0x34e);outprf(usrnum);return;}
- if(cur_player->class_num==9) {prfmsg(0x34d);outprf(usrnum);return;}
- if(cur_player->class_num!=2 && cur_player->class_num!=4 && cur_player->class_num!=7 && cur_player->class_num!=8 && !haskey(syskey)) {prfmsg(0x34c);outprf(usrnum);return;}
- if(cur_player->stun_timer>0) {prfmsg(0xeb);outprf(usrnum);return;}
- if(cur_player->sleep_timer>0) {prfmsg(0xed);outprf(usrnum);return;}
+ if(margc==1) {prfmsg(846);outprf(usrnum);return;}
+ if(cur_player->class_num==9) {prfmsg(845);outprf(usrnum);return;}
+ if(cur_player->class_num!=2 && cur_player->class_num!=4 && cur_player->class_num!=7 && cur_player->class_num!=8 && !haskey(syskey)) {prfmsg(844);outprf(usrnum);return;}
+ if(cur_player->stun_timer>0) {prfmsg(235);outprf(usrnum);return;}
+ if(cur_player->sleep_timer>0) {prfmsg(237);outprf(usrnum);return;}
  if(margc>=2 && sameas(margv[1],text_restonata)) {
-  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  cur_player->warmed_spell=1;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  cur_player->warmed_spell=1;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_gorgstres)) {
-  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  cur_player->warmed_spell=2;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  cur_player->warmed_spell=2;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_trelistah)) {
-  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<3) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=3;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<3) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=3;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_reeshseno)) {
-  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<3) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=4;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<3) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=4;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_bretiisel)) {
-  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<5) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=5;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<5) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=5;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_plonterwe)) {
-  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<5) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=6;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<5) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=6;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_nembiabav)) {
-  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<7) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=7;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<7) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=7;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_ehaestwel)) {
-  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<7) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=8;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<7) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=8;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_thurstade)) {
-  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<9) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=9;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<9) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=9;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_ustupbarh)) {
-  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<9) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=10;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<9) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=10;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_hontentsw)) {
-  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<11) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=11;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<11) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=11;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_chasnules)) {
-  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<11) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=12;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<11) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=12;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_redlosrep)) {
-  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<13) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=13;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<13) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=13;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_feshehune)) {
-  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<13) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=14;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<13) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=14;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_fertwaqsu)) {
-  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<15) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=15;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<15) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=15;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_yawwawynt)) {
-  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<15) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=16;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==2 || cur_player->class_num==8 || cur_player->class_num==7) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<15) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=16;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_planiatyd)) {
-  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  cur_player->warmed_spell=17;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  cur_player->warmed_spell=17;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_zuniqires)) {
-  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  cur_player->warmed_spell=18;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  cur_player->warmed_spell=18;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_polturnut)) {
-  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<3) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=19;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<3) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=19;prfmsg(282);outprf(usrnum);return;
  }
  else if(margc>=2 && sameas(margv[1],text_mnenitaah)) {
-  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(0x119);outprf(usrnum);return;}
-  if(cur_player->level<3) {prfmsg(0x34b);outprf(usrnum);return;}
-  cur_player->warmed_spell=20;prfmsg(0x11a);outprf(usrnum);return;
+  if(cur_player->class_num==4 || cur_player->class_num==8) {prfmsg(281);outprf(usrnum);return;}
+  if(cur_player->level<3) {prfmsg(843);outprf(usrnum);return;}
+  cur_player->warmed_spell=20;prfmsg(282);outprf(usrnum);return;
  }
  else warm_spell_command();
 }
@@ -1777,48 +1777,48 @@ void far _loadds chant_command(void)
 void far _loadds cast_high_circle_spell(void)
 {
  if(margc>=2 && sameas(margv[1],text_makedoor)) {
-  if(cur_player->warmed_spell!=26) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<5) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=26) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<5) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_makedoor();cur_player->warmed_spell=0;cur_player->spell_points-=5;cur_player->age+=100;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_djinn_2)) {
-  if(cur_player->warmed_spell!=27) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<6) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=27) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<6) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_djinn();cur_player->warmed_spell=0;cur_player->spell_points-=6;cur_player->age+=200;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_teleport)) {
-  if(cur_player->warmed_spell!=28) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<6) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=28) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<6) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_teleport();cur_player->warmed_spell=0;cur_player->spell_points-=6;cur_player->age+=200;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_icestorm)) {
-  if(cur_player->warmed_spell!=29) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<7) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=29) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<7) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_icestorm();cur_player->warmed_spell=0;cur_player->spell_points-=7;cur_player->age+=200;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_globe)) {
-  if(cur_player->warmed_spell!=30) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<7) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=30) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<7) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_globe();cur_player->warmed_spell=0;cur_player->spell_points-=7;cur_player->age+=200;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_dstrike)) {
-  if(cur_player->warmed_spell!=31) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<10) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=31) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<10) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_dstrike();cur_player->warmed_spell=0;cur_player->spell_points-=10;cur_player->age+=500;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_meteor)) {
-  if(cur_player->warmed_spell!=32) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<10) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=32) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<10) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_meteor();cur_player->warmed_spell=0;cur_player->spell_points-=10;cur_player->age+=500;
   cur_player->action_count++;return;
  }
- else {prfmsg(0x34f);outprf(usrnum);}
+ else {prfmsg(847);outprf(usrnum);}
  cur_player->action_count++;
 }
 
@@ -1841,158 +1841,158 @@ void far _loadds cast_command(void)
  int roll;
  roll=random_in_range(1,20);setmbk(text_msgs);
  if(margc==1) {btuxmt(usrnum,text_cast_what);return;}
- if(cur_player->class_num==9) {prfmsg(0x34d);outprf(usrnum);return;}
- if(cur_player->class_num!=2 && cur_player->class_num!=4 && cur_player->class_num!=7 && cur_player->class_num!=8 && !haskey(syskey)) {prfmsg(0x34d);outprf(usrnum);return;}
- if(cur_player->stun_timer>0) {prfmsg(0xeb);outprf(usrnum);return;}
- if(cur_player->sleep_timer>0) {prfmsg(0xed);outprf(usrnum);return;}
- if(roll<=5) {prfmsg(0x118);outprf(usrnum);cur_player->action_count++;return;}
+ if(cur_player->class_num==9) {prfmsg(845);outprf(usrnum);return;}
+ if(cur_player->class_num!=2 && cur_player->class_num!=4 && cur_player->class_num!=7 && cur_player->class_num!=8 && !haskey(syskey)) {prfmsg(845);outprf(usrnum);return;}
+ if(cur_player->stun_timer>0) {prfmsg(235);outprf(usrnum);return;}
+ if(cur_player->sleep_timer>0) {prfmsg(237);outprf(usrnum);return;}
+ if(roll<=5) {prfmsg(280);outprf(usrnum);cur_player->action_count++;return;}
  if(margc>=2 && sameas(margv[1],text_heal)) {
-  if(cur_player->warmed_spell!=1) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<1) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=1) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<1) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_heal();cur_player->warmed_spell=0;cur_player->spell_points-=1;cur_player->age+=5;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_wounds)) {
-  if(cur_player->warmed_spell!=2) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<1) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=2) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<1) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_wounds();cur_player->warmed_spell=0;cur_player->spell_points-=1;cur_player->age+=5;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_hammer_4)) {
-  if(cur_player->warmed_spell!=3) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<2) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=3) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<2) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_hammer();cur_player->warmed_spell=0;cur_player->spell_points-=2;cur_player->age+=10;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_light)) {
-  if(cur_player->warmed_spell!=4) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<2) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=4) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<2) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_light();cur_player->warmed_spell=0;cur_player->spell_points-=2;cur_player->age+=10;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_protect)) {
-  if(cur_player->warmed_spell!=5) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<3) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=5) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<3) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_protect();cur_player->warmed_spell=0;cur_player->spell_points-=3;cur_player->age+=15;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_stun)) {
-  if(cur_player->warmed_spell!=6) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<3) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=6) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<3) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_stun();cur_player->warmed_spell=0;cur_player->spell_points-=3;cur_player->age+=15;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_cure)) {
-  if(cur_player->warmed_spell!=7) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<4) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=7) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<4) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_cure();cur_player->warmed_spell=0;cur_player->spell_points-=4;cur_player->age+=25;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_slash)) {
-  if(cur_player->warmed_spell!=8) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<4) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=8) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<4) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_slash();cur_player->warmed_spell=0;cur_player->spell_points-=4;cur_player->age+=25;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_c)) {
-  if(cur_player->warmed_spell!=9) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<5) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=9) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<5) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_cdisease();cur_player->warmed_spell=0;cur_player->spell_points-=5;cur_player->age+=50;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_flesh)) {
-  if(cur_player->warmed_spell!=10) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<5) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=10) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<5) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_flesh();cur_player->warmed_spell=0;cur_player->spell_points-=5;cur_player->age+=50;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_disease_2)) {
-  if(cur_player->warmed_spell!=11) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<6) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=11) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<6) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_disease();cur_player->warmed_spell=0;cur_player->spell_points-=6;cur_player->age+=50;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_megaheal)) {
-  if(cur_player->warmed_spell!=12) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<6) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=12) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<6) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_megaheal();cur_player->warmed_spell=0;cur_player->spell_points-=6;cur_player->age+=50;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_recall)) {
-  if(cur_player->warmed_spell!=13) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<7) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=13) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<7) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_recall();cur_player->warmed_spell=0;cur_player->spell_points-=7;cur_player->age+=100;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_restore)) {
-  if(cur_player->warmed_spell!=14) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<7) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=14) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<7) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_restore();cur_player->warmed_spell=0;cur_player->spell_points-=7;cur_player->age+=100;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_flame)) {
-  if(cur_player->warmed_spell!=15) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<10) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=15) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<10) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_flame();cur_player->warmed_spell=0;cur_player->spell_points-=10;cur_player->age+=200;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_raisedead)) {
-  if(cur_player->warmed_spell!=16) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<10) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=16) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<10) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_raisedead();cur_player->warmed_spell=0;cur_player->spell_points-=10;cur_player->age+=200;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_missile)) {
-  if(cur_player->warmed_spell!=17) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<1) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=17) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<1) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_missile();cur_player->warmed_spell=0;cur_player->spell_points-=1;cur_player->age+=5;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_cloud)) {
-  if(cur_player->warmed_spell!=18) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<1) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=18) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<1) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_cloud();cur_player->warmed_spell=0;cur_player->spell_points-=1;cur_player->age+=5;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_shield_4)) {
-  if(cur_player->warmed_spell!=19) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<2) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=19) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<2) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_shield();cur_player->warmed_spell=0;cur_player->spell_points-=2;cur_player->age+=10;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_sleep)) {
-  if(cur_player->warmed_spell!=20) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<2) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=20) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<2) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_sleep();cur_player->warmed_spell=0;cur_player->spell_points-=2;cur_player->age+=10;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_fireball)) {
-  if(cur_player->warmed_spell!=21) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<3) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=21) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<3) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_fireball();cur_player->warmed_spell=0;cur_player->spell_points-=3;cur_player->age+=20;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_knock)) {
-  if(cur_player->warmed_spell!=22) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<3) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=22) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<3) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_knock();cur_player->warmed_spell=0;cur_player->spell_points-=3;cur_player->age+=20;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_invisible)) {
-  if(cur_player->warmed_spell!=23) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<4) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=23) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<4) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_invisible();cur_player->warmed_spell=0;cur_player->spell_points-=4;cur_player->age+=50;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_fear)) {
-  if(cur_player->warmed_spell!=24) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<4) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=24) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<4) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_fear();cur_player->warmed_spell=0;cur_player->spell_points-=4;cur_player->age+=50;
   cur_player->action_count++;return;
  }
  else if(margc>=2 && sameas(margv[1],text_lightning)) {
-  if(cur_player->warmed_spell!=25) {prfmsg(0x11b);outprf(usrnum);cur_player->warmed_spell=0;return;}
-  if(cur_player->spell_points<5) {prfmsg(0x11c);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->warmed_spell!=25) {prfmsg(283);outprf(usrnum);cur_player->warmed_spell=0;return;}
+  if(cur_player->spell_points<5) {prfmsg(284);outprf(usrnum);cur_player->warmed_spell=0;return;}
   spell_lightning();cur_player->warmed_spell=0;cur_player->spell_points-=5;cur_player->age+=100;
   cur_player->action_count++;return;
  }

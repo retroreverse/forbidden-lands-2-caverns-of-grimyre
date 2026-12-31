@@ -135,8 +135,8 @@ void far _loadds INIT__GRIM(void)
     grim_module_no=register_module(&grim_module);
     text_msgs=opnmsg(text_cptgtxt_mcv);
     room_msgs=opnmsg(text_cptgrms_mcv);
-    player_file=opnbtv(text_cptgplyr_dat,0x1a4);
-        player_array=alczer(i=nterms*0x1a4);
+    player_file=opnbtv(text_cptgplyr_dat,420);
+        player_array=alczer(i=nterms*420);
     setmem(player_array,i,0);
     for(i=0;i<nterms;++i) player_array[i].room=-1;
     alloc_term_scratch();
@@ -165,13 +165,13 @@ int far _loadds grim_input(void)
     if(check_registration()) game_registered=1;
     if(sameas(margv[0],text_exit) || sameas(margv[0],text_x)) {
         if(cur_player->action_count>0) {
-            prfmsg(0x227); outprf(usrnum); return 1;
+            prfmsg(551); outprf(usrnum); return 1;
         }
         if(cur_player->dead==1) discard_character();
         if(cur_player->class_num==1) discard_character();
         cur_player->combat_state=0; cur_player->target_monster=-1;
         cur_room=&room_array[cur_player->saved_room];
-        prfmsg(0x231); outprf(usrnum);
+        prfmsg(561); outprf(usrnum);
         if(cur_player->room!=-1) {
             player_leaves_room(cur_player,text_vanished);
             cur_player->room=-1;
@@ -183,7 +183,7 @@ int far _loadds grim_input(void)
             if(!obtbtv(NULL,usaptr,0,5)) catastro(text_grimexit_error);
             updbtv(cur_player);
         }
-        setmem(cur_player,0x1a4,0);
+        setmem(cur_player,420,0);
         cur_player->room=-1;
         btupmt(usrnum,0); btupbc(usrnum,20);
         return 0;
@@ -197,7 +197,7 @@ int far _loadds grim_input(void)
         if(margc && sameas(margv[0],text_1)) {
             prfmsg(3); outprf(usrnum); usrptr->substt=3;
         } else if(margc && sameas(margv[0],text_2)) {
-            prfmsg(0x19f); outprf(usrnum); usrptr->substt=15;
+            prfmsg(415); outprf(usrnum); usrptr->substt=15;
         } else if(margc && sameas(margv[0],text_3)) {
             if(load_saved_character()) {
                 btupmt(usrnum,62);
@@ -285,7 +285,7 @@ void far _loadds init_player(struct player far *p)
 {
     int saved=p->channel;
     usaptr=uacoff(saved);
-    setmem(p,0x1a4,0);
+    setmem(p,420,0);
     strcpy(p->userid,usaptr->userid);
     strcpy(p->name,text_abcdef);
     p->room=-1;
@@ -412,7 +412,7 @@ void far _loadds grim_hangup(void)
         if(!obtbtv(NULL,usaptr,0,5)) catastro(text_grimhup_error);
         updbtv(cur_player);
     }
-    setmem(cur_player,0x1a4,0);
+    setmem(cur_player,420,0);
     cur_player->room=-1;
 }
 
@@ -449,7 +449,7 @@ void far _loadds discard_character(void)
     strcpy(cur_player->name,text_abcdef);
     getbtv(NULL,usaptr,0,5);
     updbtv(cur_player);
-    setmem(cur_player,0x1a4,0);
+    setmem(cur_player,420,0);
 }
 
 /* Check the configured registration value without changing its arithmetic (sic).
@@ -462,7 +462,7 @@ void far _loadds discard_character(void)
 #pragma option -O
 int far _loadds check_registration(void)
 {
-    char *key=stgopt(0x3a7);
+    char *key=stgopt(935);
     char *answer;
     unsigned long t=atol(bturno);
     unsigned long value=(unsigned long)(((((double)t*reg_check_input_scale)*reg_check_gain-reg_check_bias)*reg_check_gain_again-reg_check_offset)+reg_check_adjustment);

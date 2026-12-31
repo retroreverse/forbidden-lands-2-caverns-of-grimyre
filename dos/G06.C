@@ -144,20 +144,20 @@ void far _loadds attack_command(void)
      (cur_player->room>183 && cur_player->room<190) ||
      (cur_player->room>225 && cur_player->room<233) ||
      (cur_player->room>385 && cur_player->room<394)) {
-  prfmsg(0x128); outprf(usrnum);
+  prfmsg(296); outprf(usrnum);
  }
- if (margc>=2 && cur_player->dead==1) prfmsg(0x35c);
- else if (margc>=2 && cur_player->stone>0) prfmsg(0x35d);
- else if (margc>=2 && cur_player->stun_timer>0) prfmsg(0xeb);
- else if (margc>=2 && cur_player->sleep_timer>0) prfmsg(0xed);
- else if (margc>=2 && cur_player->web_timer>0) prfmsg(0xec);
- else if (margc>=2 && sameas(margv[1],cur_player->name)) prfmsg(0x10f);
+ if (margc>=2 && cur_player->dead==1) prfmsg(860);
+ else if (margc>=2 && cur_player->stone>0) prfmsg(861);
+ else if (margc>=2 && cur_player->stun_timer>0) prfmsg(235);
+ else if (margc>=2 && cur_player->sleep_timer>0) prfmsg(237);
+ else if (margc>=2 && cur_player->web_timer>0) prfmsg(236);
+ else if (margc>=2 && sameas(margv[1],cur_player->name)) prfmsg(271);
  else if (margc>=2 && cur_player->hide_state>=1) {
-  prfmsg(0x241); outprf(usrnum); cur_player->hide_state=0;
+  prfmsg(577); outprf(usrnum); cur_player->hide_state=0;
   strcpy(cur_player->shown_name,cur_player->name); return;
- } else if (cur_player->action_count>0) prfmsg(0x225);
+ } else if (cur_player->action_count>0) prfmsg(549);
  else if (margc>=2) { attack_target(margv[1]); cur_player->action_count++; return; }
- else prfmsg(0x35e);
+ else prfmsg(862);
  outprf(usrnum);
 }
 
@@ -186,7 +186,7 @@ prf(text_there_is_no_here, name); outprf(usrnum); cur_player->target_monster = -
  if (haskey(syskey) && cur_player->class_num == 6) {
  name = cur_monster->name; cur_monster->hp -= fatal;
  if (cur_monster->hp <= 0) {
- prfmsg(0x35f, name); send_to_room(location);
+ prfmsg(863, name); send_to_room(location);
  cur_monster->hp = cur_monster->hp_max; end_fights_in_room();
  }
 if (cur_room->nitems < 15) {
@@ -200,7 +200,7 @@ return;
  }
  if (cur_monster->untouchable >= 1) { prf(text_your_attack_magically); outprf(usrnum); return; }
  if (cur_monster->defence + cur_monster->level - attack > roll) {
- if (roll6 <= 2) prfmsg(0x394, cur_monster->name); else prfmsg(0x33c);
+ if (roll6 <= 2) prfmsg(916, cur_monster->name); else prfmsg(828);
  outprf(usrnum);
  cur_player->combat_state = cur_monster->number + 2; cur_player->target_monster = cur_monster->number; return;
  }
@@ -222,7 +222,7 @@ if (cur_room->nitems < 15) {
  remove_monster_here(found_monster_idx);
 enter_room_quietly(cur_player->room, cur_player);
 prf(text_you_have_dealt_the_a, name); outprf(cur_player->channel);
-prfmsg(0x35f, name); send_to_room(location);
+prfmsg(863, name); send_to_room(location);
  end_fights_in_room();
 if (room_array[cur_player->room].nmons == 1) cur_player->combat_state = 1;
  if (room_array[cur_player->room].nmons > 1) cur_player->combat_state = 2;
@@ -234,9 +234,9 @@ cur_monster->hp = cur_monster->hp_max;
  if (cur_monster->number == 91) { cur_player->gate_state = 1; add_room_item(drop_room, &item_table[70]); }
  remove_monster_here(found_monster_idx);
  enter_room_quietly(cur_player->room, cur_player);
- prfmsg(0x360, name); send_to_room(location);
+ prfmsg(864, name); send_to_room(location);
  cur_player->experience += cur_monster->experience / 4L;
- prfmsg(0x361); outprf(usrnum);
+ prfmsg(865); outprf(usrnum);
  cur_player->gold += cur_monster->level * 10;
  cur_player->target_monster = -1;
 end_fights_in_room();
@@ -257,7 +257,7 @@ if (cur_room->nitems < 15) {
  }
  remove_monster_here(found_monster_idx);
 enter_room_quietly(cur_player->room, cur_player);
-prfmsg(0x35f, name); send_to_room(location);
+prfmsg(863, name); send_to_room(location);
  end_fights_in_room();
 if (room_array[cur_player->room].nmons == 1) cur_player->combat_state = 1;
  if (room_array[cur_player->room].nmons > 1) cur_player->combat_state = 2;
@@ -287,7 +287,7 @@ if (cur_room->nitems < 15) {
  remove_monster_here(found_monster_idx);
 enter_room_quietly(cur_player->room, cur_player);
 prf(text_you_have_dealt_the_a, name); outprf(cur_player->channel);
-prfmsg(0x35f, name); send_to_room(location);
+prfmsg(863, name); send_to_room(location);
  end_fights_in_room();
 if (room_array[cur_player->room].nmons == 1) cur_player->combat_state = 1;
  if (room_array[cur_player->room].nmons > 1) cur_player->combat_state = 2;
@@ -299,9 +299,9 @@ cur_monster->hp = cur_monster->hp_max;
  if (cur_monster->number == 91) { cur_player->gate_state = 1; add_room_item(drop_room, &item_table[70]); }
  remove_monster_here(found_monster_idx);
  enter_room_quietly(cur_player->room, cur_player);
- prfmsg(0x360, name); send_to_room(location);
+ prfmsg(864, name); send_to_room(location);
  cur_player->experience += cur_monster->experience / 4L;
- prfmsg(0x361); outprf(usrnum);
+ prfmsg(865); outprf(usrnum);
  cur_player->gold += cur_monster->level * 10;
  cur_player->target_monster = -1;
 if (room_array[cur_player->room].nmons == 1) cur_player->combat_state = 1;
@@ -322,7 +322,7 @@ if (cur_room->nitems < 15) {
  }
  remove_monster_here(found_monster_idx);
 enter_room_quietly(cur_player->room, cur_player);
-prfmsg(0x35f, name); send_to_room(location);
+prfmsg(863, name); send_to_room(location);
 if (room_array[cur_player->room].nmons == 1) cur_player->combat_state = 1;
  if (room_array[cur_player->room].nmons > 1) cur_player->combat_state = 2;
  if (room_array[cur_player->room].nmons == 0) cur_player->combat_state = 0;
@@ -351,7 +351,7 @@ prf(text_killed, cur_player->shown_name, name); send_to_others_in_room();
  if (cur_room->nitems < 15) add_room_item(drop_room,&item_table[112]);
  return;
  }
- if (roll > attack) { prfmsg(0x33c); outprf(usrnum);
+ if (roll > attack) { prfmsg(828); outprf(usrnum);
 prf(text_swings_at_you_and, cur_player->shown_name); outprf(target_player->channel); return; }
  if (cur_player->strength + cur_player->strength_bonus > 15) {
  name = target_player->shown_name;
@@ -458,33 +458,33 @@ void far _loadds tell_monster_health(void)
     if (current < maximum) {
         if (cur_player->animal_timer >= 1) {
             if (maximum - maximum/4 <= current) {
-                prfmsg(0x362); outprf(usrnum); return;
+                prfmsg(866); outprf(usrnum); return;
             }
             else if (maximum - (maximum & -1)/(divisor = 2, divisor) <= current) {
-                prfmsg(0x363); outprf(usrnum); return;
+                prfmsg(867); outprf(usrnum); return;
             }
             else if (maximum - (maximum/4)*3 <= current) {
-                prfmsg(0x364); outprf(usrnum); return;
+                prfmsg(868); outprf(usrnum); return;
             }
             else if (maximum - (maximum/4)*3 > current && current > 0) {
-                prfmsg(0x365); outprf(usrnum); return;
+                prfmsg(869); outprf(usrnum); return;
             }
-            prfmsg(0x366);
+            prfmsg(870);
         }
         else {
             if (maximum - maximum/4 <= current) {
-                prfmsg(0x367); outprf(usrnum); return;
+                prfmsg(871); outprf(usrnum); return;
             }
             else if (maximum - (maximum & -1)/(divisor = 2, divisor) <= current) {
-                prfmsg(0x368); outprf(usrnum); return;
+                prfmsg(872); outprf(usrnum); return;
             }
             else if (maximum - (maximum/4)*3 <= current) {
-                prfmsg(0x369); outprf(usrnum); return;
+                prfmsg(873); outprf(usrnum); return;
             }
             else if (maximum - (maximum/4)*3 > current && current > 0) {
-                prfmsg(0x36a); outprf(usrnum); return;
+                prfmsg(874); outprf(usrnum); return;
             }
-            prfmsg(0x36b);
+            prfmsg(875);
         }
         outprf(usrnum);
         cur_player->combat_state = 0;

@@ -161,11 +161,11 @@ void far _loadds player_timer(void)
                 cur_player->hit_points = cur_player->hit_max;
             if (cur_player->blind_timer > 1) cur_player->blind_timer--;
             if (cur_player->blind_timer == 1) {
-                prfmsg(0x23b); outprf(cur_player->channel); cur_player->blind_timer--;
+                prfmsg(571); outprf(cur_player->channel); cur_player->blind_timer--;
             }
             if (cur_player->protect_timer > 1) cur_player->protect_timer--;
             if (cur_player->protect_timer == 1) {
-                prfmsg(0x23c); outprf(cur_player->channel);
+                prfmsg(572); outprf(cur_player->channel);
                 cur_player->armour_class += 2; cur_player->protect_timer--;
                 if (cur_player->armour_class == 11) cur_player->armour_class = 9;
                 if (cur_player->armour_class == 12) cur_player->armour_class = 10;
@@ -173,21 +173,21 @@ void far _loadds player_timer(void)
             }
             if (cur_player->food > 30) cur_player->food--;
             if (cur_player->food == 30) {
-                prfmsg(0x23d); outprf(cur_player->channel); cur_player->food--;
+                prfmsg(573); outprf(cur_player->channel); cur_player->food--;
             }
             if (cur_player->food >= 11 && cur_player->food < 30) cur_player->food--;
             if (cur_player->food == 10) {
-                prfmsg(0x23e); outprf(cur_player->channel); cur_player->food--;
+                prfmsg(574); outprf(cur_player->channel); cur_player->food--;
             }
             if (cur_player->food > 1 && cur_player->food < 10) cur_player->food--;
             if (cur_player->food == 1) {
-                prfmsg(0x23f); outprf(cur_player->channel); cur_player->food--;
+                prfmsg(575); outprf(cur_player->channel); cur_player->food--;
             }
             if (cur_player->food <= 0) { cur_player->hit_points--; current_player_dies(cur_player); }
             if (cur_player->lycanthropy >= 1) cur_player->change_timer--;
             if (cur_player->change_timer == 0) {
                 if (cur_player->lycanthropy == 1) {
-                    prfmsg(0x173); outprf(cur_player->channel);
+                    prfmsg(371); outprf(cur_player->channel);
                     strcpy(cur_player->shown_name, text_wererat);
                     cur_player->animal_timer = 11;
                     cur_player->armour_class = 8;
@@ -210,7 +210,7 @@ void far _loadds player_timer(void)
                     cur_player->hit_points = 20;
                 }
                 else if (cur_player->lycanthropy == 2) {
-                    prfmsg(0x174); outprf(cur_player->channel);
+                    prfmsg(372); outprf(cur_player->channel);
                     strcpy(cur_player->shown_name, text_werebear);
                     cur_player->animal_timer = 11;
                     cur_player->armour_class = 2;
@@ -233,7 +233,7 @@ void far _loadds player_timer(void)
                     cur_player->hit_points = 50;
                 }
                 else {
-                    prfmsg(0x175); outprf(cur_player->channel);
+                    prfmsg(373); outprf(cur_player->channel);
                     strcpy(cur_player->shown_name, text_were);
                     cur_player->animal_timer = 11;
                     cur_player->armour_class = 4;
@@ -259,7 +259,7 @@ void far _loadds player_timer(void)
             }
             if (cur_player->animal_timer > 1) cur_player->animal_timer--;
             if (cur_player->animal_timer == 1) {
-                prfmsg(0x240); outprf(cur_player->channel);
+                prfmsg(576); outprf(cur_player->channel);
                 strcpy(cur_player->shown_name, cur_player->name);
                 cur_player->armour_class = 10; cur_player->damage_min = 0; cur_player->damage_max = 0;
                 if (cur_player->class_num == 3) { cur_player->damage_min = 3; cur_player->damage_max = 7; }
@@ -269,32 +269,32 @@ void far _loadds player_timer(void)
             }
             if (cur_player->hide_state > 1) cur_player->hide_state--;
             if (cur_player->hide_state == 1) {
-                prfmsg(0x241); outprf(cur_player->channel);
+                prfmsg(577); outprf(cur_player->channel);
                 strcpy(cur_player->shown_name, cur_player->name); cur_player->hide_state--;
             }
             if (cur_player->strength_timer > 1) cur_player->strength_timer--;
             if (cur_player->strength_timer == 1) {
-                prfmsg(0x242); outprf(cur_player->channel); cur_player->strength -= 2; cur_player->strength_timer--;
+                prfmsg(578); outprf(cur_player->channel); cur_player->strength -= 2; cur_player->strength_timer--;
             }
             if (cur_player->stun_timer > 1) cur_player->stun_timer--;
             if (cur_player->stun_timer == 1) {
-                prfmsg(0x243); outprf(cur_player->channel); cur_player->stun_timer--;
+                prfmsg(579); outprf(cur_player->channel); cur_player->stun_timer--;
             }
             if (cur_player->web_timer > 1) cur_player->web_timer--;
             if (cur_player->web_timer == 1) {
-                prfmsg(0x244); outprf(cur_player->channel); cur_player->web_timer--;
+                prfmsg(580); outprf(cur_player->channel); cur_player->web_timer--;
             }
             if (cur_player->sleep_timer > 1) {
-                cur_player->sleep_timer--; prfmsg(0xed); outprf(cur_player->channel);
+                cur_player->sleep_timer--; prfmsg(237); outprf(cur_player->channel);
             }
             if (cur_player->sleep_timer == 1) {
-                prfmsg(0x245); outprf(cur_player->channel); cur_player->sleep_timer--;
+                prfmsg(581); outprf(cur_player->channel); cur_player->sleep_timer--;
             }
             if ((cur_player->class_num == 2 || cur_player->class_num == 7) && cur_player->familiar == 0) {
                 if (cur_player->familiar_timer > 1) cur_player->familiar_timer -= cur_player->familiar_timer;
                 if (cur_player->familiar_timer == 1) {
                     cur_player->familiar = cur_player->alignment;
-                    prfmsg(0x246, familiar_names[cur_player->familiar]); outprf(cur_player->channel);
+                    prfmsg(582, familiar_names[cur_player->familiar]); outprf(cur_player->channel);
                     cur_player->familiar_timer = 0;
                 }
             }
@@ -480,16 +480,16 @@ void far _loadds players_command(void)
 {
     int i;
     setmbk(text_msgs);
-    prfmsg(0x249);
+    prfmsg(585);
     cur_player = player_array;
     for (i = 0; i < nterms; cur_player++, i++) {
         if (cur_player->room != -1 &&
             !sameas(cur_player->name, text_abcdef_2))
-            prfmsg(0x24a, cur_player->userid, cur_player->name,
+            prfmsg(586, cur_player->userid, cur_player->name,
                    class_names[cur_player->class_num],
                    area_names[cur_player->area]);
     }
-    prfmsg(0x24b);
+    prfmsg(587);
     outprf(usrnum);
 }
 
@@ -524,11 +524,11 @@ void far _loadds room_command(void)
             outprf(usrnum);
             return;
         }
-        prfmsg(0x247, cur_player->room);
+        prfmsg(583, cur_player->room);
         outprf(usrnum);
         return;
     }
-    prfmsg(0x248);
+    prfmsg(584);
     outprf(usrnum);
 }
 
