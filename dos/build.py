@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import dos
 
-if '--no-prepare' not in sys.argv:
+if '--no-prepare' not in sys.argv and (HERE.parent / 'shards.json').exists():
     subprocess.run([sys.executable, str(HERE / 'prepare.py')], check=True)
 for stale in list(HERE.glob('*.OBJ')) + list(HERE.glob('*.LOG')) + [HERE / n for n in ('LINK.RC', 'CPTGRIM.DLL', 'CPTGRIM.MAP', 'GALIMP.LIB', 'MSGIMP.LIB', 'GSBLIMP.LIB')]:
     if stale.name != 'GENERATE.LOG': stale.unlink(missing_ok=True)

@@ -9,12 +9,12 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 | **Module / Game** | Caverns of Grimyre (Forbidden Lands Pt 2) |
 | **DLL / Binary ID(s)** | `CPTGRIM.DLL` |
 | **Version(s)** | MBBS 6.x |
-| **DOS Platform** | Yes (BC++ 3.1 NE16) |
-| **NT Platform** | No |
-| **DOS Byte-Exact** | Whole-DLL Exact (`cmp -s` exit 0) |
-| **NT Byte-Exact** | N/A |
+| **DOS Platform** | Yes (BC++ 3.0 NE16) |
+| **NT Platform** | Yes (BC++ 5.0 PE32 port for Worldgroup 3.x NT) |
+| **DOS Byte-Exact** | Tier 1 — Whole-DLL Exact (`cmp -s` exit 0) |
+| **NT Byte-Exact** | N/A (new Worldgroup 3.x NT port from DOS byte-exact source) |
 | **Humanization** | Full (Paladine-polished) |
-| **Source Unification** | DOS whole-DLL Paladine-humanized byte-exact (`dos/`, `CPTGRIM.DLL`) |
+| **Source Unification** | Unified DOS + NT single-source tree (`dos/` + `nt/`, `CPTGRIM.DLL`) |
 | **Support Utilities** | None |
 
 ## Build & Verification
@@ -26,7 +26,9 @@ python3 build.py --target nt     # NT only  (or BUILD_TARGET=nt)
 python3 build.py --target utils  # support utilities only
 ```
 
-Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+For Worldgroup 3.x NT cross-compilation on Linux, set `RETRO_WORKSPACE` (or `BC5`, `WG3_INC`, `WG3_LIB`) before running `python3 build.py --target nt`. On native Windows with Borland C++ 5.0 and the Worldgroup 3.x SDK, run `nt\BUILD.BAT`.
+
+See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the Worldgroup 3.x NT port changelog and drop-in release manifest. Original per-target handoff and recovery notes are preserved in `dos/`.
 
 ## Known Original Bugs & DOS/NT Notes
 

@@ -2,12 +2,19 @@
  * Data segment 11 of the original (1811 bytes, 122 pointers), as typed C definitions:
  * text as string literals, numbers and tables with the types the code units give them,
  * pointers by the name of their target.  Names dSS_oooo are segment and offset. */
+#ifdef GCWINNT
+#include "gcomm.h"
+#include "majorbbs.h"
+#endif
 #include "grimyre.h"
 extern int far grim_input();
+#ifndef GCWINNT
 extern void far dfsthn();
+#endif
 extern void far grim_hangup();
 extern void far grim_delete_account();
 extern void far grim_shutdown();
+#ifndef GCWINNT
 struct module {
     char descrp[25];  /* +0x00 Module description */
     void (far *lonrou)();  /* +0x19 Logon callback */
@@ -20,6 +27,7 @@ struct module {
     void (far *dlarou)();  /* +0x35 Account deletion callback */
     void (far *finrou)();  /* +0x39 Shutdown callback */
 };
+#endif
 extern int game_registered;
 extern struct module grim_module;
 extern char far *race_names[9];
@@ -34,14 +42,23 @@ extern char far *shield_names[4];
 extern char far *age_names[7];
 extern char far *weapon_names[32];
 extern char far *area_names[13];
+#ifdef GCWINNT
+extern DFAFILE *player_file;
+#else
 extern void far *player_file;
+#endif
 extern int grim_module_no;
 extern int unused_0219;
 extern int found_monster_idx;
 extern int unused_021d;
 extern int found_item_idx;
+#ifdef GCWINNT
+extern HMCVFILE room_msgs;
+extern HMCVFILE text_msgs;
+#else
 extern void far *room_msgs;
 extern void far *text_msgs;
+#endif
 extern struct room far *spawn_room;
 extern struct room far *drop_room;
 extern struct room far *room_array;
@@ -211,7 +228,11 @@ char far *area_names[13] = {  /* Display names indexed by area number */
   text_the_vale_cliffs, text_eyrie, text_scariton, text_the_vale_volcano, text_the_dark_tower, text_the_vale_dungeon, text_grimyre, text_aquaton, text_the_vale_lake, text_stygia_advanced,
   text_the_vale_advanced, text_unknown, text_nox
 };
+#ifdef GCWINNT
+DFAFILE *player_file = 0;  /* Character database handle */
+#else
 void far *player_file = 0;  /* Character database handle */
+#endif
 int grim_module_no = 0;  /* Host module number */
 /* between two named words; no instruction names it */
 int unused_0219 = 0;  /* Reserved space in the layout */
@@ -219,8 +240,13 @@ int found_monster_idx = 0;  /* Found monster index */
 /* between two named words; no instruction names it */
 int unused_021d = 0;  /* Reserved space in the layout */
 int found_item_idx = 0;  /* Found item index */
+#ifdef GCWINNT
+HMCVFILE room_msgs = 0;  /* Room description message file */
+HMCVFILE text_msgs = 0;  /* Game text message file */
+#else
 void far *room_msgs = 0;  /* Room description message file */
 void far *text_msgs = 0;  /* Game text message file */
+#endif
 struct room far *spawn_room = 0;  /* Spawn room */
 struct room far *drop_room = 0;  /* Drop room */
 struct room far *room_array = 0;  /* Live state indexed by room number */

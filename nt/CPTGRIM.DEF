@@ -1,0 +1,3 @@
+LIBRARY CPTGRIM
+EXPORTS
+    _init__grim @1
