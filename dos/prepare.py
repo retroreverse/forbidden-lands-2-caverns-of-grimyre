@@ -6,16 +6,17 @@ Writes G01.C .. G10.C (one per original object: its functions in address order, 
 verified shards, with the records of GRIMYRE.H and the names of gen/names.py), D11.C .. D22.C (the twelve module data segments as C initialisers),
 CPTGRIM.DEF, the kernel import DEFs, BUILD.LNK and RUN.BAT.  src/ and build/partNN are only read.
 """
+import os
 import json, re, shutil, sys
 from hashlib import sha256
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
+ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 sys.path.insert(0, str(HERE / 'gen'))
 import wholedll
 
-DEDOS = Path.home().joinpath('agent/dedos')
+DEDOS = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 SDK = DEDOS / 'research/wg200-patches/work/base200/src'
 BCINC = DEDOS / 'toolchains/bc30/INCLUDE'
 FL = ROOT.parent / 'forgejo-byte-exact/Forbidden_Lands/SRC'       # read-only: kernel import DEFs
