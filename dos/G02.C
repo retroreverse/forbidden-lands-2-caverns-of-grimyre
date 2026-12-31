@@ -150,7 +150,6 @@ extern int far usrnum;
 /* macros of the shards */
 
 /* Enter room.
- * Original address: 02:0000.
  */
 #pragma option -a- -Od -O
 #pragma option -Od -O -Ob -Og -Oe
@@ -224,7 +223,6 @@ void far _loadds enter_room(int room,struct player far *p,char *key)
 }
 
 /* List monsters in room.
- * Original address: 02:03AD.
  */
 #pragma option -a- -Od -O
 #pragma option -Od -O -Ob -Og -Oe
@@ -263,7 +261,6 @@ void far _loadds list_monsters_in_room(int room)
 }
 
 /* Handle the inventory command.
- * Original address: 02:050A.
  */
 #pragma option -a- -Od -O
 void far _loadds inventory_command(void)
@@ -281,7 +278,6 @@ void far _loadds inventory_command(void)
 }
 
 /* List items carried.
- * Original address: 02:05E4.
  */
 #pragma option -a- -Od -O
 void far _loadds list_items_carried(struct player far *p,int detail)
@@ -304,7 +300,6 @@ void far _loadds list_items_carried(struct player far *p,int detail)
 }
 
 /* List items and weapon.
- * Original address: 02:06E7.
  */
 #pragma option -a- -Od -O
 void far _loadds list_items_and_weapon(struct player far *p,int detail)
@@ -331,7 +326,6 @@ void far _loadds list_items_and_weapon(struct player far *p,int detail)
 }
 
 /* List other carried items.
- * Original address: 02:0817.
  */
 #pragma option -a- -Od -O
 void far _loadds list_other_carried_items(struct player far *p,int detail)
@@ -357,7 +351,6 @@ void far _loadds list_other_carried_items(struct player far *p,int detail)
 }
 
 /* Find player in my room.
- * Original address: 02:0941.
  */
 #pragma option -a- -Od -O
 int far _loadds find_player_in_my_room(char *key)
@@ -370,7 +363,6 @@ int far _loadds find_player_in_my_room(char *key)
 }
 
 /* Find player in game.
- * Original address: 02:09EB.
  */
 #pragma option -a- -Od -O
 int far _loadds find_player_in_game(char *key)
@@ -383,7 +375,6 @@ int far _loadds find_player_in_game(char *key)
 }
 
 /* Find item of other.
- * Original address: 02:0A88.
  */
 #pragma option -a- -Od -O
 int far _loadds find_item_of_other(struct item far *key)
@@ -395,7 +386,6 @@ int far _loadds find_item_of_other(struct item far *key)
 }
 
 /* Find item in pack.
- * Original address: 02:0AFA.
  */
 #pragma option -a- -Od -O
 struct item far * far _loadds find_item_in_pack(struct player far *p, char far *key)
@@ -407,7 +397,6 @@ struct item far * far _loadds find_item_in_pack(struct player far *p, char far *
 }
 
 /* Find item in my pack.
- * Original address: 02:0B80.
  */
 #pragma option -a- -Od -O
 struct item far * far _loadds find_item_in_my_pack(char *key)
@@ -416,7 +405,6 @@ struct item far * far _loadds find_item_in_my_pack(char *key)
 }
 
 /* Find item in room.
- * Original address: 02:0BA8.
  */
 #pragma option -a- -Od -O
 struct item far * far _loadds find_item_in_room(struct room far *p, char *key)
@@ -428,7 +416,6 @@ struct item far * far _loadds find_item_in_room(struct room far *p, char *key)
 }
 
 /* Find monster in room.
- * Original address: 02:0C29.
  */
 #pragma option -a- -Od -O
 struct monster far * far _loadds find_monster_in_room(struct room far *p, char *key)
@@ -440,7 +427,6 @@ struct monster far * far _loadds find_monster_in_room(struct room far *p, char *
 }
 
 /* Find attacker in room.
- * Original address: 02:0CAD.
  */
 #pragma option -a- -Od -O
 struct monster far * far _loadds find_attacker_in_room(struct room far *p, char *key)
@@ -452,7 +438,6 @@ struct monster far * far _loadds find_attacker_in_room(struct room far *p, char 
 }
 
 /* Find item here.
- * Original address: 02:0D31.
  */
 #pragma option -a- -Od -O
 struct item far * far _loadds find_item_here(char *key)
@@ -461,7 +446,6 @@ struct item far * far _loadds find_item_here(char *key)
 }
 
 /* Find monster here.
- * Original address: 02:0D59.
  */
 #pragma option -a- -Od -O
 struct monster far * far _loadds find_monster_here(char *key)
@@ -470,13 +454,11 @@ struct monster far * far _loadds find_monster_here(char *key)
 }
 
 /* Find attacker here.
- * Original address: 02:0D81.
  */
 #pragma option -a- -Od -O
 struct monster far * far _loadds find_attacker_here(char far *key) { return find_attacker_in_room(cur_room,key); }
 
 /* Remove pack item.
- * Original address: 02:0DA9.
  */
 #pragma option -a- -Od -O
 void far _loadds remove_pack_item(struct player far *p, int i) {
@@ -487,13 +469,11 @@ void far _loadds remove_pack_item(struct player far *p, int i) {
 }
 
 /* Remove my pack item.
- * Original address: 02:0E1B.
  */
 #pragma option -a- -Od -O
 void far _loadds remove_my_pack_item(int i) { remove_pack_item(cur_player,i); }
 
 /* Remove room item.
- * Original address: 02:0E40.
  */
 #pragma option -a- -Od -O
 void far _loadds remove_room_item(struct room far *p,int i) {
@@ -502,7 +482,6 @@ void far _loadds remove_room_item(struct room far *p,int i) {
 }
 
 /* Remove room monster.
- * Original address: 02:0E8A.
  */
 #pragma option -a- -Od -O
 void far _loadds remove_room_monster(struct room far *p,int i) {
@@ -511,19 +490,16 @@ void far _loadds remove_room_monster(struct room far *p,int i) {
 }
 
 /* Remove item here.
- * Original address: 02:0ED4.
  */
 #pragma option -a- -Od -O
 void far _loadds remove_item_here(int i) { remove_room_item(cur_room,i); }
 
 /* Remove monster here.
- * Original address: 02:0EF9.
  */
 #pragma option -a- -Od -O
 void far _loadds remove_monster_here(int i) { remove_room_monster(cur_room,i); }
 
 /* Add pack item.
- * Original address: 02:0F1E.
  */
 #pragma option -a- -Od -O
 void far _loadds add_pack_item(struct player far *p,struct item far *v,int tag) {
@@ -532,43 +508,36 @@ void far _loadds add_pack_item(struct player far *p,struct item far *v,int tag) 
 }
 
 /* Add my pack item.
- * Original address: 02:0F66.
  */
 #pragma option -a- -Od -O
 void far _loadds add_my_pack_item(struct item far *v,int tag) { add_pack_item(cur_player,v,tag); }
 
 /* Add room item.
- * Original address: 02:0F91.
  */
 #pragma option -a- -Od -O
 void far _loadds add_room_item(struct room far *p,struct item far *v) { p->items[p->nitems++]=v; }
 
 /* Add room monster.
- * Original address: 02:0FBE.
  */
 #pragma option -a- -Od -O
 void far _loadds add_room_monster(struct room far *p,struct monster far *v) { p->mons[p->nmons++]=v; }
 
 /* Add item here.
- * Original address: 02:0FEB.
  */
 #pragma option -a- -Od -O
 void far _loadds add_item_here(struct item far *v) { add_room_item(cur_room,v); }
 
 /* Add monster here.
- * Original address: 02:1013.
  */
 #pragma option -a- -Od -O
 void far _loadds add_monster_here(struct monster far *v) { add_room_monster(cur_room,v); }
 
 /* Default room routine.
- * Original address: 02:103B.
  */
 #pragma option -a- -Od -O
 int far _loadds default_room_routine(void) { return 1; }
 
 /* Send to others in room.
- * Original address: 02:1046.
  */
 #pragma option -a- -Od -O
 void far _loadds send_to_others_in_room(void) {
@@ -584,7 +553,6 @@ void far _loadds send_to_others_in_room(void) {
 }
 
 /* Tell room possessive.
- * Original address: 02:10B5.
  */
 #pragma option -a- -Od -O
 void far _loadds tell_room_possessive(char far *fmt) {
@@ -593,7 +561,6 @@ void far _loadds tell_room_possessive(char far *fmt) {
 }
 
 /* Tell room objective.
- * Original address: 02:110C.
  */
 #pragma option -a- -Od -O
 void far _loadds tell_room_objective(char far *fmt) {
@@ -602,7 +569,6 @@ void far _loadds tell_room_objective(char far *fmt) {
 }
 
 /* Send to room.
- * Original address: 02:1163.
  */
 #pragma option -a- -Od -O
 void far _loadds send_to_room(int room) {
@@ -615,13 +581,11 @@ void far _loadds send_to_room(int room) {
 }
 
 /* Send message to user.
- * Original address: 02:11B4.
  */
 #pragma option -a- -Od -O
 void far _loadds send_message_to_user(int msg) { prfmsg(msg); outprf(usrnum); }
 
 /* Send to adjacent rooms.
- * Original address: 02:11D9.
  */
 #pragma option -a- -Od -O
 void far _loadds send_to_adjacent_rooms(void) {
@@ -637,7 +601,6 @@ void far _loadds send_to_adjacent_rooms(void) {
 }
 
 /* Handle the wear command.
- * Original address: 02:12EB.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1039,7 +1002,6 @@ void far _loadds wear_command(void)  {
 }
 
 /* Handle the equip command.
- * Original address: 02:1D6C.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1083,7 +1045,6 @@ void far _loadds equip_command(void) {
 }
 
 /* Current player dies.
- * Original address: 02:2093.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1293,7 +1254,6 @@ void far _loadds current_player_dies(struct player far *key)  {
 }
 
 /* Current player to ghost.
- * Original address: 02:2A0B.
  */
 #pragma option -a- -Od -O
 void far _loadds current_player_to_ghost(void) {
@@ -1307,7 +1267,6 @@ void far _loadds current_player_to_ghost(void) {
 }
 
 /* Other player to ghost.
- * Original address: 02:2A8A.
  */
 #pragma option -a- -Od -O
 void far _loadds other_player_to_ghost(void) {
@@ -1321,7 +1280,6 @@ void far _loadds other_player_to_ghost(void) {
 }
 
 /* Other player dies.
- * Original address: 02:2B09.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1523,7 +1481,6 @@ void far _loadds other_player_dies(void)  {
 }
 
 /* Criminal alignment slide.
- * Original address: 02:3440.
  */
 #pragma option -a- -Od -O
 void far _loadds criminal_alignment_slide(void) {
@@ -1542,7 +1499,6 @@ void far _loadds criminal_alignment_slide(void) {
 }
 
 /* Enter room quietly.
- * Original address: 02:353E.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1625,7 +1581,6 @@ int far _loadds enter_room_quietly(int room, struct player far *p)  {
 }
 
 /* Remove basic armour and its defence bonus when its item is lost.
- * Original address: 02:37E5.
  */
 #pragma option -a- -Od -O
 void far _loadds remove_basic_armour(void) {

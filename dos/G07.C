@@ -109,19 +109,16 @@ extern int far usrnum;
 /* macros of the shards */
 
 /* Start player timer.
- * Original address: 07:0000.
  */
 #pragma option -a- -Od -O
 void far _loadds start_player_timer(void) { rtkick(30,player_timer); }
 
 /* Start action timer.
- * Original address: 07:0018.
  */
 #pragma option -a- -Od -O
 void far _loadds start_action_timer(void) { rtkick(5,action_timer); }
 
 /* Start crier timer.
- * Original address: 07:0030.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
@@ -131,7 +128,6 @@ void far _loadds start_action_timer(void) { rtkick(5,action_timer); }
 void far _loadds start_crier_timer(void) { rtkick(10, crier_timer); }
 
 /* Player timer.
- * Original address: 07:0048.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
@@ -305,7 +301,6 @@ void far _loadds player_timer(void)
 }
 
 /* Action timer.
- * Original address: 07:0F90.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
@@ -324,7 +319,6 @@ void far _loadds action_timer(void)
 }
 
 /* Crier timer.
- * Original address: 07:1003.
  */
 #pragma option -a- -Od -O
 void far _loadds crier_timer(void)
@@ -345,7 +339,6 @@ void far _loadds crier_timer(void)
 }
 
 /* Call beggar 28.
- * Original address: 07:1082.
  */
 #pragma option -a- -Od -O
 void far _loadds call_beggar_28(void)
@@ -359,7 +352,6 @@ void far _loadds call_beggar_28(void)
 }
 
 /* Call peddler 51.
- * Original address: 07:10DC.
  */
 #pragma option -a- -Od -O
 void far _loadds call_peddler_51(void)
@@ -373,7 +365,6 @@ void far _loadds call_peddler_51(void)
 }
 
 /* Call seller 188.
- * Original address: 07:1136.
  */
 #pragma option -a- -Od -O
 void far _loadds call_seller_188(void)
@@ -387,7 +378,6 @@ void far _loadds call_seller_188(void)
 }
 
 /* Call beggar 229.
- * Original address: 07:1190.
  */
 #pragma option -a- -Od -O
 void far _loadds call_beggar_229(void)
@@ -401,7 +391,6 @@ void far _loadds call_beggar_229(void)
 }
 
 /* Call seller 489.
- * Original address: 07:11EA.
  */
 #pragma option -a- -Od -O
 void far _loadds call_seller_489(void)
@@ -415,7 +404,6 @@ void far _loadds call_seller_489(void)
 }
 
 /* Call youth seller 390.
- * Original address: 07:1244.
  */
 #pragma option -a- -Od -O
 void far _loadds call_youth_seller_390(void)
@@ -429,7 +417,6 @@ void far _loadds call_youth_seller_390(void)
 }
 
 /* Call beggar 393.
- * Original address: 07:129E.
  */
 #pragma option -a- -Od -O
 void far _loadds call_beggar_393(void)
@@ -443,7 +430,6 @@ void far _loadds call_beggar_393(void)
 }
 
 /* Call beggar 229b.
- * Original address: 07:12F8.
  */
 #pragma option -a- -Od -O
 void far _loadds call_beggar_229b(void)
@@ -457,7 +443,6 @@ void far _loadds call_beggar_229b(void)
 }
 
 /* Call peddler 386.
- * Original address: 07:1352.
  */
 #pragma option -a- -Od -O
 void far _loadds call_peddler_386(void)
@@ -471,7 +456,6 @@ void far _loadds call_peddler_386(void)
 }
 
 /* Handle the players command.
- * Original address: 07:13AC.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
@@ -494,7 +478,6 @@ void far _loadds players_command(void)
 }
 
 /* Send to all players.
- * Original address: 07:14CF.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
@@ -510,7 +493,6 @@ void far _loadds send_to_all_players(void)
 }
 
 /* Handle the room command.
- * Original address: 07:151E.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
@@ -533,7 +515,6 @@ void far _loadds room_command(void)
 }
 
 /* Atmosphere tick.
- * Original address: 07:15B1.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
@@ -554,7 +535,6 @@ void far _loadds atmosphere_tick(void)
 }
 
 /* Restart attack timer.
- * Original address: 07:1604.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
@@ -564,7 +544,6 @@ void far _loadds atmosphere_tick(void)
 void far _loadds restart_attack_timer(void) { rtkick(13,attack_timer); }
 
 /* Attack timer.
- * Original address: 07:161C.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob

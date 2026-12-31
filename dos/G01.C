@@ -120,7 +120,6 @@ extern struct user * far usrptr;
 /* macros of the shards */
 
 /* INIT  GRIM.
- * Original address: 01:069C.
  */
 #pragma option -a- -Od -O
 #pragma option -Od -O -Ob -Og -Oe
@@ -147,7 +146,6 @@ void far _loadds INIT__GRIM(void)
 }
 
 /* Grim input.
- * Original address: 01:07A7.
  */
 #pragma option -a- -Od -O
 #pragma option -Od -O -Ob -Og -Oe
@@ -278,7 +276,6 @@ int far _loadds grim_input(void)
 }
 
 /* Init player.
- * Original address: 01:10CD.
  */
 #pragma option -a- -Od -O
 void far _loadds init_player(struct player far *p)
@@ -369,7 +366,6 @@ void far _loadds init_player(struct player far *p)
 }
 
 /* Items to numbers.
- * Original address: 01:1457.
  */
 #pragma option -a- -Od -O
 void far _loadds items_to_numbers(void)
@@ -380,7 +376,6 @@ void far _loadds items_to_numbers(void)
 }
 
 /* Numbers to items.
- * Original address: 01:14AB.
  */
 #pragma option -a- -Od -O
 void far _loadds numbers_to_items(void)
@@ -391,7 +386,6 @@ void far _loadds numbers_to_items(void)
 }
 
 /* Grim hangup.
- * Original address: 01:14F0.
  */
 #pragma option -a- -Od -O
 void far _loadds grim_hangup(void)
@@ -417,7 +411,6 @@ void far _loadds grim_hangup(void)
 }
 
 /* Grim delete account.
- * Original address: 01:160D.
  */
 #pragma option -a- -Od -O
 void far _loadds grim_delete_account(char *key)
@@ -427,7 +420,6 @@ void far _loadds grim_delete_account(char *key)
 }
 
 /* Grim shutdown.
- * Original address: 01:1648.
  */
 #pragma option -a- -Od -O
 void far _loadds grim_shutdown(void)
@@ -438,7 +430,6 @@ void far _loadds grim_shutdown(void)
 }
 
 /* Discard character.
- * Original address: 01:1680.
  */
 #pragma option -a- -Od -O
 void far _loadds discard_character(void)
@@ -453,7 +444,6 @@ void far _loadds discard_character(void)
 }
 
 /* Check the configured registration value without changing its arithmetic (sic).
- * Original address: 01:1730.
  */
 #pragma option -a- -Od -O
 #pragma option -Od -O -Ob -Og -Oe

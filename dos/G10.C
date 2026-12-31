@@ -269,7 +269,6 @@ extern struct user far * far usrptr;
 /* macros of the shards */
 
 /* Handle the rub command.
- * Original address: 0A:0000.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
@@ -318,7 +317,6 @@ void far _loadds rub_command(void)
 }
 
 /* Handle the point command.
- * Original address: 0A:0104.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
@@ -361,7 +359,6 @@ void far _loadds point_command(void)
 }
 
 /* Handle the drink command.
- * Original address: 0A:01F0.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
@@ -405,7 +402,6 @@ void far _loadds drink_command(void)
 }
 
 /* Handle the eat command.
- * Original address: 0A:02E1.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
@@ -449,7 +445,6 @@ void far _loadds eat_command(void)
 }
 
 /* Tell dont have one.
- * Original address: 0A:03D2.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
@@ -462,7 +457,6 @@ void far _loadds tell_dont_have_one(void)
 }
 
 /* Potion heal.
- * Original address: 0A:03F0.
  */
 #pragma option -a- -Od -O
 void far _loadds potion_heal(void)
@@ -483,7 +477,6 @@ void far _loadds potion_heal(void)
 }
 
 /* Potion cure disease.
- * Original address: 0A:04A4.
  */
 #pragma option -a- -Od -O
 void far _loadds potion_cure_disease(void)
@@ -499,7 +492,6 @@ void far _loadds potion_cure_disease(void)
 }
 
 /* Potion strength.
- * Original address: 0A:0506.
  */
 #pragma option -a- -Od -O
 void far _loadds potion_strength(void)
@@ -516,7 +508,6 @@ void far _loadds potion_strength(void)
 }
 
 /* Potion dexterity.
- * Original address: 0A:0577.
  */
 #pragma option -a- -Od -O
 void far _loadds potion_dexterity(void)
@@ -533,7 +524,6 @@ void far _loadds potion_dexterity(void)
 }
 
 /* Potion intelligence.
- * Original address: 0A:05E8.
  */
 #pragma option -a- -Od -O
 void far _loadds potion_intelligence(void)
@@ -550,7 +540,6 @@ void far _loadds potion_intelligence(void)
 }
 
 /* Potion constitution.
- * Original address: 0A:0659.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -581,7 +570,6 @@ void far _loadds potion_constitution(void)
 }
 
 /* Potion wisdom.
- * Original address: 0A:076A.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -600,7 +588,6 @@ void far _loadds potion_wisdom(void)
 }
 
 /* Potion restore spells.
- * Original address: 0A:07DB.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -616,7 +603,6 @@ void far _loadds potion_restore_spells(void)
 }
 
 /* Potion make middle aged.
- * Original address: 0A:084D.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -631,7 +617,6 @@ void far _loadds potion_make_middle_aged(void)
 }
 
 /* Eat ration.
- * Original address: 0A:08A1.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -645,7 +630,6 @@ void far _loadds eat_ration(void)
 }
 
 /* Handle the jumpkick command.
- * Original address: 0A:08E6.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -666,7 +650,6 @@ void far _loadds jumpkick_command(void)
 }
 
 /* Choose character name.
- * Original address: 0A:094C.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -697,7 +680,6 @@ void far _loadds choose_character_name(int flag)
 }
 
 /* Answer is yes.
- * Original address: 0A:0AC7.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -714,7 +696,6 @@ int far _loadds answer_is_yes(void)
 }
 
 /* Random monster attack.
- * Original address: 0A:0B02.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -927,7 +908,6 @@ void far _loadds random_monster_attack(void)
 }
 
 /* Load saved character.
- * Original address: 0A:1831.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -943,7 +923,6 @@ int far _loadds load_saved_character(void)
 }
 
 /* Name is valid.
- * Original address: 0A:18C1.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -972,7 +951,6 @@ int far _loadds name_is_valid(void)
 }
 
 /* Input is one word.
- * Original address: 0A:1966.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -992,7 +970,6 @@ int far _loadds input_is_one_word(void)
 }
 
 /* Alloc term scratch.
- * Original address: 0A:19B6.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1006,7 +983,6 @@ void far _loadds alloc_term_scratch(void)
 }
 
 /* Output to room others.
- * Original address: 0A:19F1.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1032,7 +1008,6 @@ void far _loadds output_to_room_others(struct player far *who)
 }
 
 /* Strip filler words.
- * Original address: 0A:1A5D.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1055,7 +1030,6 @@ void far _loadds strip_filler_words(void)
 }
 
 /* Strip articles.
- * Original address: 0A:1BB0.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1077,7 +1051,6 @@ void far _loadds strip_articles(void)
 }
 
 /* Strip one word.
- * Original address: 0A:1CB8.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1098,7 +1071,6 @@ void far _loadds strip_one_word(char far *word)
 }
 
 /* Player leaves room.
- * Original address: 0A:1D7E.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1114,7 +1086,6 @@ void far _loadds player_leaves_room(struct player far *who, char far *action)
 }
 
 /* List items in room.
- * Original address: 0A:1DCA.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1170,7 +1141,6 @@ void far _loadds list_items_in_room(int room_num)
 }
 
 /* Item name with article.
- * Original address: 0A:1F9D.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1199,7 +1169,6 @@ char far * far _loadds item_name_with_article(struct item far *item)
 }
 
 /* Monster name with article.
- * Original address: 0A:202C.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1219,7 +1188,6 @@ char far * far _loadds monster_name_with_article(struct monster far *mon)
 }
 
 /* Random in range.
- * Original address: 0A:2081.
  */
 #pragma option -a- -Od -O
 int far _loadds random_in_range(register int lo, int hi)
@@ -1241,7 +1209,6 @@ int far _loadds random_in_range(register int lo, int hi)
 }
 
 /* Random below.
- * Original address: 0A:20CA.
  */
 #pragma option -a- -Od -O
 int far _loadds random_below(int n)
@@ -1250,7 +1217,6 @@ int far _loadds random_below(int n)
 }
 
 /* List players here.
- * Original address: 0A:20E1.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1293,7 +1259,6 @@ void far _loadds list_players_here(struct player far *target)
 }
 
 /* Others are here.
- * Original address: 0A:221F.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1314,7 +1279,6 @@ int far _loadds others_are_here(struct player far *target)
 }
 
 /* Enter room no attack.
- * Original address: 0A:2297.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1394,7 +1358,6 @@ int far _loadds enter_room_no_attack(register int room, struct player far *p, ch
 }
 
 /* Handle the gold command.
- * Original address: 0A:264C.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1414,7 +1377,6 @@ void far _loadds gold_command(void)
 }
 
 /* Make gold.
- * Original address: 0A:26F6.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1435,7 +1397,6 @@ void far _loadds make_gold(void)
 }
 
 /* Handle the level command.
- * Original address: 0A:2786.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1455,7 +1416,6 @@ void far _loadds level_command(void)
 }
 
 /* Make level.
- * Original address: 0A:2830.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1486,7 +1446,6 @@ void far _loadds make_level(void)
 }
 
 /* Handle the go command.
- * Original address: 0A:2947.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1519,7 +1478,6 @@ void far _loadds go_command(void)
 }
 
 /* Handle the find command.
- * Original address: 0A:2A1B.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1550,7 +1508,6 @@ void far _loadds find_command(void)
 }
 
 /* Handle the make command.
- * Original address: 0A:2ADB.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1586,7 +1543,6 @@ void far _loadds make_command(void)
 }
 
 /* Handle the summon command.
- * Original address: 0A:2BC5.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1625,7 +1581,6 @@ void far _loadds summon_command(void)
 }
 
 /* Handle the turn command.
- * Original address: 0A:2CD5.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1656,7 +1611,6 @@ void far _loadds turn_command(void)
 }
 
 /* Turn monster by name.
- * Original address: 0A:2E50.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1702,7 +1656,6 @@ void far _loadds turn_monster_by_name(char far *name)
 }
 
 /* Handle the suicide command.
- * Original address: 0A:308D.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1737,7 +1690,6 @@ void far _loadds suicide_command(void)
 }
 
 /* Choose class.
- * Original address: 0A:3211.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1869,7 +1821,6 @@ void far _loadds choose_class(void)
 }
 
 /* Choose race.
- * Original address: 0A:3B10.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1975,7 +1926,6 @@ void far _loadds choose_race(void)
 }
 
 /* Spend stat points.
- * Original address: 0A:3E8B.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -2102,7 +2052,6 @@ void far _loadds spend_stat_points(void)
 }
 
 /* Show stat points.
- * Original address: 0A:460A.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -2116,7 +2065,6 @@ void far _loadds show_stat_points(void)
 }
 
 /* Choose alignment.
- * Original address: 0A:4696.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob

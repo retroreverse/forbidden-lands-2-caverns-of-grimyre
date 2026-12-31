@@ -131,7 +131,6 @@ extern char * far syskey;
 /* macros of the shards */
 
 /* Handle the attack command.
- * Original address: 06:0000.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -162,7 +161,6 @@ void far _loadds attack_command(void)
 }
 
 /* Attack target.
- * Original address: 06:02D6.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
@@ -443,7 +441,6 @@ prf(text_killed, cur_player->shown_name, name);
 }
 
 /* Tell monster health.
- * Original address: 06:1D63.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
@@ -493,7 +490,6 @@ void far _loadds tell_monster_health(void)
 }
 
 /* End fights in room.
- * Original address: 06:1EAD.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob

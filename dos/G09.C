@@ -66,7 +66,6 @@ extern int far usrnum;
 /* macros of the shards */
 
 /* Print class title.
- * Original address: 09:0000.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
@@ -242,7 +241,6 @@ void far _loadds print_class_title(void)
 }
 
 /* Print own class title.
- * Original address: 09:0D3C.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
@@ -418,7 +416,6 @@ void far _loadds print_own_class_title(void)
 }
 
 /* Read room line.
- * Original address: 09:14F7.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
@@ -433,7 +430,6 @@ char far * far _loadds read_room_line(void)
 }
 
 /* Load room file.
- * Original address: 09:1526.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
@@ -499,7 +495,6 @@ void far _loadds load_room_file(char far *filename)
 }
 
 /* Handle the rings command.
- * Original address: 09:195D.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op

@@ -165,31 +165,26 @@ extern int far usrnum;
 /* macros of the shards */
 
 /* Start respawn timer a.
- * Original address: 08:0000.
  */
 #pragma option -a- -Od -O
 void far _loadds start_respawn_timer_a(void) { rtkick(20,respawn_timer_a); }
 
 /* Start respawn timer b.
- * Original address: 08:0018.
  */
 #pragma option -a- -Od -O
 void far _loadds start_respawn_timer_b(void) { rtkick(15,respawn_timer_b); }
 
 /* Start respawn timer c.
- * Original address: 08:0030.
  */
 #pragma option -a- -Od -O
 void far _loadds start_respawn_timer_c(void) { rtkick(5,respawn_timer_c); }
 
 /* Start attack timer.
- * Original address: 08:0048.
  */
 #pragma option -a- -Od -O
 void far _loadds start_attack_timer(void) { rtkick(10,attack_timer); }
 
 /* Respawn timer a.
- * Original address: 08:0060.
  */
 #pragma option -a- -Od -O
 void far _loadds respawn_timer_a(void) {
@@ -210,7 +205,6 @@ void far _loadds respawn_timer_a(void) {
 }
 
 /* Respawn timer b.
- * Original address: 08:00ED.
  */
 #pragma option -a- -Od -O
 void far _loadds respawn_timer_b(void) {
@@ -235,7 +229,6 @@ void far _loadds respawn_timer_b(void) {
 }
 
 /* Respawn timer c.
- * Original address: 08:019E.
  */
 #pragma option -a- -Od -O
 void far _loadds respawn_timer_c(void) {
@@ -256,7 +249,6 @@ void far _loadds respawn_timer_c(void) {
 }
 
 /* Resolve a monster blow against the current player.
- * Original address: 08:022B.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -334,7 +326,6 @@ else { cur_player->combat_state=0; cur_player->target_monster=-1; }
 }
 
 /* Monster attacks player.
- * Original address: 08:098B.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -441,7 +432,6 @@ else { prfmsg(913,cur_monster->name); outprf(cur_player->channel); return; }
 }
 
 /* Spawn in 4 27.
- * Original address: 08:162D.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -464,7 +454,6 @@ void far _loadds spawn_in_4_27(void) {
 }
 
 /* Spawn in 32 50.
- * Original address: 08:16FE.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -487,7 +476,6 @@ void far _loadds spawn_in_32_50(void) {
 }
 
 /* Spawn in 56 70.
- * Original address: 08:17CF.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -510,7 +498,6 @@ void far _loadds spawn_in_56_70(void) {
 }
 
 /* Spawn in 70 117.
- * Original address: 08:18A0.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -533,7 +520,6 @@ void far _loadds spawn_in_70_117(void) {
 }
 
 /* Spawn in 152 184.
- * Original address: 08:1971.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -556,7 +542,6 @@ void far _loadds spawn_in_152_184(void) {
 }
 
 /* Spawn in 220 223.
- * Original address: 08:1A44.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -579,7 +564,6 @@ void far _loadds spawn_in_220_223(void) {
 }
 
 /* Spawn in 233 266.
- * Original address: 08:1B17.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -602,7 +586,6 @@ void far _loadds spawn_in_233_266(void) {
 }
 
 /* Spawn in 117 124.
- * Original address: 08:1BEA.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -625,7 +608,6 @@ void far _loadds spawn_in_117_124(void) {
 }
 
 /* Spawn in 4 27b.
- * Original address: 08:1CA6.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -648,7 +630,6 @@ void far _loadds spawn_in_4_27b(void) {
 }
 
 /* Spawn in 32 49.
- * Original address: 08:1D6F.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -671,7 +652,6 @@ void far _loadds spawn_in_32_49(void) {
 }
 
 /* Spawn in 56 70b.
- * Original address: 08:1E38.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -694,7 +674,6 @@ void far _loadds spawn_in_56_70b(void) {
 }
 
 /* Spawn in 70 151.
- * Original address: 08:1F01.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -717,7 +696,6 @@ void far _loadds spawn_in_70_151(void) {
 }
 
 /* Spawn in 152 183.
- * Original address: 08:1FCB.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -740,7 +718,6 @@ void far _loadds spawn_in_152_183(void) {
 }
 
 /* Spawn in 190 214.
- * Original address: 08:2096.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -763,7 +740,6 @@ void far _loadds spawn_in_190_214(void) {
 }
 
 /* Spawn in 215 223.
- * Original address: 08:2161.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -786,7 +762,6 @@ void far _loadds spawn_in_215_223(void) {
 }
 
 /* Spawn in 190 215.
- * Original address: 08:222C.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -809,7 +784,6 @@ void far _loadds spawn_in_190_215(void) {
 }
 
 /* Spawn in 270 282.
- * Original address: 08:22FF.
  */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
@@ -832,7 +806,6 @@ void far _loadds spawn_in_270_282(void) {
 }
 
 /* Spawn in 394 443.
- * Original address: 08:23D2.
  */
 #pragma option -a- -Od -O
 void far _loadds spawn_in_394_443(void)
@@ -860,7 +833,6 @@ void far _loadds spawn_in_394_443(void)
 }
 
 /* Spawn in 394 488.
- * Original address: 08:24A5.
  */
 #pragma option -a- -Od -O
 void far _loadds spawn_in_394_488(void)
@@ -890,7 +862,6 @@ void far _loadds spawn_in_394_488(void)
 }
 
 /* Spawn in 283 337.
- * Original address: 08:2580.
  */
 #pragma option -a- -Od -O
 void far _loadds spawn_in_283_337(void)
@@ -920,7 +891,6 @@ void far _loadds spawn_in_283_337(void)
 }
 
 /* Spawn in 337 386.
- * Original address: 08:265B.
  */
 #pragma option -a- -Od -O
 void far _loadds spawn_in_337_386(void)
@@ -950,7 +920,6 @@ void far _loadds spawn_in_337_386(void)
 }
 
 /* Spawn in 125 137.
- * Original address: 08:2736.
  */
 #pragma option -a- -Od -O
 void far _loadds spawn_in_125_137(void)
@@ -978,7 +947,6 @@ void far _loadds spawn_in_125_137(void)
 }
 
 /* Spawn in 137 142.
- * Original address: 08:2808.
  */
 #pragma option -a- -Od -O
 void far _loadds spawn_in_137_142(void)
@@ -1006,7 +974,6 @@ void far _loadds spawn_in_137_142(void)
 }
 
 /* Spawn in 144 152.
- * Original address: 08:28C6.
  */
 #pragma option -a- -Od -O
 void far _loadds spawn_in_144_152(void)
@@ -1034,7 +1001,6 @@ void far _loadds spawn_in_144_152(void)
 }
 
 /* Spawn in 490 499.
- * Original address: 08:2999.
  */
 #pragma option -a- -Od -O
 void far _loadds spawn_in_490_499(void)
@@ -1064,7 +1030,6 @@ void far _loadds spawn_in_490_499(void)
 }
 
 /* Spawn fixed monsters.
- * Original address: 08:2A74.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op

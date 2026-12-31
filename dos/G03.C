@@ -254,7 +254,6 @@ extern int far usrnum;
 /* macros of the shards */
 
 /* Pawn item.
- * Original address: 03:0000.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -316,7 +315,6 @@ int far _loadds pawn_item(void)
 }
 
 /* Pawn worn armour or ring.
- * Original address: 03:05D7.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -339,7 +337,6 @@ void far _loadds pawn_worn_armour_or_ring(void)
 }
 
 /* Pawn wielded weapon.
- * Original address: 03:0909.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -374,7 +371,6 @@ void far _loadds pawn_wielded_weapon(void)
 }
 
 /* Buy weapons room 31.
- * Original address: 03:0D7C.
  */
 #pragma option -a- -Od -O
 int far _loadds buy_weapons_room_31(void)
@@ -414,7 +410,6 @@ int far _loadds buy_weapons_room_31(void)
 }
 
 /* Buy weapons room 231.
- * Original address: 03:0F1C.
  */
 #pragma option -a- -Od -O
 int far _loadds buy_weapons_room_231(void)
@@ -454,7 +449,6 @@ int far _loadds buy_weapons_room_231(void)
 }
 
 /* Buy armour rooms 29 230.
- * Original address: 03:10BC.
  */
 #pragma option -a- -Od -O
 int far _loadds buy_armour_rooms_29_230(void)
@@ -493,7 +487,6 @@ int far _loadds buy_armour_rooms_29_230(void)
 }
 
 /* Buy armour room 186.
- * Original address: 03:1245.
  */
 #pragma option -a- -Od -O
 int far _loadds buy_armour_room_186(void)
@@ -532,7 +525,6 @@ int far _loadds buy_armour_room_186(void)
 }
 
 /* Buy armour room 391.
- * Original address: 03:13CE.
  */
 #pragma option -a- -Od -O
 int far _loadds buy_armour_room_391(void)
@@ -571,7 +563,6 @@ int far _loadds buy_armour_room_391(void)
 }
 
 /* Buy weapons room 504.
- * Original address: 03:1557.
  */
 #pragma option -a- -Od -O
 int far _loadds buy_weapons_room_504(void)
@@ -611,7 +602,6 @@ int far _loadds buy_weapons_room_504(void)
 }
 
 /* Buy armour room 502.
- * Original address: 03:16F7.
  */
 #pragma option -a- -Od -O
 int far _loadds buy_armour_room_502(void)
@@ -650,7 +640,6 @@ int far _loadds buy_armour_room_502(void)
 }
 
 /* Buy from peddler 51.
- * Original address: 03:1880.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -668,7 +657,6 @@ int far _loadds buy_from_peddler_51(void) {
  }return 1;}
 
 /* Buy from peddler 386.
- * Original address: 03:1A09.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -686,7 +674,6 @@ int far _loadds buy_from_peddler_386(void) {
  }return 1;}
 
 /* Buy supplies room 53.
- * Original address: 03:1B92.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -704,7 +691,6 @@ int far _loadds buy_supplies_room_53(void) {
  }return 1;}
 
 /* Buy supplies room 227.
- * Original address: 03:1CEB.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -722,7 +708,6 @@ int far _loadds buy_supplies_room_227(void) {
  }return 1;}
 
 /* Buy supplies room 392.
- * Original address: 03:1E44.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -740,7 +725,6 @@ int far _loadds buy_supplies_room_392(void) {
  }return 1;}
 
 /* Give gold to beggar.
- * Original address: 03:1F9D.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -764,7 +748,6 @@ int far _loadds give_gold_to_beggar(void)
 }
 
 /* Handle gold gifts at the later beggar locations.
- * Original address: 03:215C.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -788,7 +771,6 @@ int far _loadds give_gold_to_late_beggar(void)
 }
 
 /* Buy from wandering seller.
- * Original address: 03:231B.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -806,7 +788,6 @@ int far _loadds buy_from_wandering_seller(void) {
  }return 1;}
 
 /* Buy from youth 390.
- * Original address: 03:24BE.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -824,7 +805,6 @@ int far _loadds buy_from_youth_390(void) {
  }return 1;}
 
 /* Enter guarded passage.
- * Original address: 03:2647.
  */
 #pragma option -a- -Od -O
 int far _loadds enter_guarded_passage(void)
@@ -845,7 +825,6 @@ int far _loadds enter_guarded_passage(void)
 }
 
 /* Cure lycanthropy at shrine.
- * Original address: 03:26FC.
  */
 #pragma option -a- -Od -O
 int far _loadds cure_lycanthropy_at_shrine(void)
@@ -873,7 +852,6 @@ int far _loadds cure_lycanthropy_at_shrine(void)
 }
 
 /* Recognize the two-word request for a shrine cure.
- * Original address: 03:27C7.
  */
 #pragma option -a- -Od -O
 int far _loadds input_requests_shrine_cure(void)
@@ -886,7 +864,6 @@ int far _loadds input_requests_shrine_cure(void)
 }
 
 /* Use key.
- * Original address: 03:283D.
  */
 #pragma option -a- -Od -O
 void far _loadds use_key(void)
@@ -908,7 +885,6 @@ void far _loadds use_key(void)
 }
 
 /* Use wand.
- * Original address: 03:2925.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -961,7 +937,6 @@ void far _loadds use_wand(void)
 }
 
 /* Use rod.
- * Original address: 03:2E92.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -990,7 +965,6 @@ void far _loadds use_rod(void)
 }
 
 /* Use baton.
- * Original address: 03:30DA.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1045,7 +1019,6 @@ void far _loadds use_baton(void)
 }
 
 /* Use stick.
- * Original address: 03:367C.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1074,7 +1047,6 @@ void far _loadds use_stick(void)
 }
 
 /* Use branch.
- * Original address: 03:38B7.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1129,7 +1101,6 @@ void far _loadds use_branch(void)
 }
 
 /* Handle the toss command.
- * Original address: 03:3E59.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1210,7 +1181,6 @@ void far _loadds toss_command(void)
 }
 
 /* Set age group.
- * Original address: 03:4B6D.
  */
 #pragma option -a- -Od -O
 void far _loadds set_age_group(void)
@@ -1232,7 +1202,6 @@ void far _loadds set_age_group(void)
 }
 
 /* Training room input.
- * Original address: 03:4CE2.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1268,7 +1237,6 @@ int far _loadds training_room_input(void)
 }
 
 /* Handle the train command.
- * Original address: 03:51A6.
  */
 #pragma option -a- -Od -O
 void far _loadds train_command(void)
@@ -1283,7 +1251,6 @@ void far _loadds train_command(void)
 }
 
 /* Handle deposits, withdrawals and balance requests in room 54.
- * Original address: 03:5399.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1336,7 +1303,6 @@ registration_disabled:
 }
 
 /* Handle deposits, withdrawals and balance requests in room 189.
- * Original address: 03:559D.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1389,7 +1355,6 @@ registration_disabled:
 }
 
 /* Handle deposits, withdrawals and balance requests in room 232.
- * Original address: 03:57A1.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1442,7 +1407,6 @@ registration_disabled:
 }
 
 /* Handle deposits, withdrawals and balance requests in room 388.
- * Original address: 03:59AB.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1495,7 +1459,6 @@ registration_disabled:
 }
 
 /* Handle the darius command.
- * Original address: 03:5BB5.
  */
 #pragma option -a- -Od -O
 void far _loadds darius_command(void)
@@ -1534,7 +1497,6 @@ void far _loadds darius_command(void)
 }
 
 /* Sysop move to room.
- * Original address: 03:5E13.
  */
 #pragma option -a- -Od -O
 void far _loadds sysop_move_to_room(void)
@@ -1553,7 +1515,6 @@ void far _loadds sysop_move_to_room(void)
 }
 
 /* Sysop move to player.
- * Original address: 03:5EC6.
  */
 #pragma option -a- -Od -O
 void far _loadds sysop_move_to_player(void)
@@ -1572,7 +1533,6 @@ void far _loadds sysop_move_to_player(void)
 }
 
 /* Sysop create item.
- * Original address: 03:5F70.
  */
 #pragma option -a- -Od -O
 void far _loadds sysop_create_item(void)
@@ -1588,7 +1548,6 @@ void far _loadds sysop_create_item(void)
 }
 
 /* Sysop create monster.
- * Original address: 03:601A.
  */
 #pragma option -a- -Od -O
 void far _loadds sysop_create_monster(void)
@@ -1606,7 +1565,6 @@ void far _loadds sysop_create_monster(void)
 }
 
 /* Advance magic user.
- * Original address: 03:60EE.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1642,7 +1600,6 @@ void far _loadds advance_magic_user(void)
 }
 
 /* Advance fighter magic user.
- * Original address: 03:6A7C.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1673,7 +1630,6 @@ void far _loadds advance_fighter_magic_user(void)
 }
 
 /* Advance martial class.
- * Original address: 03:6E2F.
  */
 #pragma option -a- -Od -O
 void far _loadds advance_martial_class(void)
@@ -1696,7 +1652,6 @@ void far _loadds advance_martial_class(void)
 }
 
 /* Advance cleric.
- * Original address: 03:6FB9.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1875,7 +1830,6 @@ void far _loadds advance_cleric(void)
 }
 
 /* Advance fighter cleric.
- * Original address: 03:7939.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob

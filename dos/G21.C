@@ -41,7 +41,6 @@ extern int far usrnum;
 /* macros of the shards */
 
 /* Item does nothing.
- * Original address: 09:1B6A.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op

@@ -231,7 +231,6 @@ extern char far * far syskey;
 /* macros of the shards */
 
 /* Can cast here.
- * Original address: 05:0000.
  */
 #pragma option -a- -Od -O
 int far _loadds can_cast_here(void)
@@ -263,7 +262,6 @@ int far _loadds can_cast_here(void)
 }
 
 /* Cast heal and apply its room and player effects.
- * Original address: 05:0223.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -298,7 +296,6 @@ void far _loadds spell_heal(void)
 }
 
 /* Cast wounds and apply its room and player effects.
- * Original address: 05:04F1.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -357,7 +354,6 @@ void far _loadds spell_wounds(void)
 }
 
 /* Cast hammer and apply its room and player effects.
- * Original address: 05:09B2.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -414,7 +410,6 @@ void far _loadds spell_hammer(void)
 }
 
 /* Cast light and apply its room and player effects.
- * Original address: 05:0E6D.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -457,7 +452,6 @@ void far _loadds spell_light(void)
 }
 
 /* Cast protect and apply its room and player effects.
- * Original address: 05:11C2.
  */
 #pragma option -a- -Od -O
 void far _loadds spell_protect(void)
@@ -474,7 +468,6 @@ void far _loadds spell_protect(void)
 }
 
 /* Cast stun and apply its room and player effects.
- * Original address: 05:1283.
  */
 #pragma option -a- -Od -O
 void far _loadds spell_stun(void)
@@ -504,7 +497,6 @@ void far _loadds spell_stun(void)
 }
 
 /* Cast cure and apply its room and player effects.
- * Original address: 05:14BB.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -538,7 +530,6 @@ void far _loadds spell_cure(void)
 }
 
 /* Cast slash and apply its room and player effects.
- * Original address: 05:1789.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -594,7 +585,6 @@ void far _loadds spell_slash(void)
 }
 
 /* Cast cdisease and apply its room and player effects.
- * Original address: 05:1BD0.
  */
 #pragma option -a- -Od -O
 void far _loadds spell_cdisease(void)
@@ -624,7 +614,6 @@ void far _loadds spell_cdisease(void)
 }
 
 /* Cast flesh and apply its room and player effects.
- * Original address: 05:1D99.
  */
 #pragma option -a- -Od -O
 void far _loadds spell_flesh(void)
@@ -643,7 +632,6 @@ void far _loadds spell_flesh(void)
 }
 
 /* Cast disease and apply its room and player effects.
- * Original address: 05:1EF4.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -691,7 +679,6 @@ void far _loadds spell_disease(void)
 }
 
 /* Cast megaheal and apply its room and player effects.
- * Original address: 05:22B8.
  */
 #pragma option -a- -Od -O
 void far _loadds spell_megaheal(void)
@@ -721,7 +708,6 @@ void far _loadds spell_megaheal(void)
 }
 
 /* Cast recall and apply its room and player effects.
- * Original address: 05:2499.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -749,7 +735,6 @@ void far _loadds spell_recall(void)
 }
 
 /* Cast restore and apply its room and player effects.
- * Original address: 05:265B.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -792,7 +777,6 @@ void far _loadds spell_restore(void)
 }
 
 /* Cast flame and apply its room and player effects.
- * Original address: 05:292F.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -847,7 +831,6 @@ void far _loadds spell_flame(void)
 }
 
 /* Cast raisedead and apply its room and player effects.
- * Original address: 05:2D53.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -910,7 +893,6 @@ void far _loadds spell_raisedead(void)
 }
 
 /* Cast missile and apply its room and player effects.
- * Original address: 05:31B8.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -966,7 +948,6 @@ void far _loadds spell_missile(void)
 }
 
 /* Cast cloud and apply its room and player effects.
- * Original address: 05:364F.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1014,7 +995,6 @@ void far _loadds spell_cloud(void)
 }
 
 /* Cast shield and apply its room and player effects.
- * Original address: 05:3A23.
  */
 #pragma option -a- -Od -O
 void far _loadds spell_shield(void)
@@ -1036,7 +1016,6 @@ void far _loadds spell_shield(void)
 }
 
 /* Cast sleep and apply its room and player effects.
- * Original address: 05:3B34.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1062,7 +1041,6 @@ void far _loadds spell_sleep(void)
 }
 
 /* Cast fireball and apply its room and player effects.
- * Original address: 05:3D4A.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1110,7 +1088,6 @@ void far _loadds spell_fireball(void)
 }
 
 /* Cast knock and apply its room and player effects.
- * Original address: 05:41BE.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1179,7 +1156,6 @@ void far _loadds spell_knock(void)
 }
 
 /* Cast invisible and apply its room and player effects.
- * Original address: 05:48B5.
  */
 #pragma option -a- -Od -O
 void far _loadds spell_invisible(void)
@@ -1198,7 +1174,6 @@ void far _loadds spell_invisible(void)
 }
 
 /* Cast fear and apply its room and player effects.
- * Original address: 05:49DC.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1227,7 +1202,6 @@ void far _loadds spell_fear(void)
 }
 
 /* Cast lightning and apply its room and player effects.
- * Original address: 05:4B89.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1275,7 +1249,6 @@ void far _loadds spell_lightning(void)
 }
 
 /* Cast makedoor and apply its room and player effects.
- * Original address: 05:4FFD.
  */
 #pragma option -a- -Od -O
 void far _loadds spell_makedoor(void)
@@ -1303,7 +1276,6 @@ void far _loadds spell_makedoor(void)
 }
 
 /* Cast djinn and apply its room and player effects.
- * Original address: 05:5168.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1337,7 +1309,6 @@ void far _loadds spell_djinn(void)
 }
 
 /* Cast teleport and apply its room and player effects.
- * Original address: 05:5356.
  */
 #pragma option -a- -Od -O
 void far _loadds spell_teleport(void)
@@ -1365,7 +1336,6 @@ void far _loadds spell_teleport(void)
 }
 
 /* Cast icestorm and apply its room and player effects.
- * Original address: 05:54BA.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1419,7 +1389,6 @@ void far _loadds spell_icestorm(void)
 }
 
 /* Cast globe and apply its room and player effects.
- * Original address: 05:5976.
  */
 #pragma option -a- -Od -O
 void far _loadds spell_globe(void)
@@ -1436,7 +1405,6 @@ void far _loadds spell_globe(void)
 }
 
 /* Cast dstrike and apply its room and player effects.
- * Original address: 05:5A37.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1471,7 +1439,6 @@ void far _loadds spell_dstrike(void)
 }
 
 /* Cast meteor and apply its room and player effects.
- * Original address: 05:5D38.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1524,7 +1491,6 @@ void far _loadds spell_meteor(void)
 }
 
 /* List known spells.
- * Original address: 05:61EF.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1566,7 +1532,6 @@ void far _loadds list_known_spells(void)
 }
 
 /* Handle the warm spell command.
- * Original address: 05:63B7.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1644,7 +1609,6 @@ void far _loadds warm_spell_command(void)
 }
 
 /* Handle the chant command.
- * Original address: 05:6A5E.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1763,7 +1727,6 @@ void far _loadds chant_command(void)
 }
 
 /* Cast high circle spell.
- * Original address: 05:756C.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1823,7 +1786,6 @@ void far _loadds cast_high_circle_spell(void)
 }
 
 /* Handle the cast command.
- * Original address: 05:790C.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob

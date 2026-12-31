@@ -446,61 +446,51 @@ extern struct command command_table[];
 /* macros of the shards */
 
 /* Possessive pronoun.
- * Original address: 04:0000.
  */
 #pragma option -a- -Od -O
 char far * far _loadds possessive_pronoun(struct player far *p) { return p->flags & 2L ? text_her : text_hi; }
 
 /* Object pronoun.
- * Original address: 04:0027.
  */
 #pragma option -a- -Od -O
 char far * far _loadds object_pronoun(struct player far *p) { return p->flags & 2L ? text_her : text_him; }
 
 /* Subject pronoun.
- * Original address: 04:004E.
  */
 #pragma option -a- -Od -O
 char far * far _loadds subject_pronoun(struct player far *p) { return p->flags & 2L ? text_sh : text_he; }
 
 /* Handle the north command.
- * Original address: 04:0075.
  */
 #pragma option -a- -Od -O
 void far _loadds north_command(void) { walk_to_room(cur_room->exits[0],text_went,text_entered_from_the); }
 
 /* Handle the south command.
- * Original address: 04:009A.
  */
 #pragma option -a- -Od -O
 void far _loadds south_command(void) { walk_to_room(cur_room->exits[1],text_went_south,text_entered_from_the_north); }
 
 /* Handle the east command.
- * Original address: 04:00C0.
  */
 #pragma option -a- -Od -O
 void far _loadds east_command(void) { walk_to_room(cur_room->exits[2],text_went_2,text_entered_from_the_2); }
 
 /* Handle the west command.
- * Original address: 04:00E6.
  */
 #pragma option -a- -Od -O
 void far _loadds west_command(void) { walk_to_room(cur_room->exits[3],text_went_west,text_entered_from_the_east); }
 
 /* Handle the up command.
- * Original address: 04:010C.
  */
 #pragma option -a- -Od -O
 void far _loadds up_command(void) { walk_to_room(cur_room->exits[4],text_went_3,text_entered_from_belo); }
 
 /* Handle the down command.
- * Original address: 04:0132.
  */
 #pragma option -a- -Od -O
 void far _loadds down_command(void) { walk_to_room(cur_room->exits[5],text_went_4,text_entered_from_above); }
 
 /* Walk to room.
- * Original address: 04:0158.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -729,7 +719,6 @@ void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter
 }
 
 /* Print the statistics layout for command equipment.
- * Original address: 04:10EB.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_command(void)
@@ -765,7 +754,6 @@ void far _loadds stats_command(void)
 }
 
 /* Print the statistics layout for unarmed equipment.
- * Original address: 04:16E5.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_unarmed(void)
@@ -776,7 +764,6 @@ void far _loadds stats_unarmed(void)
 }
 
 /* Print the statistics layout for armed equipment.
- * Original address: 04:188E.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_armed(void)
@@ -787,7 +774,6 @@ void far _loadds stats_armed(void)
 }
 
 /* Print the statistics layout for divine unarmed equipment.
- * Original address: 04:1A57.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_divine_unarmed(void)
@@ -798,7 +784,6 @@ void far _loadds stats_divine_unarmed(void)
 }
 
 /* Print the statistics layout for divine armed equipment.
- * Original address: 04:1C3F.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_divine_armed(void)
@@ -809,7 +794,6 @@ void far _loadds stats_divine_armed(void)
 }
 
 /* Print the statistics layout for divine shield equipment.
- * Original address: 04:1E47.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_divine_shield(void)
@@ -820,7 +804,6 @@ void far _loadds stats_divine_shield(void)
 }
 
 /* Print the statistics layout for divine armed shield equipment.
- * Original address: 04:204F.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_divine_armed_shield(void)
@@ -831,7 +814,6 @@ void far _loadds stats_divine_armed_shield(void)
 }
 
 /* Print the statistics layout for unarmed shield equipment.
- * Original address: 04:2277.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_unarmed_shield(void)
@@ -842,7 +824,6 @@ void far _loadds stats_unarmed_shield(void)
 }
 
 /* Print the statistics layout for armed shield equipment.
- * Original address: 04:2440.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_armed_shield(void)
@@ -853,7 +834,6 @@ void far _loadds stats_armed_shield(void)
 }
 
 /* Print the statistics layout for martial unarmed equipment.
- * Original address: 04:2629.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_martial_unarmed(void)
@@ -864,7 +844,6 @@ void far _loadds stats_martial_unarmed(void)
 }
 
 /* Print the statistics layout for martial gloved equipment.
- * Original address: 04:27D2.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_martial_gloved(void)
@@ -875,7 +854,6 @@ void far _loadds stats_martial_gloved(void)
 }
 
 /* Print the statistics layout for arcane unarmed equipment.
- * Original address: 04:299B.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_arcane_unarmed(void)
@@ -886,7 +864,6 @@ void far _loadds stats_arcane_unarmed(void)
 }
 
 /* Print the statistics layout for arcane armed equipment.
- * Original address: 04:2B83.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_arcane_armed(void)
@@ -897,7 +874,6 @@ void far _loadds stats_arcane_armed(void)
 }
 
 /* Print the statistics layout for hybrid unarmed equipment.
- * Original address: 04:2D8B.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_hybrid_unarmed(void)
@@ -908,7 +884,6 @@ void far _loadds stats_hybrid_unarmed(void)
 }
 
 /* Print statistics.
- * Original address: 04:2F73.
  */
 #pragma option -a- -Od -O
 void far _loadds print_statistics(void)
@@ -919,7 +894,6 @@ void far _loadds print_statistics(void)
 }
 
 /* Print the statistics layout for hybrid shield equipment.
- * Original address: 04:317B.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_hybrid_shield(void)
@@ -930,7 +904,6 @@ void far _loadds stats_hybrid_shield(void)
 }
 
 /* Print the statistics layout for hybrid armed shield equipment.
- * Original address: 04:3383.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_hybrid_armed_shield(void)
@@ -941,7 +914,6 @@ void far _loadds stats_hybrid_armed_shield(void)
 }
 
 /* Print the statistics layout for immortal equipment.
- * Original address: 04:35AB.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_immortal(void)
@@ -951,7 +923,6 @@ void far _loadds stats_immortal(void)
 }
 
 /* Print the statistics layout for assassin unarmed equipment.
- * Original address: 04:374D.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_assassin_unarmed(void)
@@ -962,7 +933,6 @@ void far _loadds stats_assassin_unarmed(void)
 }
 
 /* Print the statistics layout for assassin armed equipment.
- * Original address: 04:38F6.
  */
 #pragma option -a- -Od -O
 void far _loadds stats_assassin_armed(void)
@@ -973,7 +943,6 @@ void far _loadds stats_assassin_armed(void)
 }
 
 /* Handle the health command.
- * Original address: 04:3ABF.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1005,7 +974,6 @@ void far _loadds health_command(void)
 }
 
 /* Print health effects.
- * Original address: 04:3CF1.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1021,7 +989,6 @@ void far _loadds print_health_effects(void)
 }
 
 /* Handle the say command.
- * Original address: 04:3D65.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1043,7 +1010,6 @@ void far _loadds say_command(void)
 }
 
 /* Handle the whisper command.
- * Original address: 04:3E46.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1066,7 +1032,6 @@ void far _loadds whisper_command(void)
 }
 
 /* Handle the yell command.
- * Original address: 04:3F95.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1094,7 +1059,6 @@ void far _loadds yell_command(void)
 }
 
 /* Handle the experience command.
- * Original address: 04:40F1.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1117,7 +1081,6 @@ void far _loadds experience_command(void)
 }
 
 /* Handle the look command.
- * Original address: 04:41EA.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1332,7 +1295,6 @@ void far _loadds look_command(void)
 }
 
 /* Handle the fix command.
- * Original address: 04:5CBF.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1386,7 +1348,6 @@ void far _loadds fix_command(void)
 }
 
 /* Handle the read command.
- * Original address: 04:6029.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1413,7 +1374,6 @@ void far _loadds read_command(void)
 }
 
 /* Handle the give command.
- * Original address: 04:6134.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1441,7 +1401,6 @@ void far _loadds give_command(void)
 }
 
 /* Give gold to player.
- * Original address: 04:62CC.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1470,7 +1429,6 @@ void far _loadds give_gold_to_player(register int a,int b)
 }
 
 /* Ready weapon.
- * Original address: 04:648E.
  */
 #pragma option -a- -Od -O
 #pragma option -Ob
@@ -1655,7 +1613,6 @@ void far _loadds ready_weapon(void)
 }
 
 /* Handle the ready command.
- * Original address: 04:6C2F.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -1848,7 +1805,6 @@ void far _loadds ready_command(void)
 }
 
 /* Handle the disarm command.
- * Original address: 04:7761.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -1882,7 +1838,6 @@ void far _loadds disarm_command(void)
 }
 
 /* Handle the remove command.
- * Original address: 04:7910.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2077,7 +2032,6 @@ void far _loadds remove_command(void)
 }
 
 /* Handle the help command.
- * Original address: 04:850D.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2123,7 +2077,6 @@ void far _loadds help_command(void)
 }
 
 /* Help combat topics.
- * Original address: 04:89A5.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2160,7 +2113,6 @@ void far _loadds help_combat_topics(void)
 }
 
 /* Help general topics.
- * Original address: 04:8D8F.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2196,7 +2148,6 @@ void far _loadds help_general_topics(void)
 }
 
 /* Help magic topics.
- * Original address: 04:90CE.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2235,7 +2186,6 @@ void far _loadds help_magic_topics(void)
 }
 
 /* Handle the count command.
- * Original address: 04:94A9.
  */
 #pragma option -a- -Od -O
 void far _loadds count_command(void)
@@ -2249,7 +2199,6 @@ void far _loadds count_command(void)
 }
 
 /* Print gold carried.
- * Original address: 04:9548.
  */
 #pragma option -a- -Od -O
 void far _loadds print_gold_carried(void)
@@ -2260,7 +2209,6 @@ void far _loadds print_gold_carried(void)
 }
 
 /* Handle the get command.
- * Original address: 04:95AE.
  */
 #pragma option -a- -Od -O
 void far _loadds get_command(void)
@@ -2274,7 +2222,6 @@ void far _loadds get_command(void)
 }
 
 /* Handle equipment and magic-item cases before ordinary pickup.
- * Original address: 04:963F.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2338,7 +2285,6 @@ void far _loadds get_special_item(void)
 }
 
 /* Handle the drop command.
- * Original address: 04:A3FC.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2381,7 +2327,6 @@ void far _loadds drop_command(void)
 }
 
 /* Take item by name.
- * Original address: 04:A92B.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2451,7 +2396,6 @@ void far _loadds take_item_by_name(char far *key)
 }
 
 /* Handle the offer item command.
- * Original address: 04:B83B.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2509,7 +2453,6 @@ void far _loadds offer_item_command(void)
 }
 
 /* Handle the search command.
- * Original address: 04:BE44.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2531,7 +2474,6 @@ void far _loadds search_command(void)
 }
 
 /* Search item here.
- * Original address: 04:BF27.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2585,7 +2527,6 @@ void far _loadds search_item_here(void)
 }
 
 /* Handle the open command.
- * Original address: 04:C4C6.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2631,7 +2572,6 @@ void far _loadds open_command(void)
 }
 
 /* Print the registration command response in the original arithmetic order (sic).
- * Original address: 04:C7C5.
  */
 #pragma option -a- -Od -O
 #pragma option -O
@@ -2658,7 +2598,6 @@ void far _loadds registration_command(void)
 }
 
 /* Lookup command word.
- * Original address: 04:C930.
  */
 #pragma option -a- -Od -O
 struct command far * far _loadds lookup_command_word(char far *key,struct command far *table,int count)
@@ -2682,7 +2621,6 @@ struct command far * far _loadds lookup_command_word(char far *key,struct comman
 }
 
 /* Handle player input.
- * Original address: 04:CA0C.
  */
 #pragma option -a- -Od -O
 void far _loadds handle_player_input(void)
@@ -2699,7 +2637,6 @@ void far _loadds handle_player_input(void)
 }
 
 /* Find the command word and call its handler.
- * Original address: 04:CAEB.
  */
 #pragma option -a- -Od -O
 int far _loadds dispatch_command(void)
