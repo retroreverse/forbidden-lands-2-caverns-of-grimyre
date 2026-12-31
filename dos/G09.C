@@ -35,12 +35,12 @@ void far _loadds eat_command(void);
 void far _loadds tell_dont_have_one(void);
 /* addresses first named by part12: declared with its types */
 extern FILE far * far text_msgs;
-extern struct room far * far room_array;
-extern struct player far * far target_player;
-extern struct player far * far cur_player;
-extern struct monster far monster_table[];
-extern FILE far * room_file;
-extern char room_line[80];
+extern struct room far * far room_array;  /* Live state indexed by room number */
+extern struct player far * far target_player;  /* Target player */
+extern struct player far * far cur_player;  /* Character issuing the command */
+extern struct monster far monster_table[];  /* Monster definitions by number */
+extern FILE far * room_file;  /* Room file handle */
+extern char room_line[80];  /* Room line */
 extern char text_rt[];
 extern char text_cannot_open[];
 extern char text_location[];
@@ -58,19 +58,18 @@ extern char text_glass_ring_3[];
 extern char text_jade_ring_3[];
 extern char text_silver_ring_3[];
 extern char text_gold_ring_3[];
-extern struct item far item_table[];
-extern int far margc;
-extern char far * far margv[];
-extern int far usrnum;
+extern struct item far item_table[];  /* Item definitions by item number */
+extern int far margc;  /* Number of command words */
+extern char far * far margv[];  /* Parsed command words */
+extern int far usrnum;  /* Current BBS channel */
 
 /* macros of the shards */
 
-/* Print class title.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
+/* Display the title for the specified character class. */
 void far _loadds print_class_title(void)
 {
     setmbk(text_msgs);
@@ -240,12 +239,11 @@ void far _loadds print_class_title(void)
     }
 }
 
-/* Print own class title.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
+/* Print the caller's class title. */
 void far _loadds print_own_class_title(void)
 {
     setmbk(text_msgs);
@@ -415,13 +413,12 @@ void far _loadds print_own_class_title(void)
     }
 }
 
-/* Read room line.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
 #pragma option -Od -O -Os
+/* Read one line of the room definition file. */
 char far * far _loadds read_room_line(void)
 {
     char far *p;
@@ -429,22 +426,21 @@ char far * far _loadds read_room_line(void)
     return p;
 }
 
-/* Load room file.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
 #pragma option -Od -O -Os
+/* Populate the room table from disk. */
 void far _loadds load_room_file(char far *filename)
 {
     register int i;
-    int index;
-    volatile int size;
-    int nitems, nmons;
-    int north, east, south, west, up, down;
-    int item0, item1, item2, item3, item4, item5;
-    int mon0, mon1, mon2, mon3, mon4, mon5;
+    int index;  /* Position in the lookup table */
+    volatile int size;  /* Storage capacity */
+    int nitems, nmons;  /* Nitems, nmons */
+    int north, east, south, west, up, down;  /* North, east, south, west, up */
+    int item0, item1, item2, item3, item4, item5;  /* Item0, item1, item2, item3, item4 */
+    int mon0, mon1, mon2, mon3, mon4, mon5;  /* Mon0, mon1, mon2, mon3, mon4 */
     usrnum = -1;
     if ((room_file = fopen(filename, text_rt)) == 0)
         catastro(text_cannot_open, filename);
@@ -494,13 +490,12 @@ void far _loadds load_room_file(char far *filename)
     fclose(room_file);
 }
 
-/* Handle the rings command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
 #pragma option -Od -O -Os
+/* Show the player's rings. */
 void far _loadds rings_command(void)
 {
     register int i;

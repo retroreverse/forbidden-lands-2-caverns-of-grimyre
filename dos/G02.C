@@ -50,15 +50,15 @@ int far _loadds check_registration(void);
 void far _loadds INIT__GRIM(void);
 int far _loadds grim_input(void);
 /* addresses first named by part01: declared with its types */
-extern int far found_monster_idx;
-extern int far found_item_idx;
-extern FILE far * far room_msgs;
+extern int far found_monster_idx;  /* Found monster index */
+extern int far found_item_idx;  /* Found item index */
+extern FILE far * far room_msgs;  /* Room description message file */
 extern FILE far * far text_msgs;
-extern struct room far * far room_array;
-extern struct room far * far cur_room;
-extern struct player far * far target_player;
-extern struct player far * far cur_player;
-extern struct player far * far player_array;
+extern struct room far * far room_array;  /* Live state indexed by room number */
+extern struct room far * far cur_room;  /* Current room */
+extern struct player far * far target_player;  /* Target player */
+extern struct player far * far cur_player;  /* Character issuing the command */
+extern struct player far * far player_array;  /* Active characters by channel */
 extern char text_you_are_blind[];
 extern char text_empty_2[];
 extern char text_a_wererat_just[];
@@ -83,8 +83,8 @@ extern char text_empty_8[];
 extern char text_your_spellbook[];
 extern char text_and_gold_pieces[];
 extern char text_spellbook[];
-extern struct rtab far room_table[];
-extern int far othusn;
+extern struct rtab far room_table[];  /* Room definitions indexed by number */
+extern int far othusn;  /* Other user's channel */
 extern void far output_to_room_others(struct player far *who);
 extern char far * far item_name_with_article(struct item far *item);
 extern char far * far monster_name_with_article(struct monster far *mon);
@@ -123,9 +123,9 @@ void far _loadds current_player_dies(struct player far *key);
 void far _loadds other_player_dies(void);
 int far _loadds enter_room_quietly(int room, struct player far *p);
 /* addresses first named by part02: declared with its types */
-extern int far game_registered;
-extern char far *far glove_names[];
-extern char far *far armour_names[];
+extern int far game_registered;  /* Registration status */
+extern char far *far glove_names[];  /* Display names indexed by glove number */
+extern char far *far armour_names[];  /* Display names indexed by armour number */
 extern char text_is[];
 extern char text_wear_what[];
 extern char text_you_may_only_wear[];
@@ -135,27 +135,26 @@ extern char text_only_ninja_may_use_the[];
 extern char text_you_can_t_wear_that[];
 extern char text_appeared_looking[];
 extern char text_you_are_blind_2[];
-extern struct item far item_table[];
-extern struct item far * far cur_item;
-extern int far margc;
-extern char far * far margv[];
-extern int far nterms;
+extern struct item far item_table[];  /* Item definitions by item number */
+extern struct item far * far cur_item;  /* Item being processed */
+extern int far margc;  /* Number of command words */
+extern char far * far margv[];  /* Parsed command words */
+extern int far nterms;  /* Number of terminal channels */
 extern void far tell_dont_have_one(void);
 extern void far strip_articles(void);
 extern int far random_in_range(int lo, int hi);
 extern char far * far object_pronoun(struct player far *p);
-extern char far * far syskey;
-extern int far usrnum;
+extern char far * far syskey;  /* Sysop access key */
+extern int far usrnum;  /* Current BBS channel */
 
 /* macros of the shards */
 
-/* Enter room.
- */
 #pragma option -a- -Od -O
 #pragma option -Od -O -Ob -Og -Oe
+/* Move the player into the room and describe its contents. */
 void far _loadds enter_room(int room,struct player far *p,char *key)
 {
-    unsigned char m='M',q='P',cash='$',a=' ',b=' ',c=' ';
+    unsigned char m='M',q='P',cash='$',a=' ',b=' ',c=' ';  /* Room markers for monsters, players and gold */
     p->room=p->saved_room=room;
     if(p->blind_timer>0) btuxmt(usrnum,text_you_are_blind);
     else {
@@ -222,18 +221,17 @@ void far _loadds enter_room(int room,struct player far *p,char *key)
     }
 }
 
-/* List monsters in room.
- */
 #pragma option -a- -Od -O
 #pragma option -Od -O -Ob -Og -Oe
 #pragma option -Od -O
 #pragma option -Ob
+/* List the monsters visible in the room. */
 void far _loadds list_monsters_in_room(int room)
 {
     int n;
-    struct room far *p = &room_array[room];
-    struct monster **list=p->mons;
-    struct monster *picked[6];
+    struct room far *p = &room_array[room];  /* Room being processed */
+    struct monster **list=p->mons;  /* Item pointer table */
+    struct monster *picked[6];  /* Monsters selected for the list */
     int i;
     { int count=p->nmons;
     i=0; n=0;
@@ -260,9 +258,8 @@ void far _loadds list_monsters_in_room(int room)
     }
 }
 
-/* Handle the inventory command.
- */
 #pragma option -a- -Od -O
+/* Show the caller's equipment and pack contents. */
 void far _loadds inventory_command(void)
 {
     prf(text_you_are_carrying);
@@ -277,13 +274,12 @@ void far _loadds inventory_command(void)
     outprf(usrnum);
 }
 
-/* List items carried.
- */
 #pragma option -a- -Od -O
+/* List the contents of the specified player's pack. */
 void far _loadds list_items_carried(struct player far *p,int detail)
 {
-    struct item far * far *list = p->items;
-    int i,count=p->nitems;
+    struct item far * far *list = p->items;  /* Item pointer table */
+    int i,count=p->nitems;  /* Number of entries */
     switch(count) {
     case 1: prf(text_empty_6,item_name_with_article(list[0])); break;
     case 2: prf(text_and_2,item_name_with_article(list[0]),item_name_with_article(list[1])); break;
@@ -299,13 +295,12 @@ void far _loadds list_items_carried(struct player far *p,int detail)
     prf(text_empty_2);
 }
 
-/* List items and weapon.
- */
 #pragma option -a- -Od -O
+/* Include the wielded weapon in the inventory display. */
 void far _loadds list_items_and_weapon(struct player far *p,int detail)
 {
-    struct item far * far *list = p->items;
-    int i,count=p->nitems;
+    struct item far * far *list = p->items;  /* Item pointer table */
+    int i,count=p->nitems;  /* Number of entries */
     switch(count) {
     case 1: prf(text_empty_7,item_name_with_article(list[0])); break;
     case 2: prf(text_empty_8,item_name_with_article(list[0]),item_name_with_article(list[1])); break;
@@ -325,13 +320,12 @@ void far _loadds list_items_and_weapon(struct player far *p,int detail)
     prf(text_empty_2);
 }
 
-/* List other carried items.
- */
 #pragma option -a- -Od -O
+/* Show what the other character carries. */
 void far _loadds list_other_carried_items(struct player far *p,int detail)
 {
-    struct item far * far *list = p->items;
-    int i,count=p->nitems;
+    struct item far * far *list = p->items;  /* Item pointer table */
+    int i,count=p->nitems;  /* Number of entries */
     switch(count) {
     case 1: prf(text_empty_6,item_name_with_article(list[0])); break;
     case 2: prf(text_and_2,item_name_with_article(list[0]),item_name_with_article(list[1])); break;
@@ -350,9 +344,8 @@ void far _loadds list_other_carried_items(struct player far *p,int detail)
     prf(text_empty_2);
 }
 
-/* Find player in my room.
- */
 #pragma option -a- -Od -O
+/* Find a named player in the caller's room. */
 int far _loadds find_player_in_my_room(char *key)
 {
     target_player=player_array;
@@ -362,9 +355,8 @@ int far _loadds find_player_in_my_room(char *key)
     return 0;
 }
 
-/* Find player in game.
- */
 #pragma option -a- -Od -O
+/* Search active players by name. */
 int far _loadds find_player_in_game(char *key)
 {
     target_player=player_array;
@@ -374,9 +366,8 @@ int far _loadds find_player_in_game(char *key)
     return 0;
 }
 
-/* Find item of other.
- */
 #pragma option -a- -Od -O
+/* Locate an item held by the other player. */
 int far _loadds find_item_of_other(struct item far *key)
 {
     for (found_item_idx=0; found_item_idx<target_player->nitems; ++found_item_idx)
@@ -385,9 +376,8 @@ int far _loadds find_item_of_other(struct item far *key)
     return 0;
 }
 
-/* Find item in pack.
- */
 #pragma option -a- -Od -O
+/* Search a character's pack for a named item. */
 struct item far * far _loadds find_item_in_pack(struct player far *p, char far *key)
 {
     for (found_item_idx=0; found_item_idx<p->nitems; ++found_item_idx)
@@ -396,17 +386,15 @@ struct item far * far _loadds find_item_in_pack(struct player far *p, char far *
     return NULL;
 }
 
-/* Find item in my pack.
- */
 #pragma option -a- -Od -O
+/* Search the caller's pack by name. */
 struct item far * far _loadds find_item_in_my_pack(char *key)
 {
     return find_item_in_pack(cur_player,key);
 }
 
-/* Find item in room.
- */
 #pragma option -a- -Od -O
+/* Find a named item on the room floor. */
 struct item far * far _loadds find_item_in_room(struct room far *p, char *key)
 {
     for (found_item_idx=0; found_item_idx<p->nitems; ++found_item_idx)
@@ -415,9 +403,8 @@ struct item far * far _loadds find_item_in_room(struct room far *p, char *key)
     return NULL;
 }
 
-/* Find monster in room.
- */
 #pragma option -a- -Od -O
+/* Look up a monster by name in the specified room. */
 struct monster far * far _loadds find_monster_in_room(struct room far *p, char *key)
 {
     for (found_monster_idx=0; found_monster_idx<p->nmons; ++found_monster_idx)
@@ -426,9 +413,8 @@ struct monster far * far _loadds find_monster_in_room(struct room far *p, char *
     return NULL;
 }
 
-/* Find attacker in room.
- */
 #pragma option -a- -Od -O
+/* Find a matching attacker in the specified room. */
 struct monster far * far _loadds find_attacker_in_room(struct room far *p, char *key)
 {
     for (found_monster_idx=0; found_monster_idx<p->nmons; ++found_monster_idx)
@@ -437,30 +423,26 @@ struct monster far * far _loadds find_attacker_in_room(struct room far *p, char 
     return NULL;
 }
 
-/* Find item here.
- */
 #pragma option -a- -Od -O
+/* Search the current room for a named item. */
 struct item far * far _loadds find_item_here(char *key)
 {
     return find_item_in_room(cur_room,key);
 }
 
-/* Find monster here.
- */
 #pragma option -a- -Od -O
+/* Search the current room for a named monster. */
 struct monster far * far _loadds find_monster_here(char *key)
 {
     return find_monster_in_room(cur_room,key);
 }
 
-/* Find attacker here.
- */
 #pragma option -a- -Od -O
+/* Look up an attacker in the caller's room. */
 struct monster far * far _loadds find_attacker_here(char far *key) { return find_attacker_in_room(cur_room,key); }
 
-/* Remove pack item.
- */
 #pragma option -a- -Od -O
+/* Remove the selected slot from a character's pack. */
 void far _loadds remove_pack_item(struct player far *p, int i) {
     if (--p->nitems != i) {
         p->items[i] = p->items[p->nitems];
@@ -468,81 +450,68 @@ void far _loadds remove_pack_item(struct player far *p, int i) {
     }
 }
 
-/* Remove my pack item.
- */
 #pragma option -a- -Od -O
+/* Remove an item from the caller's pack. */
 void far _loadds remove_my_pack_item(int i) { remove_pack_item(cur_player,i); }
 
-/* Remove room item.
- */
 #pragma option -a- -Od -O
+/* Remove an item from the room's inventory. */
 void far _loadds remove_room_item(struct room far *p,int i) {
     --p->nitems;
     if (p->nitems != i) p->items[i]=p->items[p->nitems];
 }
 
-/* Remove room monster.
- */
 #pragma option -a- -Od -O
+/* Remove a monster from the room's roster. */
 void far _loadds remove_room_monster(struct room far *p,int i) {
     --p->nmons;
     if (p->nmons != i) p->mons[i]=p->mons[p->nmons];
 }
 
-/* Remove item here.
- */
 #pragma option -a- -Od -O
+/* Remove an item from the current room. */
 void far _loadds remove_item_here(int i) { remove_room_item(cur_room,i); }
 
-/* Remove monster here.
- */
 #pragma option -a- -Od -O
+/* Remove a monster from the current room. */
 void far _loadds remove_monster_here(int i) { remove_room_monster(cur_room,i); }
 
-/* Add pack item.
- */
 #pragma option -a- -Od -O
+/* Store an item and its tag in a character's pack. */
 void far _loadds add_pack_item(struct player far *p,struct item far *v,int tag) {
     p->item_extra[p->nitems]=tag;
     p->items[p->nitems++]=v;
 }
 
-/* Add my pack item.
- */
 #pragma option -a- -Od -O
+/* Place an item in the caller's pack. */
 void far _loadds add_my_pack_item(struct item far *v,int tag) { add_pack_item(cur_player,v,tag); }
 
-/* Add room item.
- */
 #pragma option -a- -Od -O
+/* Place an item on the room floor. */
 void far _loadds add_room_item(struct room far *p,struct item far *v) { p->items[p->nitems++]=v; }
 
-/* Add room monster.
- */
 #pragma option -a- -Od -O
+/* Add a monster to the room's roster. */
 void far _loadds add_room_monster(struct room far *p,struct monster far *v) { p->mons[p->nmons++]=v; }
 
-/* Add item here.
- */
 #pragma option -a- -Od -O
+/* Drop an item into the current room. */
 void far _loadds add_item_here(struct item far *v) { add_room_item(cur_room,v); }
 
-/* Add monster here.
- */
 #pragma option -a- -Od -O
+/* Place a monster in the current room. */
 void far _loadds add_monster_here(struct monster far *v) { add_room_monster(cur_room,v); }
 
-/* Default room routine.
- */
 #pragma option -a- -Od -O
+/* Provide the fallback handler for rooms without special actions. */
 int far _loadds default_room_routine(void) { return 1; }
 
-/* Send to others in room.
- */
 #pragma option -a- -Od -O
+/* Relay output to the other players present. */
 void far _loadds send_to_others_in_room(void) {
-    register int i,room;
-    struct player far *p;
+    register int i,room;  /* Room number */
+    struct player far *p;  /* Player being processed */
     room=cur_player->room;
     if (room!=-1) {
         p=player_array;
@@ -552,42 +521,37 @@ void far _loadds send_to_others_in_room(void) {
     clrprf();
 }
 
-/* Tell room possessive.
- */
 #pragma option -a- -Od -O
+/* Announce an action using a possessive pronoun. */
 void far _loadds tell_room_possessive(char far *fmt) {
     prf(text_is,cur_player->shown_name,spr(fmt,possessive_pronoun(cur_player)));
     send_to_others_in_room();
 }
 
-/* Tell room objective.
- */
 #pragma option -a- -Od -O
+/* Announce an action using an object pronoun. */
 void far _loadds tell_room_objective(char far *fmt) {
     prf(text_is,cur_player->shown_name,spr(fmt,object_pronoun(cur_player)));
     send_to_others_in_room();
 }
 
-/* Send to room.
- */
 #pragma option -a- -Od -O
+/* Deliver output to the occupants of a room. */
 void far _loadds send_to_room(int room) {
     register int i;
-    struct player far *p;
+    struct player far *p;  /* Player being processed */
     p=player_array;
         for (i=0;nterms>i;p++,i++)
         if (p->room==room) outprf(i);
     clrprf();
 }
 
-/* Send message to user.
- */
 #pragma option -a- -Od -O
+/* Send the selected message to the caller. */
 void far _loadds send_message_to_user(int msg) { prfmsg(msg); outprf(usrnum); }
 
-/* Send to adjacent rooms.
- */
 #pragma option -a- -Od -O
+/* Relay output through the room's exits. */
 void far _loadds send_to_adjacent_rooms(void) {
     if (cur_room->exits[0]!=-1 && cur_player->room!=cur_room->exits[0])
         send_to_room(cur_room->exits[0]);
@@ -600,11 +564,10 @@ void far _loadds send_to_adjacent_rooms(void) {
     clrprf();
 }
 
-/* Handle the wear command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O -Ob
+/* Put on the requested piece of equipment. */
 void far _loadds wear_command(void)  {
     strip_articles();
     setmbk(text_msgs);
@@ -1001,10 +964,9 @@ void far _loadds wear_command(void)  {
     }
 }
 
-/* Handle the equip command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Select equipment from the player's pack. */
 void far _loadds equip_command(void) {
     strip_articles();
     setmbk(text_msgs);
@@ -1044,17 +1006,16 @@ void far _loadds equip_command(void) {
     }
 }
 
-/* Current player dies.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O -Ob
 #pragma option -Od -O -Ob -Og -Oe
 #pragma option -Od -O -Ob
+/* Resolve the caller's death. */
 void far _loadds current_player_dies(struct player far *key)  {
-    register int roll;
-    int damage;
-    char name[16];
+    register int roll;  /* Random draw for this attempt */
+    int damage;  /* Encoded damage roll */
+    char name[16];  /* Display name */
     roll=random_in_range(1,6);
     damage=random_in_range(1,3);
     setmbk(text_msgs);
@@ -1253,9 +1214,8 @@ void far _loadds current_player_dies(struct player far *key)  {
     }
 }
 
-/* Current player to ghost.
- */
 #pragma option -a- -Od -O
+/* Change the caller's character into a ghost. */
 void far _loadds current_player_to_ghost(void) {
     setmbk(text_msgs);
     prfmsg(95);
@@ -1266,9 +1226,8 @@ void far _loadds current_player_to_ghost(void) {
     cur_player->familiar_timer=0;
 }
 
-/* Other player to ghost.
- */
 #pragma option -a- -Od -O
+/* Turn the other player into a ghost. */
 void far _loadds other_player_to_ghost(void) {
     setmbk(text_msgs);
     prfmsg(95);
@@ -1279,18 +1238,17 @@ void far _loadds other_player_to_ghost(void) {
     target_player->familiar_timer=0;
 }
 
-/* Other player dies.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O -Ob
 #pragma option -Od -O -Ob -Og -Oe
 #pragma option -Od -O -Ob
+/* Resolve the other character's death. */
 void far _loadds other_player_dies(void)  {
-    register int roll;
-    int damage;
-    register int room;
-    char name[16];
+    register int roll;  /* Random draw for this attempt */
+    int damage;  /* Encoded damage roll */
+    register int room;  /* Room number */
+    char name[16];  /* Display name */
     roll=random_in_range(1,6);
     damage=random_in_range(1,3);
     setmbk(text_msgs);
@@ -1480,9 +1438,8 @@ void far _loadds other_player_dies(void)  {
     }
 }
 
-/* Criminal alignment slide.
- */
 #pragma option -a- -Od -O
+/* Shift alignment after a criminal act. */
 void far _loadds criminal_alignment_slide(void) {
     setmbk(text_msgs);
     if (cur_player->good_kills==5) {
@@ -1498,14 +1455,13 @@ void far _loadds criminal_alignment_slide(void) {
     }
 }
 
-/* Enter room quietly.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O -Ob
 #pragma option -Od -O -Ob -Og -Oe
 #pragma option -Od -O -Ob
 #pragma option -Od -O -Ob -Oe -Og
+/* Move a player without the usual entrance announcement. */
 int far _loadds enter_room_quietly(int room, struct player far *p)  {
     register int r=room;
     unsigned char a='M',b='P',c='$',d=' ',e=' ',f=' ';
@@ -1580,9 +1536,8 @@ int far _loadds enter_room_quietly(int room, struct player far *p)  {
     return 0;
 }
 
-/* Remove basic armour and its defence bonus when its item is lost.
- */
 #pragma option -a- -Od -O
+/* Remove basic armour and its defence bonus when its item is lost. */
 void far _loadds remove_basic_armour(void) {
     setmbk(text_msgs);
     if (cur_player->armour==2) {

@@ -31,7 +31,7 @@ extern int far bank_room_388();
 extern struct rtab room_table[505];
 extern struct rtab far *cur_room_entry;
 
-struct rtab room_table[505] = {
+struct rtab room_table[505] = {  /* Room definitions indexed by number */
   { 0, default_room_routine },
   { 1, default_room_routine },
   { 2, default_room_routine },
@@ -538,4 +538,4 @@ struct rtab room_table[505] = {
   { 503, training_room_input },
   { 504, buy_weapons_room_504 }
 };
-struct rtab far *cur_room_entry = 0;
+struct rtab far *cur_room_entry = 0;  /* Current room entry */

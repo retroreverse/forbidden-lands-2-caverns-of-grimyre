@@ -34,19 +34,18 @@ void far _loadds drink_command(void);
 void far _loadds eat_command(void);
 void far _loadds tell_dont_have_one(void);
 /* addresses first named by part12: declared with its types */
-extern int far margc;
-extern char far * far margv[];
-extern int far usrnum;
+extern int far margc;  /* Number of command words */
+extern char far * far margv[];  /* Parsed command words */
+extern int far usrnum;  /* Current BBS channel */
 
 /* macros of the shards */
 
-/* Item does nothing.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
 #pragma option -Od -O -Os
+/* Provide the fallback action for an item without a special effect. */
 void far _loadds item_does_nothing(void)
 {
 }

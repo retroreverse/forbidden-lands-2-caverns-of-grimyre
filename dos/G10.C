@@ -56,10 +56,10 @@ void far _loadds drink_command(void);
 void far _loadds eat_command(void);
 void far _loadds tell_dont_have_one(void);
 /* addresses first named by part12: declared with its types */
-extern int far game_registered;
+extern int far game_registered;  /* Registration status */
 extern FILE far * far text_msgs;
-extern struct player far * far cur_player;
-extern struct item far * far cur_item;
+extern struct player far * far cur_player;  /* Character issuing the command */
+extern struct item far * far cur_item;  /* Item being processed */
 extern char text_animals_can_t_do_this[];
 extern char text_sorry_but_this_doesn_2[];
 extern char text_you_don_t_have_one_2[];
@@ -97,19 +97,19 @@ char far * far _loadds monster_name_with_article(struct monster far *mon);
 int far _loadds answer_is_yes(void);
 void far _loadds random_monster_attack(void);
 /* addresses first named by part13: declared with its types */
-extern unsigned char far _ctype[];
-extern BTVFILE far * far player_file;
-extern int far found_item_idx;
-extern struct room far * far spawn_room;
-extern struct room far * far room_array;
-extern struct player far * far player_array;
-extern struct monster far monster_table[];
-extern char item_text_buf[4][40];
-extern int item_text_slot;
-extern char monster_text_buf[4][40];
-extern int monster_text_slot;
-extern int term_scratch_size;
-extern char (far *term_scratch)[30];
+extern unsigned char far _ctype[];  /* Ctype */
+extern BTVFILE far * far player_file;  /* Character database handle */
+extern int far found_item_idx;  /* Found item index */
+extern struct room far * far spawn_room;  /* Spawn room */
+extern struct room far * far room_array;  /* Live state indexed by room number */
+extern struct player far * far player_array;  /* Active characters by channel */
+extern struct monster far monster_table[];  /* Monster definitions by number */
+extern char item_text_buf[4][40];  /* Item text buffer */
+extern int item_text_slot;  /* Item text slot */
+extern char monster_text_buf[4][40];  /* Monster text buffer */
+extern int monster_text_slot;  /* Monster text slot */
+extern int term_scratch_size;  /* Term scratch size */
+extern char (far *term_scratch)[30];  /* Per-channel working buffers */
 extern char text_you_are_cured_2[];
 extern char text_you_feel_dizzy_for_a[];
 extern char text_your_muscles_bulge_and[];
@@ -153,15 +153,15 @@ extern char text_an_2[];
 extern char text_a_2[];
 extern char text_some[];
 extern char text_a_pair_of[];
-extern int far inplen;
-extern unsigned char far input[];
-extern int far pfnlvl;
+extern int far inplen;  /* Inplen */
+extern unsigned char far input[];  /* Input */
+extern int far pfnlvl;  /* Host output nesting level */
 extern void far remove_my_pack_item(int i);
 extern void far add_room_monster(struct room far *p,struct monster far *v);
 extern void far send_to_room(int room);
 extern int far enter_room_quietly(int room, struct player far *p);
 extern void far attack_command(void);
-extern struct usracc far * far usaptr;
+extern struct usracc far * far usaptr;  /* Current user's account record */
 
 /* ---- part14: types and declarations ---- */
 extern int far random_below(int n);
@@ -191,13 +191,13 @@ int far _loadds enter_room_no_attack(register int room, struct player far *p, ch
 void far _loadds choose_race(void);
 void far _loadds choose_class(void);
 /* addresses first named by part14: declared with its types */
-extern int far found_monster_idx;
-extern FILE far * far room_msgs;
-extern struct room far * far drop_room;
-extern struct room far * far cur_room;
-extern struct monster far * far cur_monster;
-extern struct rtab far room_table[];
-extern struct item far item_table[];
+extern int far found_monster_idx;  /* Found monster index */
+extern FILE far * far room_msgs;  /* Room description message file */
+extern struct room far * far drop_room;  /* Drop room */
+extern struct room far * far cur_room;  /* Current room */
+extern struct monster far * far cur_monster;  /* Monster being processed */
+extern struct rtab far room_table[];  /* Room definitions indexed by number */
+extern struct item far item_table[];  /* Item definitions by item number */
 extern char text_empty_19[];
 extern char text_p[];
 extern char text_empty_20[];
@@ -247,10 +247,10 @@ extern char text_int[];
 extern char text_wis[];
 extern char text_con[];
 extern char text_cha[];
-extern int far margc;
-extern char far * far margn[];
-extern char far * far margv[];
-extern int far nterms;
+extern int far margc;  /* Number of command words */
+extern char far * far margn[];  /* Margn */
+extern char far * far margv[];  /* Parsed command words */
+extern int far nterms;  /* Number of terminal channels */
 extern void far list_monsters_in_room(int room);
 extern int far find_player_in_game(char *key);
 extern struct monster far * far find_monster_here(char *key);
@@ -262,19 +262,18 @@ extern void far sysop_move_to_player(void);
 extern void far sysop_create_item(void);
 extern void far sysop_create_monster(void);
 extern void far end_fights_in_room(void);
-extern char far * far syskey;
-extern int far usrnum;
-extern struct user far * far usrptr;
+extern char far * far syskey;  /* Sysop access key */
+extern int far usrnum;  /* Current BBS channel */
+extern struct user far * far usrptr;  /* Current channel state */
 
 /* macros of the shards */
 
-/* Handle the rub command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
 #pragma option -Od -O -Os
+/* Handle the rub command. */
 void far _loadds rub_command(void)
 {
     strip_articles();
@@ -316,13 +315,12 @@ void far _loadds rub_command(void)
     outprf(usrnum);
 }
 
-/* Handle the point command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
 #pragma option -Od -O -Os
+/* Handle the point command. */
 void far _loadds point_command(void)
 {
     setmbk(text_msgs);
@@ -358,13 +356,12 @@ void far _loadds point_command(void)
     outprf(usrnum);
 }
 
-/* Handle the drink command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
 #pragma option -Od -O -Os
+/* Handle the drink command. */
 void far _loadds drink_command(void)
 {
     strip_articles();
@@ -401,13 +398,12 @@ void far _loadds drink_command(void)
     outprf(usrnum);
 }
 
-/* Handle the eat command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
 #pragma option -Od -O -Os
+/* Handle the eat command. */
 void far _loadds eat_command(void)
 {
     strip_articles();
@@ -444,21 +440,19 @@ void far _loadds eat_command(void)
     outprf(usrnum);
 }
 
-/* Tell dont have one.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
 #pragma option -Od -O -Os
 #pragma option -Ob
 #pragma option -Od -O -Os
+/* Tell the player the requested item is missing. */
 void far _loadds tell_dont_have_one(void)
 {
     btuxmt(usrnum, text_you_don_t_have_one_2);
 }
 
-/* Potion heal.
- */
 #pragma option -a- -Od -O
+/* Apply the heal potion to the drinker. */
 void far _loadds potion_heal(void)
 {
     setmbk(text_msgs);
@@ -476,9 +470,8 @@ void far _loadds potion_heal(void)
     remove_my_pack_item(found_item_idx);
 }
 
-/* Potion cure disease.
- */
 #pragma option -a- -Od -O
+/* Apply the cure disease potion to the drinker. */
 void far _loadds potion_cure_disease(void)
 {
     if (cur_player->diseased == 1) {
@@ -491,9 +484,8 @@ void far _loadds potion_cure_disease(void)
     remove_my_pack_item(found_item_idx);
 }
 
-/* Potion strength.
- */
 #pragma option -a- -Od -O
+/* Apply the strength potion to the drinker. */
 void far _loadds potion_strength(void)
 {
     if (cur_player->strength >= 17) {
@@ -507,9 +499,8 @@ void far _loadds potion_strength(void)
     remove_my_pack_item(found_item_idx);
 }
 
-/* Potion dexterity.
- */
 #pragma option -a- -Od -O
+/* Apply the dexterity potion to the drinker. */
 void far _loadds potion_dexterity(void)
 {
     if (cur_player->dexterity >= 17) {
@@ -523,9 +514,8 @@ void far _loadds potion_dexterity(void)
     remove_my_pack_item(found_item_idx);
 }
 
-/* Potion intelligence.
- */
 #pragma option -a- -Od -O
+/* Apply the intelligence potion to the drinker. */
 void far _loadds potion_intelligence(void)
 {
     if (cur_player->intelligence >= 17) {
@@ -539,10 +529,9 @@ void far _loadds potion_intelligence(void)
     remove_my_pack_item(found_item_idx);
 }
 
-/* Potion constitution.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Apply the constitution potion to the drinker. */
 void far _loadds potion_constitution(void)
 {
     if (cur_player->constitution >= 18) {
@@ -569,11 +558,10 @@ void far _loadds potion_constitution(void)
     remove_my_pack_item(found_item_idx);
 }
 
-/* Potion wisdom.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Apply the wisdom potion to the drinker. */
 void far _loadds potion_wisdom(void)
 {
     if (cur_player->wisdom >= 17) {
@@ -587,11 +575,10 @@ void far _loadds potion_wisdom(void)
     remove_my_pack_item(found_item_idx);
 }
 
-/* Potion restore spells.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Apply the restore spells potion to the drinker. */
 void far _loadds potion_restore_spells(void)
 {
     if (cur_player->spell_points < cur_player->spell_max) {
@@ -602,11 +589,10 @@ void far _loadds potion_restore_spells(void)
     remove_my_pack_item(found_item_idx);
 }
 
-/* Potion make middle aged.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Apply the make middle aged potion to the drinker. */
 void far _loadds potion_make_middle_aged(void)
 {
     cur_player->age = 10000;
@@ -616,11 +602,10 @@ void far _loadds potion_make_middle_aged(void)
     remove_my_pack_item(found_item_idx);
 }
 
-/* Eat ration.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Consume a ration from the pack. */
 void far _loadds eat_ration(void)
 {
     cur_player->food = 120;
@@ -629,11 +614,10 @@ void far _loadds eat_ration(void)
     remove_my_pack_item(found_item_idx);
 }
 
-/* Handle the jumpkick command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Handle the jumpkick command. */
 void far _loadds jumpkick_command(void)
 {
     strip_articles();
@@ -649,11 +633,10 @@ void far _loadds jumpkick_command(void)
     }
 }
 
-/* Choose character name.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Validate the name entered for a new character. */
 void far _loadds choose_character_name(int flag)
 {
     if (margc == 0) {
@@ -679,8 +662,6 @@ void far _loadds choose_character_name(int flag)
     }
 }
 
-/* Answer is yes.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
@@ -690,13 +671,12 @@ void far _loadds choose_character_name(int flag)
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Recognize an affirmative reply. */
 int far _loadds answer_is_yes(void)
 {
     return margc > 1 ? 0 : toupper((unsigned char)*margv[0]) == 'Y';
 }
 
-/* Random monster attack.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
@@ -707,9 +687,10 @@ int far _loadds answer_is_yes(void)
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Ob
+/* Choose a monster encounter for the player. */
 void far _loadds random_monster_attack(void)
 {
-    register int mon;
+    register int mon;  /* Monster numbers by slot */
     spawn_room = &room_array[cur_player->room];
     random_in_range(0, 11);
     setmbk(text_msgs);
@@ -907,11 +888,10 @@ void far _loadds random_monster_attack(void)
     }
 }
 
-/* Load saved character.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Retrieve the caller's character from storage. */
 int far _loadds load_saved_character(void)
 {
     makhdl(cur_player->name);
@@ -922,12 +902,11 @@ int far _loadds load_saved_character(void)
     return 0;
 }
 
-/* Name is valid.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Ob
+/* Check a proposed character name. */
 int far _loadds name_is_valid(void)
 {
     unsigned char far *p;
@@ -950,13 +929,12 @@ int far _loadds name_is_valid(void)
     return 1;
 }
 
-/* Input is one word.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Test for exactly one command word. */
 int far _loadds input_is_one_word(void)
 {
     unsigned char far *p;
@@ -969,31 +947,29 @@ int far _loadds input_is_one_word(void)
     return 1;
 }
 
-/* Alloc term scratch.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Allocate working storage for a terminal session. */
 void far _loadds alloc_term_scratch(void)
 {
     term_scratch = alcmem(term_scratch_size = nterms * 30);
     setmem(term_scratch, term_scratch_size, 0);
 }
 
-/* Output to room others.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Send room output to everyone except the caller. */
 void far _loadds output_to_room_others(struct player far *who)
 {
     register int i;
-    register int rm;
-    struct player far *p;
+    register int rm;  /* Selected room number */
+    struct player far *p;  /* Player being processed */
 
     rm = who->room;
     if (rm != -1) {
@@ -1007,13 +983,12 @@ void far _loadds output_to_room_others(struct player far *who)
     clrprf();
 }
 
-/* Strip filler words.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Remove filler words before command matching. */
 void far _loadds strip_filler_words(void)
 {
     register int i;
@@ -1029,13 +1004,12 @@ void far _loadds strip_filler_words(void)
     }
 }
 
-/* Strip articles.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Remove articles from the command arguments. */
 void far _loadds strip_articles(void)
 {
     register int i;
@@ -1050,13 +1024,12 @@ void far _loadds strip_articles(void)
     }
 }
 
-/* Strip one word.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Delete one word from the parsed argument list. */
 void far _loadds strip_one_word(char far *word)
 {
     register int i;
@@ -1070,13 +1043,12 @@ void far _loadds strip_one_word(char far *word)
     }
 }
 
-/* Player leaves room.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Handle the character leaving the room. */
 void far _loadds player_leaves_room(struct player far *who, char far *action)
 {
     prf(text_just_2, who->shown_name, action);
@@ -1085,22 +1057,21 @@ void far _loadds player_leaves_room(struct player far *who, char far *action)
     who->room = -1;
 }
 
-/* List items in room.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -Od -O
 #pragma option -Oe -Ol
+/* Describe the items lying in the room. */
 void far _loadds list_items_in_room(int room_num)
 {
     int i;
-    int count;
+    int count;  /* Number of entries */
     int n;
-    struct room far *rm;
-    struct item far * far *items;
-    struct item far *vis[15];
+    struct room far *rm;  /* Selected room number */
+    struct item far * far *items;  /* Item slots */
+    struct item far *vis[15];  /* Visibility state */
 
     rm = &room_array[room_num];
     items = rm->items;
@@ -1140,8 +1111,6 @@ void far _loadds list_items_in_room(int room_num)
     }
 }
 
-/* Item name with article.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
@@ -1150,6 +1119,7 @@ void far _loadds list_items_in_room(int room_num)
 #pragma option -Oe -Ol
 #pragma option -Od -O
 #pragma option -Ob
+/* Prefix the item name with the appropriate article. */
 char far * far _loadds item_name_with_article(struct item far *item)
 {
     item_text_slot = (item_text_slot + 1) & 3;
@@ -1168,8 +1138,6 @@ char far * far _loadds item_name_with_article(struct item far *item)
     return item_text_buf[item_text_slot];
 }
 
-/* Monster name with article.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O
@@ -1179,6 +1147,7 @@ char far * far _loadds item_name_with_article(struct item far *item)
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -Od -O
+/* Prefix the monster name with the appropriate article. */
 char far * far _loadds monster_name_with_article(struct monster far *mon)
 {
     monster_text_slot = (monster_text_slot + 1) & 3;
@@ -1187,12 +1156,11 @@ char far * far _loadds monster_name_with_article(struct monster far *mon)
     return monster_text_buf[monster_text_slot];
 }
 
-/* Random in range.
- */
 #pragma option -a- -Od -O
+/* Roll a value between the requested bounds. */
 int far _loadds random_in_range(register int lo, int hi)
 {
-    register int val;
+    register int val;  /* Value used for comparison */
     if (hi == 0) {
         return 0;
     }
@@ -1208,23 +1176,21 @@ int far _loadds random_in_range(register int lo, int hi)
     return val;
 }
 
-/* Random below.
- */
 #pragma option -a- -Od -O
+/* Roll a nonnegative value below the supplied limit. */
 int far _loadds random_below(int n)
 {
     return rand() % n;
 }
 
-/* List players here.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Show the other characters at this location. */
 void far _loadds list_players_here(struct player far *target)
 {
-    struct player far *p;
+    struct player far *p;  /* Player being processed */
     register int i;
-    register int count;
+    register int count;  /* Number of entries */
 
     setmem(term_scratch, term_scratch_size, 0);
     i = 0;
@@ -1258,14 +1224,13 @@ void far _loadds list_players_here(struct player far *target)
     }
 }
 
-/* Others are here.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
+/* Check for another player in the room. */
 int far _loadds others_are_here(struct player far *target)
 {
-    struct player far *p;
+    struct player far *p;  /* Player being processed */
     int i;
 
     setmem(term_scratch, term_scratch_size, 0);
@@ -1278,15 +1243,14 @@ int far _loadds others_are_here(struct player far *target)
     return 0;
 }
 
-/* Enter room no attack.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Move into a room without triggering an immediate attack. */
 int far _loadds enter_room_no_attack(register int room, struct player far *p, char far *text)
 {
-    unsigned char m, q, gold, blank;
+    unsigned char m, q, gold, blank;  /* Gold, blank */
     m = 'M'; q = 'P'; gold = '$'; blank = ' ';
     p->room = p->saved_room = room;
     if (p->blind_timer > 0) {
@@ -1357,11 +1321,10 @@ int far _loadds enter_room_no_attack(register int room, struct player far *p, ch
     return 0;
 }
 
-/* Handle the gold command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
+/* Handle the gold command. */
 void far _loadds gold_command(void)
 {
     setmbk(text_msgs);
@@ -1376,14 +1339,13 @@ void far _loadds gold_command(void)
     outprf(usrnum);
 }
 
-/* Make gold.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
+/* Adjust the character's gold balance. */
 void far _loadds make_gold(void)
 {
-    long val;
+    long val;  /* Value used for comparison */
 
     if ((val = atol(margv[1])) < 0L || val > 1000000L) {
         prf(text_even_gods_can_ask_for);
@@ -1396,11 +1358,10 @@ void far _loadds make_gold(void)
     outprf(usrnum);
 }
 
-/* Handle the level command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
+/* Handle the level command. */
 void far _loadds level_command(void)
 {
     setmbk(text_msgs);
@@ -1415,16 +1376,15 @@ void far _loadds level_command(void)
     outprf(usrnum);
 }
 
-/* Make level.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Set the requested character level. */
 void far _loadds make_level(void)
 {
     int temp;
-    int val;
+    int val;  /* Value used for comparison */
 
     atol(margv[1]);
     if ((val = (int)atol(margv[1])) < 1 || val > 20) {
@@ -1445,15 +1405,14 @@ void far _loadds make_level(void)
     outprf(usrnum);
 }
 
-/* Handle the go command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Handle the go command. */
 void far _loadds go_command(void)
 {
-    int val;
+    int val;  /* Value used for comparison */
 
     strip_articles();
     if (margc == 1) {
@@ -1477,12 +1436,11 @@ void far _loadds go_command(void)
     }
 }
 
-/* Handle the find command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Handle the find command. */
 void far _loadds find_command(void)
 {
     strip_articles();
@@ -1507,15 +1465,14 @@ void far _loadds find_command(void)
     }
 }
 
-/* Handle the make command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Handle the make command. */
 void far _loadds make_command(void)
 {
-    int val;
+    int val;  /* Value used for comparison */
 
     strip_articles();
     if (margc == 1) {
@@ -1542,15 +1499,14 @@ void far _loadds make_command(void)
     }
 }
 
-/* Handle the summon command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Handle the summon command. */
 void far _loadds summon_command(void)
 {
-    int val;
+    int val;  /* Value used for comparison */
 
     strip_articles();
     if (margc == 1) {
@@ -1580,12 +1536,11 @@ void far _loadds summon_command(void)
     }
 }
 
-/* Handle the turn command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Handle the turn command. */
 void far _loadds turn_command(void)
 {
     strip_articles();
@@ -1610,17 +1565,16 @@ void far _loadds turn_command(void)
     }
 }
 
-/* Turn monster by name.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Resolve a turning attempt against a named monster. */
 void far _loadds turn_monster_by_name(char far *name)
 {
-    int roll1, roll2;
-    int room;
-    int damage;
+    int roll1, roll2;  /* Roll1, roll2 */
+    int room;  /* Room number */
+    int damage;  /* Encoded damage roll */
     roll1 = random_in_range(1,101);
     roll2 = random_in_range(1,101);
     damage = random_in_range(1,15);
@@ -1655,12 +1609,11 @@ void far _loadds turn_monster_by_name(char far *name)
     outprf(usrnum);
 }
 
-/* Handle the suicide command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Handle the suicide command. */
 void far _loadds suicide_command(void)
 {
     setmbk(text_msgs);
@@ -1689,12 +1642,11 @@ void far _loadds suicide_command(void)
     }
 }
 
-/* Choose class.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Record the new character's class selection. */
 void far _loadds choose_class(void)
 {
     setmbk(text_msgs);
@@ -1820,12 +1772,11 @@ void far _loadds choose_class(void)
     }
 }
 
-/* Choose race.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Record the new character's race selection. */
 void far _loadds choose_race(void)
 {
     setmbk(text_msgs);
@@ -1925,15 +1876,14 @@ void far _loadds choose_race(void)
     }
 }
 
-/* Spend stat points.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Allocate starting points to character attributes. */
 void far _loadds spend_stat_points(void)
 {
-    int amount;
+    int amount;  /* Quantity being transferred */
     strip_articles();
     setmbk(text_msgs);
     if (margc == 0) {
@@ -2051,12 +2001,11 @@ void far _loadds spend_stat_points(void)
     else { show_stat_points(); }
 }
 
-/* Show stat points.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Display attributes and the remaining point budget. */
 void far _loadds show_stat_points(void)
 {
     setmbk(text_msgs);
@@ -2064,12 +2013,11 @@ void far _loadds show_stat_points(void)
            cur_player->intelligence, cur_player->wisdom, cur_player->constitution, cur_player->charisma);
 }
 
-/* Choose alignment.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Og
+/* Record the new character's moral alignment. */
 void far _loadds choose_alignment(void)
 {
     setmbk(text_msgs);

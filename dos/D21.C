@@ -23,7 +23,7 @@ extern void far item_does_nothing();
 extern struct item item_table[114];
 extern struct item far *cur_item;
 
-struct item item_table[114] = {
+struct item item_table[114] = {  /* Item definitions by item number */
   { "tigereye", 59, 59, 6, item_does_nothing },
   { "quartz", 60, 60, 6, item_does_nothing },
   { "stone", 61, 61, 6, item_does_nothing },
@@ -139,4 +139,4 @@ struct item item_table[114] = {
   { "corpse", 196, 197, 2, item_does_nothing },
   { "leaflet", 51, 52, 0, item_does_nothing }
 };
-struct item far *cur_item = 0;
+struct item far *cur_item = 0;  /* Item being processed */

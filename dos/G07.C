@@ -57,38 +57,38 @@ extern void far crier_timer(void);
 void far _loadds start_crier_timer(void);
 void far _loadds action_timer(void);
 /* addresses first named by part10: declared with its types */
-extern int far game_registered;
-extern char far *far class_names[];
-extern char far *far familiar_names[];
-extern char far *far area_names[];
+extern int far game_registered;  /* Registration status */
+extern char far *far class_names[];  /* Display names indexed by class number */
+extern char far *far familiar_names[];  /* Display names indexed by familiar number */
+extern char far *far area_names[];  /* Display names indexed by area number */
 extern FILE far * far text_msgs;
-extern struct room far * far room_array;
-extern struct room far * far cur_room;
-extern struct player far * far cur_player;
-extern struct player far * far player_array;
-extern unsigned int crier_step;
-extern int beggar_28_calls[4];
-extern int beggar_28_next;
-extern int peddler_51_calls[4];
-extern int peddler_51_next;
-extern int seller_188_calls[4];
-extern int seller_188_next;
-extern int beggar_229_calls[4];
-extern int beggar_229_next;
-extern int seller_489_calls[4];
-extern int seller_489_next;
-extern int youth_seller_390_calls[4];
-extern int youth_seller_390_next;
-extern int beggar_393_calls[4];
-extern int beggar_393_next;
-extern int beggar_229b_calls[4];
-extern int beggar_229b_next;
-extern int peddler_386_calls[4];
-extern int peddler_386_next;
-extern int minute_tick;
-extern int atmosphere_next;
-extern int atmosphere_msgs[20];
-extern struct attacker attacker_table[];
+extern struct room far * far room_array;  /* Live state indexed by room number */
+extern struct room far * far cur_room;  /* Current room */
+extern struct player far * far cur_player;  /* Character issuing the command */
+extern struct player far * far player_array;  /* Active characters by channel */
+extern unsigned int crier_step;  /* Crier step */
+extern int beggar_28_calls[4];  /* Beggar 28 calls */
+extern int beggar_28_next;  /* Beggar 28 next */
+extern int peddler_51_calls[4];  /* Peddler 51 calls */
+extern int peddler_51_next;  /* Peddler 51 next */
+extern int seller_188_calls[4];  /* Seller 188 calls */
+extern int seller_188_next;  /* Seller 188 next */
+extern int beggar_229_calls[4];  /* Beggar 229 calls */
+extern int beggar_229_next;  /* Beggar 229 next */
+extern int seller_489_calls[4];  /* Seller 489 calls */
+extern int seller_489_next;  /* Seller 489 next */
+extern int youth_seller_390_calls[4];  /* Youth seller 390 calls */
+extern int youth_seller_390_next;  /* Youth seller 390 next */
+extern int beggar_393_calls[4];  /* Beggar 393 calls */
+extern int beggar_393_next;  /* Beggar 393 next */
+extern int beggar_229b_calls[4];  /* Beggar 229b calls */
+extern int beggar_229b_next;  /* Beggar 229b next */
+extern int peddler_386_calls[4];  /* Peddler 386 calls */
+extern int peddler_386_next;  /* Peddler 386 next */
+extern int minute_tick;  /* Minute tick */
+extern int atmosphere_next;  /* Atmosphere next */
+extern int atmosphere_msgs[20];  /* Atmosphere msgs */
+extern struct attacker attacker_table[];  /* Attacker table */
 extern char text_wererat[];
 extern char text_werebear[];
 extern char text_were[];
@@ -96,44 +96,40 @@ extern char text_abcdef_2[];
 extern char text_sorry_but_this_doesn_t[];
 extern char text_empty_16[];
 extern char text_you_are_dying_of_poison[];
-extern struct monster far * far cur_monster;
-extern int far margc;
-extern int far nterms;
+extern struct monster far * far cur_monster;  /* Monster being processed */
+extern int far margc;  /* Number of command words */
+extern int far nterms;  /* Number of terminal channels */
 extern struct monster far * far find_attacker_here(char far *key);
 extern void far send_to_room(int room);
 extern void far current_player_dies(struct player far *key);
 extern void far monster_attacks_player(void);
-extern char * far syskey;
-extern int far usrnum;
+extern char * far syskey;  /* Sysop access key */
+extern int far usrnum;  /* Current BBS channel */
 
 /* macros of the shards */
 
-/* Start player timer.
- */
 #pragma option -a- -Od -O
+/* Schedule the player timer callback. */
 void far _loadds start_player_timer(void) { rtkick(30,player_timer); }
 
-/* Start action timer.
- */
 #pragma option -a- -Od -O
+/* Schedule the action timer callback. */
 void far _loadds start_action_timer(void) { rtkick(5,action_timer); }
 
-/* Start crier timer.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
 #pragma option -Oe -Og
 #pragma option -O-eg
+/* Schedule the crier timer callback. */
 void far _loadds start_crier_timer(void) { rtkick(10, crier_timer); }
 
-/* Player timer.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
 #pragma option -Oe -Og
 #pragma option -O-eg
+/* Process the player timer callback. */
 void far _loadds player_timer(void)
 {
     int i;
@@ -300,14 +296,13 @@ void far _loadds player_timer(void)
     rtkick(30, player_timer);
 }
 
-/* Action timer.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
 #pragma option -Oe -Og
 #pragma option -O-eg
 #pragma option -Oe
+/* Process the action timer callback. */
 void far _loadds action_timer(void)
 {
     int i;
@@ -318,9 +313,8 @@ void far _loadds action_timer(void)
     rtkick(7, action_timer);
 }
 
-/* Crier timer.
- */
 #pragma option -a- -Od -O
+/* Process the crier timer callback. */
 void far _loadds crier_timer(void)
 {
     switch (crier_step) {
@@ -338,12 +332,11 @@ void far _loadds crier_timer(void)
     rtkick(4, crier_timer);
 }
 
-/* Call beggar 28.
- */
 #pragma option -a- -Od -O
+/* Broadcast the beggar's call from room 28. */
 void far _loadds call_beggar_28(void)
 {
-    int location = 28;
+    int location = 28;  /* Location */
     setmbk(text_msgs);
     if (beggar_28_next > 3 || beggar_28_next < 0) beggar_28_next = 0;
     prfmsg(beggar_28_calls[beggar_28_next]);
@@ -351,12 +344,11 @@ void far _loadds call_beggar_28(void)
     beggar_28_next++;
 }
 
-/* Call peddler 51.
- */
 #pragma option -a- -Od -O
+/* Broadcast the peddler's call from room 51. */
 void far _loadds call_peddler_51(void)
 {
-    int location = 51;
+    int location = 51;  /* Location */
     setmbk(text_msgs);
     if (peddler_51_next > 3 || peddler_51_next < 0) peddler_51_next = 0;
     prfmsg(peddler_51_calls[peddler_51_next]);
@@ -364,12 +356,11 @@ void far _loadds call_peddler_51(void)
     peddler_51_next++;
 }
 
-/* Call seller 188.
- */
 #pragma option -a- -Od -O
+/* Broadcast the seller's call from room 188. */
 void far _loadds call_seller_188(void)
 {
-    int location = 188;
+    int location = 188;  /* Location */
     setmbk(text_msgs);
     if (seller_188_next > 3 || seller_188_next < 0) seller_188_next = 0;
     prfmsg(seller_188_calls[seller_188_next]);
@@ -377,12 +368,11 @@ void far _loadds call_seller_188(void)
     seller_188_next++;
 }
 
-/* Call beggar 229.
- */
 #pragma option -a- -Od -O
+/* Broadcast the beggar's call from room 229. */
 void far _loadds call_beggar_229(void)
 {
-    int location = 229;
+    int location = 229;  /* Location */
     setmbk(text_msgs);
     if (beggar_229_next > 3 || beggar_229_next < 0) beggar_229_next = 0;
     prfmsg(beggar_229_calls[beggar_229_next]);
@@ -390,12 +380,11 @@ void far _loadds call_beggar_229(void)
     beggar_229_next++;
 }
 
-/* Call seller 489.
- */
 #pragma option -a- -Od -O
+/* Broadcast the seller's call from room 489. */
 void far _loadds call_seller_489(void)
 {
-    int location = 489;
+    int location = 489;  /* Location */
     setmbk(text_msgs);
     if (seller_489_next > 3 || seller_489_next < 0) seller_489_next = 0;
     prfmsg(seller_489_calls[seller_489_next]);
@@ -403,12 +392,11 @@ void far _loadds call_seller_489(void)
     seller_489_next++;
 }
 
-/* Call youth seller 390.
- */
 #pragma option -a- -Od -O
+/* Broadcast the youth's call from room 390. */
 void far _loadds call_youth_seller_390(void)
 {
-    int location = 390;
+    int location = 390;  /* Location */
     setmbk(text_msgs);
     if (youth_seller_390_next > 3 || youth_seller_390_next < 0) youth_seller_390_next = 0;
     prfmsg(youth_seller_390_calls[youth_seller_390_next]);
@@ -416,12 +404,11 @@ void far _loadds call_youth_seller_390(void)
     youth_seller_390_next++;
 }
 
-/* Call beggar 393.
- */
 #pragma option -a- -Od -O
+/* Broadcast the beggar's call from room 393. */
 void far _loadds call_beggar_393(void)
 {
-    int location = 393;
+    int location = 393;  /* Location */
     setmbk(text_msgs);
     if (beggar_393_next > 3 || beggar_393_next < 0) beggar_393_next = 0;
     prfmsg(beggar_393_calls[beggar_393_next]);
@@ -429,12 +416,11 @@ void far _loadds call_beggar_393(void)
     beggar_393_next++;
 }
 
-/* Call beggar 229b.
- */
 #pragma option -a- -Od -O
+/* Broadcast the beggar's call from room 229. */
 void far _loadds call_beggar_229b(void)
 {
-    int location = 229;
+    int location = 229;  /* Location */
     setmbk(text_msgs);
     if (beggar_229b_next > 3 || beggar_229b_next < 0) beggar_229b_next = 0;
     prfmsg(beggar_229b_calls[beggar_229b_next]);
@@ -442,12 +428,11 @@ void far _loadds call_beggar_229b(void)
     beggar_229b_next++;
 }
 
-/* Call peddler 386.
- */
 #pragma option -a- -Od -O
+/* Broadcast the peddler's call from room 386. */
 void far _loadds call_peddler_386(void)
 {
-    int location = 386;
+    int location = 386;  /* Location */
     setmbk(text_msgs);
     if (peddler_386_next > 3 || peddler_386_next < 0) peddler_386_next = 0;
     prfmsg(peddler_386_calls[peddler_386_next]);
@@ -455,11 +440,10 @@ void far _loadds call_peddler_386(void)
     peddler_386_next++;
 }
 
-/* Handle the players command.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
+/* List the characters currently in the game. */
 void far _loadds players_command(void)
 {
     int i;
@@ -477,14 +461,13 @@ void far _loadds players_command(void)
     outprf(usrnum);
 }
 
-/* Send to all players.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
+/* Broadcast the pending output to everyone in the game. */
 void far _loadds send_to_all_players(void)
 {
-    struct player far *p = player_array;
+    struct player far *p = player_array;  /* Player being processed */
     int i;
     for (i = 0; i < nterms; p++, i++) {
         if (p->room != -1) outprf(i);
@@ -492,11 +475,10 @@ void far _loadds send_to_all_players(void)
     clrprf();
 }
 
-/* Handle the room command.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
+/* Handle the room command. */
 void far _loadds room_command(void)
 {
     setmbk(text_msgs);
@@ -514,13 +496,12 @@ void far _loadds room_command(void)
     outprf(usrnum);
 }
 
-/* Atmosphere tick.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
 #pragma option -Oe -Og
 #pragma option -O-eg
+/* Trigger periodic ambient messages. */
 void far _loadds atmosphere_tick(void)
 {
     minute_tick++;
@@ -534,22 +515,20 @@ void far _loadds atmosphere_tick(void)
     }
 }
 
-/* Restart attack timer.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
 #pragma option -Oe -Og
 #pragma option -O-eg
+/* Process the restart attack timer callback. */
 void far _loadds restart_attack_timer(void) { rtkick(13,attack_timer); }
 
-/* Attack timer.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
 #pragma option -Oe -Og
 #pragma option -O-eg
+/* Process the attack timer callback. */
 void far _loadds attack_timer(void)
 {
     int j, i;

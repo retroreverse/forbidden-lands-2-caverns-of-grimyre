@@ -54,23 +54,23 @@ void far _loadds advance_cleric(void);
 void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter);
 void far _loadds advance_fighter_cleric(void);
 /* addresses first named by part05: declared with its types */
-extern int far game_registered;
-extern char far *far race_names[];
-extern char far *far sex_names[];
-extern char far *far class_names[];
-extern char far *far alignment_names[];
-extern char far *far familiar_names[];
-extern char far *far deity_names[];
-extern char far *far glove_names[];
-extern char far *far armour_names[];
-extern char far *far shield_names[];
-extern char far *far age_names[];
-extern char far *far weapon_names[];
+extern int far game_registered;  /* Registration status */
+extern char far *far race_names[];  /* Display names indexed by race number */
+extern char far *far sex_names[];  /* Display names indexed by sex number */
+extern char far *far class_names[];  /* Display names indexed by class number */
+extern char far *far alignment_names[];  /* Display names indexed by alignment number */
+extern char far *far familiar_names[];  /* Display names indexed by familiar number */
+extern char far *far deity_names[];  /* Display names indexed by deity number */
+extern char far *far glove_names[];  /* Display names indexed by glove number */
+extern char far *far armour_names[];  /* Display names indexed by armour number */
+extern char far *far shield_names[];  /* Display names indexed by shield number */
+extern char far *far age_names[];  /* Display names indexed by age number */
+extern char far *far weapon_names[];  /* Display names indexed by weapon number */
 extern FILE far * far text_msgs;
-extern struct room far * far spawn_room;
-extern struct room far * far room_array;
-extern struct room far * far cur_room;
-extern struct player far * far cur_player;
+extern struct room far * far spawn_room;  /* Spawn room */
+extern struct room far * far room_array;  /* Live state indexed by room number */
+extern struct room far * far cur_room;  /* Current room */
+extern struct player far * far cur_player;  /* Character issuing the command */
 extern char text_her[];
 extern char text_hi[];
 extern char text_him[];
@@ -93,8 +93,8 @@ extern char text_sorry_but_only[];
 extern char text_an_image_of_xyntrix[];
 extern char text_a_monster_rushes_into[];
 extern char text_it_attacks[];
-extern struct monster far monster_table[];
-extern int far margc;
+extern struct monster far monster_table[];  /* Monster definitions by number */
+extern int far margc;  /* Number of command words */
 extern void far player_leaves_room(struct player far *who, char far *action);
 extern int far random_in_range(int lo, int hi);
 extern void far enter_room(int room,struct player far *p,char *key);
@@ -104,8 +104,8 @@ extern void far current_player_dies(struct player far *key);
 extern void far current_player_to_ghost(void);
 extern void far set_age_group(void);
 extern void far print_own_class_title(void);
-extern char far * far syskey;
-extern int far usrnum;
+extern char far * far syskey;  /* Sysop access key */
+extern int far usrnum;  /* Current BBS channel */
 
 /* ---- part06: types and declarations ---- */
 void far _loadds stats_arcane_armed(void);
@@ -131,7 +131,7 @@ void far _loadds fix_command(void);
 void far _loadds read_command(void);
 void far _loadds ready_weapon(void);
 /* addresses first named by part06: declared with its types */
-extern struct player far * far target_player;
+extern struct player far * far target_player;  /* Target player */
 extern char text_empty_10[];
 extern char text_s[];
 extern char text_empty_11[];
@@ -163,11 +163,11 @@ extern char text_why_waste_money_on_a[];
 extern char text_animals_have_no_pockets[];
 extern char text_ok[];
 extern char text_has_just_given_you_gold[];
-extern struct monster far * far cur_monster;
-extern struct item far item_table[];
-extern struct item far * far cur_item;
-extern char far * far margv[];
-extern int far pfnlvl;
+extern struct monster far * far cur_monster;  /* Monster being processed */
+extern struct item far item_table[];  /* Item definitions by item number */
+extern struct item far * far cur_item;  /* Item being processed */
+extern char far * far margv[];  /* Parsed command words */
+extern int far pfnlvl;  /* Host output nesting level */
 extern void far strip_filler_words(void);
 extern void far strip_articles(void);
 extern void far strip_one_word(char far *word);
@@ -213,7 +213,7 @@ void far _loadds remove_command(void);
 void far _loadds ready_command(void);
 void far _loadds take_item_by_name(char far *key);
 /* addresses first named by part07: declared with its types */
-extern int far found_item_idx;
+extern int far found_item_idx;  /* Found item index */
 extern char text_north[];
 extern char text_south[];
 extern char text_east[];
@@ -403,16 +403,16 @@ extern char text_has_taken_the[];
 extern char text_corpse[];
 extern char text_chest[];
 extern char text_you_forgot_the_reg[];
-extern double reg_reply_input_scale;
-extern float reg_reply_gain;
-extern float reg_reply_bias;
-extern float reg_reply_gain_again;
-extern double reg_reply_offset;
-extern float reg_reply_adjustment;
+extern double reg_reply_input_scale;  /* Registration reply input scale */
+extern float reg_reply_gain;  /* Registration reply gain */
+extern float reg_reply_bias;  /* Registration reply bias */
+extern float reg_reply_gain_again;  /* Registration reply gain again */
+extern double reg_reply_offset;  /* Registration reply offset */
+extern float reg_reply_adjustment;  /* Registration reply adjustment */
 extern char text_the_reg_is[];
 extern char text_the_code_is[];
-extern struct rtab far room_table[];
-extern struct rtab far * far cur_room_entry;
+extern struct rtab far room_table[];  /* Room definitions indexed by number */
+extern struct rtab far * far cur_room_entry;  /* Current room entry */
 extern void far tell_dont_have_one(void);
 extern void far remove_my_pack_item(int i);
 extern void far remove_item_here(int i);
@@ -441,64 +441,54 @@ void far _loadds spell_raisedead(void);
 void far _loadds spell_missile(void);
 void far _loadds spell_cloud(void);
 /* addresses first named by part08: declared with its types */
-extern struct command command_table[];
+extern struct command command_table[];  /* Command table */
 
 /* macros of the shards */
 
-/* Possessive pronoun.
- */
 #pragma option -a- -Od -O
+/* Select the possessive form for the character. */
 char far * far _loadds possessive_pronoun(struct player far *p) { return p->flags & 2L ? text_her : text_hi; }
 
-/* Object pronoun.
- */
 #pragma option -a- -Od -O
+/* Select the object pronoun for the character. */
 char far * far _loadds object_pronoun(struct player far *p) { return p->flags & 2L ? text_her : text_him; }
 
-/* Subject pronoun.
- */
 #pragma option -a- -Od -O
+/* Select the subject pronoun for the character. */
 char far * far _loadds subject_pronoun(struct player far *p) { return p->flags & 2L ? text_sh : text_he; }
 
-/* Handle the north command.
- */
 #pragma option -a- -Od -O
+/* Try the north exit from the current room. */
 void far _loadds north_command(void) { walk_to_room(cur_room->exits[0],text_went,text_entered_from_the); }
 
-/* Handle the south command.
- */
 #pragma option -a- -Od -O
+/* Try the south exit from the current room. */
 void far _loadds south_command(void) { walk_to_room(cur_room->exits[1],text_went_south,text_entered_from_the_north); }
 
-/* Handle the east command.
- */
 #pragma option -a- -Od -O
+/* Try the east exit from the current room. */
 void far _loadds east_command(void) { walk_to_room(cur_room->exits[2],text_went_2,text_entered_from_the_2); }
 
-/* Handle the west command.
- */
 #pragma option -a- -Od -O
+/* Try the west exit from the current room. */
 void far _loadds west_command(void) { walk_to_room(cur_room->exits[3],text_went_west,text_entered_from_the_east); }
 
-/* Handle the up command.
- */
 #pragma option -a- -Od -O
+/* Try the up exit from the current room. */
 void far _loadds up_command(void) { walk_to_room(cur_room->exits[4],text_went_3,text_entered_from_belo); }
 
-/* Handle the down command.
- */
 #pragma option -a- -Od -O
+/* Try the down exit from the current room. */
 void far _loadds down_command(void) { walk_to_room(cur_room->exits[5],text_went_4,text_entered_from_above); }
 
-/* Walk to room.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
 #pragma option -Ob -Og -Oe
+/* Resolve movement through the chosen exit. */
 void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter)
 {
- int roll;
+ int roll;  /* Random draw for this attempt */
  roll = random_in_range(1, 100);
  spawn_room = &room_array[dest];
  setmbk(text_msgs);
@@ -718,9 +708,8 @@ void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter
  }
 }
 
-/* Print the statistics layout for command equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the command layout. */
 void far _loadds stats_command(void)
 {
  setmbk(text_msgs);
@@ -753,9 +742,8 @@ void far _loadds stats_command(void)
  outprf(usrnum);
 }
 
-/* Print the statistics layout for unarmed equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the unarmed layout. */
 void far _loadds stats_unarmed(void)
 {
  setmbk(text_msgs);
@@ -763,9 +751,8 @@ void far _loadds stats_unarmed(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for armed equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the armed layout. */
 void far _loadds stats_armed(void)
 {
  setmbk(text_msgs);
@@ -773,9 +760,8 @@ void far _loadds stats_armed(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for divine unarmed equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the divine unarmed layout. */
 void far _loadds stats_divine_unarmed(void)
 {
  setmbk(text_msgs);
@@ -783,9 +769,8 @@ void far _loadds stats_divine_unarmed(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for divine armed equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the divine armed layout. */
 void far _loadds stats_divine_armed(void)
 {
  setmbk(text_msgs);
@@ -793,9 +778,8 @@ void far _loadds stats_divine_armed(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for divine shield equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the divine shield layout. */
 void far _loadds stats_divine_shield(void)
 {
  setmbk(text_msgs);
@@ -803,9 +787,8 @@ void far _loadds stats_divine_shield(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for divine armed shield equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the divine armed shield layout. */
 void far _loadds stats_divine_armed_shield(void)
 {
  setmbk(text_msgs);
@@ -813,9 +796,8 @@ void far _loadds stats_divine_armed_shield(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for unarmed shield equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the unarmed shield layout. */
 void far _loadds stats_unarmed_shield(void)
 {
  setmbk(text_msgs);
@@ -823,9 +805,8 @@ void far _loadds stats_unarmed_shield(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for armed shield equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the armed shield layout. */
 void far _loadds stats_armed_shield(void)
 {
  setmbk(text_msgs);
@@ -833,9 +814,8 @@ void far _loadds stats_armed_shield(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for martial unarmed equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the martial unarmed layout. */
 void far _loadds stats_martial_unarmed(void)
 {
  setmbk(text_msgs);
@@ -843,9 +823,8 @@ void far _loadds stats_martial_unarmed(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for martial gloved equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the martial gloved layout. */
 void far _loadds stats_martial_gloved(void)
 {
  setmbk(text_msgs);
@@ -853,9 +832,8 @@ void far _loadds stats_martial_gloved(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for arcane unarmed equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the arcane unarmed layout. */
 void far _loadds stats_arcane_unarmed(void)
 {
  setmbk(text_msgs);
@@ -863,9 +841,8 @@ void far _loadds stats_arcane_unarmed(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for arcane armed equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the arcane armed layout. */
 void far _loadds stats_arcane_armed(void)
 {
  setmbk(text_msgs);
@@ -873,9 +850,8 @@ void far _loadds stats_arcane_armed(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for hybrid unarmed equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the hybrid unarmed layout. */
 void far _loadds stats_hybrid_unarmed(void)
 {
  setmbk(text_msgs);
@@ -883,9 +859,8 @@ void far _loadds stats_hybrid_unarmed(void)
  print_own_class_title();
 }
 
-/* Print statistics.
- */
 #pragma option -a- -Od -O
+/* Print statistics. */
 void far _loadds print_statistics(void)
 {
  setmbk(text_msgs);
@@ -893,9 +868,8 @@ void far _loadds print_statistics(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for hybrid shield equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the hybrid shield layout. */
 void far _loadds stats_hybrid_shield(void)
 {
  setmbk(text_msgs);
@@ -903,9 +877,8 @@ void far _loadds stats_hybrid_shield(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for hybrid armed shield equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the hybrid armed shield layout. */
 void far _loadds stats_hybrid_armed_shield(void)
 {
  setmbk(text_msgs);
@@ -913,18 +886,16 @@ void far _loadds stats_hybrid_armed_shield(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for immortal equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the immortal layout. */
 void far _loadds stats_immortal(void)
 {
  setmbk(text_msgs);
  prfmsg(42, cur_player->strength, cur_player->strength_bonus, cur_player->dexterity, cur_player->dexterity_bonus, cur_player->intelligence, cur_player->wisdom, cur_player->charisma, cur_player->constitution, cur_player->hit_points, cur_player->hit_max, cur_player->spell_points, cur_player->spell_max, cur_player->armour_class, cur_player->level, age_names[cur_player->age_group], alignment_names[cur_player->alignment], sex_names[cur_player->sex], race_names[cur_player->race], class_names[cur_player->class_num], cur_player->ring_count);
 }
 
-/* Print the statistics layout for assassin unarmed equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the assassin unarmed layout. */
 void far _loadds stats_assassin_unarmed(void)
 {
  setmbk(text_msgs);
@@ -932,9 +903,8 @@ void far _loadds stats_assassin_unarmed(void)
  print_own_class_title();
 }
 
-/* Print the statistics layout for assassin armed equipment.
- */
 #pragma option -a- -Od -O
+/* Print character statistics for the assassin armed layout. */
 void far _loadds stats_assassin_armed(void)
 {
  setmbk(text_msgs);
@@ -942,10 +912,9 @@ void far _loadds stats_assassin_armed(void)
  print_own_class_title();
 }
 
-/* Handle the health command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Report the character's health and active conditions. */
 void far _loadds health_command(void)
 {
  setmbk(text_msgs);
@@ -973,26 +942,24 @@ void far _loadds health_command(void)
  outprf(usrnum);
 }
 
-/* Print health effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
 #pragma option -Od -O -Oe
+/* Print health effects. */
 void far _loadds print_health_effects(void)
 {
- register int divisor;
+ register int divisor;  /* Divisor */
  setmbk(text_msgs);
  if (cur_player->food>2) prfmsg(764,cur_player->food/(divisor=2,divisor));
  else if (cur_player->food==2) prfmsg(765);
  else prfmsg(766);
 }
 
-/* Handle the say command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
+/* Relay speech to the other players present. */
 void far _loadds say_command(void)
 {
  setmbk(text_msgs);
@@ -1009,11 +976,10 @@ void far _loadds say_command(void)
  }
 }
 
-/* Handle the whisper command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
+/* Send a private remark to a nearby player. */
 void far _loadds whisper_command(void)
 {
  strip_filler_words();
@@ -1031,11 +997,10 @@ void far _loadds whisper_command(void)
  } else { prfmsg(772); outprf(usrnum); }
 }
 
-/* Handle the yell command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
+/* Broadcast a shout to nearby rooms. */
 void far _loadds yell_command(void)
 {
  char far *p;
@@ -1058,13 +1023,12 @@ void far _loadds yell_command(void)
  }
 }
 
-/* Handle the experience command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
 #pragma option -Od -O -Oe
 #pragma option -Od -O
+/* Show the character's progress toward advancement. */
 void far _loadds experience_command(void)
 {
  setmbk(text_msgs);
@@ -1080,8 +1044,6 @@ void far _loadds experience_command(void)
  }
 }
 
-/* Handle the look command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1091,9 +1053,10 @@ void far _loadds experience_command(void)
 #pragma option -O
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
+/* Describe the room or the named subject. */
 void far _loadds look_command(void)
 {
- register int divisor;
+ register int divisor;  /* Divisor */
  strip_articles();
  strip_filler_words();
  setmbk(text_msgs);
@@ -1294,8 +1257,6 @@ void far _loadds look_command(void)
  outprf(usrnum);
 }
 
-/* Handle the fix command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1306,6 +1267,7 @@ void far _loadds look_command(void)
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Handle the fix command. */
 void far _loadds fix_command(void)
 {
  setmbk(text_msgs);
@@ -1347,8 +1309,6 @@ void far _loadds fix_command(void)
  } else {prfmsg(746);outprf(usrnum);}
 }
 
-/* Handle the read command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1359,6 +1319,7 @@ void far _loadds fix_command(void)
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Display the text associated with the selected item. */
 void far _loadds read_command(void)
 {
  strip_articles();setmbk(text_msgs);
@@ -1373,14 +1334,13 @@ void far _loadds read_command(void)
  else look_command();
 }
 
-/* Handle the give command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
 #pragma option -Od -O -Oe
 #pragma option -Od -O
 #pragma option -Ob
+/* Transfer an item or gold to another player. */
 void far _loadds give_command(void)
 {
  strip_articles(); strip_one_word(text_pieces); setmbk(text_msgs);
@@ -1400,8 +1360,6 @@ void far _loadds give_command(void)
  btuxmt(usrnum,text_i_don_t_understand);
 }
 
-/* Give gold to player.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1409,6 +1367,7 @@ void far _loadds give_command(void)
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -O
+/* Give gold to player. */
 void far _loadds give_gold_to_player(register int a,int b)
 {
 
@@ -1428,8 +1387,6 @@ void far _loadds give_gold_to_player(register int a,int b)
  }
 }
 
-/* Ready weapon.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1440,6 +1397,7 @@ void far _loadds give_gold_to_player(register int a,int b)
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Set the character's wielded weapon. */
 void far _loadds ready_weapon(void)
 {
  if (cur_item==&item_table[46]) {
@@ -1612,8 +1570,6 @@ void far _loadds ready_weapon(void)
  }
 }
 
-/* Handle the ready command.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
@@ -1621,6 +1577,7 @@ void far _loadds ready_weapon(void)
 #pragma option -O
 #pragma option -Ob
 #pragma option -O
+/* Select a weapon to wield from the pack. */
 void far _loadds ready_command(void)
 {
  strip_articles(); setmbk(text_msgs);
@@ -1804,10 +1761,9 @@ void far _loadds ready_command(void)
  } else { prfmsg(789); outprf(usrnum); }
 }
 
-/* Handle the disarm command.
- */
 #pragma option -a- -Od -O
 #pragma option -O
+/* Stop wielding the current weapon. */
 void far _loadds disarm_command(void)
 {
  strip_articles();
@@ -1837,8 +1793,6 @@ void far _loadds disarm_command(void)
  }
 }
 
-/* Handle the remove command.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
@@ -1846,6 +1800,7 @@ void far _loadds disarm_command(void)
 #pragma option -O
 #pragma option -Ob
 #pragma option -O
+/* Take off the selected piece of equipment. */
 void far _loadds remove_command(void)
 {
  strip_articles(); setmbk(text_msgs);
@@ -2031,14 +1986,13 @@ void far _loadds remove_command(void)
  } else btuxmt(usrnum,text_you_have_a_problem);
 }
 
-/* Handle the help command.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
 #pragma option -Ob
 #pragma option -O
 #pragma option -Ob
+/* Choose a help topic from the command arguments. */
 void far _loadds help_command(void)
 {
  if (margc==1) { prfmsg(85); outprf(usrnum); }
@@ -2076,14 +2030,13 @@ void far _loadds help_command(void)
  else help_general_topics();
 }
 
-/* Help combat topics.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
 #pragma option -Ob
 #pragma option -O
 #pragma option -Ob
+/* Display help for combat commands. */
 void far _loadds help_combat_topics(void)
 {
  if (sameas(margv[1],text_look)) { prfmsg(216); outprf(usrnum); }
@@ -2112,14 +2065,13 @@ void far _loadds help_combat_topics(void)
  else help_magic_topics();
 }
 
-/* Help general topics.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
 #pragma option -Ob
 #pragma option -O
 #pragma option -Ob
+/* Display general command help. */
 void far _loadds help_general_topics(void)
 {
  if (margc==1) { prfmsg(85); }
@@ -2147,14 +2099,13 @@ void far _loadds help_general_topics(void)
  else help_combat_topics();
 }
 
-/* Help magic topics.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
 #pragma option -Ob
 #pragma option -O
 #pragma option -Ob
+/* Display spellcasting help. */
 void far _loadds help_magic_topics(void)
 {
  if (margc==1) { prfmsg(85); outprf(usrnum); }
@@ -2185,9 +2136,8 @@ void far _loadds help_magic_topics(void)
  else { prfmsg(85); outprf(usrnum); }
 }
 
-/* Handle the count command.
- */
 #pragma option -a- -Od -O
+/* Handle the count command. */
 void far _loadds count_command(void)
 {
  if (margc==1) btuxmt(usrnum,text_count_what);
@@ -2198,9 +2148,8 @@ void far _loadds count_command(void)
  else btuxmt(usrnum,text_i_don_t_understand_2);
 }
 
-/* Print gold carried.
- */
 #pragma option -a- -Od -O
+/* Print gold carried. */
 void far _loadds print_gold_carried(void)
 {
  prf(text_you_have_gold_piece,l2as(cur_player->gold),
@@ -2208,9 +2157,8 @@ void far _loadds print_gold_carried(void)
  outprf(usrnum);
 }
 
-/* Handle the get command.
- */
 #pragma option -a- -Od -O
+/* Pick up the requested item in the room. */
 void far _loadds get_command(void)
 {
  strip_articles();
@@ -2221,11 +2169,10 @@ void far _loadds get_command(void)
  else btuxmt(usrnum,text_you_can_t_do_that);
 }
 
-/* Handle equipment and magic-item cases before ordinary pickup.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
+/* Handle equipment and magic-item cases before ordinary pickup. */
 void far _loadds get_special_item(void)
 {
  if (cur_player->weapon==6 && sameas(margv[1],text_hammer_3)) { int barrier=0; /* (sic) Preserve BC scheduling barrier. */ prfmsg(781); outprf(usrnum); barrier=0; return; }
@@ -2284,14 +2231,13 @@ void far _loadds get_special_item(void)
  send_to_others_in_room();
 }
 
-/* Handle the drop command.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
 #pragma option -Ob
 #pragma option -O
 #pragma option -Ob
+/* Move a carried item onto the room floor. */
 void far _loadds drop_command(void)
 {
  strip_articles(); setmbk(text_msgs);
@@ -2326,8 +2272,6 @@ void far _loadds drop_command(void)
  } else btuxmt(usrnum,text_i_don_t_understand_2);
 }
 
-/* Take item by name.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
@@ -2335,9 +2279,10 @@ void far _loadds drop_command(void)
 #pragma option -O
 #pragma option -Ob
 #pragma option -O
+/* Locate the named item before moving it to the pack. */
 void far _loadds take_item_by_name(char far *key)
 {
- register int duration=4,roll;
+ register int duration=4,roll;  /* Time remaining on effect */
  roll=random_in_range(1,1000); setmbk(text_msgs);
  if ((cur_item=find_item_here(key))==0) { prfmsg(797,key); outprf(usrnum); }
  else if (!(cur_item->flags&4)) { prfmsg(cur_item->read_msg); outprf(usrnum); }
@@ -2395,12 +2340,11 @@ void far _loadds take_item_by_name(char far *key)
  }
 }
 
-/* Handle the offer item command.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
 #pragma option -Ob
+/* Handle the offer item command. */
 void far _loadds offer_item_command(void)
 {
  register int a,b;
@@ -2452,12 +2396,11 @@ void far _loadds offer_item_command(void)
  }
 }
 
-/* Handle the search command.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
 #pragma option -Ob
+/* Search the current location for the requested object. */
 void far _loadds search_command(void)
 {
  strip_articles(); setmbk(text_msgs);
@@ -2473,12 +2416,11 @@ void far _loadds search_command(void)
  }
 }
 
-/* Search item here.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
 #pragma option -Ob
+/* Look for a matching item in the current room. */
 void far _loadds search_item_here(void)
 {
  register int a,b;
@@ -2526,12 +2468,11 @@ void far _loadds search_item_here(void)
  }
 }
 
-/* Handle the open command.
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
 #pragma option -Ob
+/* Handle the open command. */
 void far _loadds open_command(void)
 {
  int a;
@@ -2571,17 +2512,16 @@ void far _loadds open_command(void)
  }
 }
 
-/* Print the registration command response in the original arithmetic order (sic).
- */
 #pragma option -a- -Od -O
 #pragma option -O
 #pragma option -Oe -Ob
 #pragma option -Ob
 #pragma option -O
+/* Print the registration command response in the original arithmetic order (sic). */
 void far _loadds registration_command(void)
 {
- unsigned long t,value;
- char *answer;
+ unsigned long t,value;  /* Numeric value being processed */
+ char *answer;  /* Reply to the current prompt */
  if (margc==1) prf(text_you_forgot_the_reg);
  else {
   t=atol(margv[1]);
@@ -2597,13 +2537,12 @@ void far _loadds registration_command(void)
  outprf(usrnum);
 }
 
-/* Lookup command word.
- */
 #pragma option -a- -Od -O
+/* Translate the command word into a dispatch index. */
 struct command far * far _loadds lookup_command_word(char far *key,struct command far *table,int count)
 {
- int cmp;
- struct command far *lo, far *mid, far *hi;
+ int cmp;  /* Comparison result */
+ struct command far *lo, far *mid, far *hi;  /* Lo, far mid, far hi */
  lo=table;
  hi=&table[count - 1];
  while (lo<=hi) {
@@ -2620,9 +2559,8 @@ struct command far * far _loadds lookup_command_word(char far *key,struct comman
  return 0;
 }
 
-/* Handle player input.
- */
 #pragma option -a- -Od -O
+/* Handle player input. */
 void far _loadds handle_player_input(void)
 {
  unsigned char far *p;
@@ -2636,12 +2574,11 @@ void far _loadds handle_player_input(void)
  btuxmt(usrnum,text_empty_15);
 }
 
-/* Find the command word and call its handler.
- */
 #pragma option -a- -Od -O
+/* Find the command word and call its handler. */
 int far _loadds dispatch_command(void)
 {
- struct command far *entry;
+ struct command far *entry;  /* Selected table entry */
  if ((entry=lookup_command_word(margv[0],command_table,67))!=0) {
   entry->routine(); return 1;
  } else return 0;

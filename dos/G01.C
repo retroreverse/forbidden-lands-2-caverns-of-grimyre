@@ -52,17 +52,17 @@ int far _loadds check_registration(void);
 void far _loadds INIT__GRIM(void);
 int far _loadds grim_input(void);
 /* addresses first named by part01: declared with its types */
-extern char far bturno[];
-extern int game_registered;
-extern struct module grim_module;
-extern BTVFILE far * player_file;
-extern int grim_module_no;
-extern FILE far * room_msgs;
+extern char far bturno[];  /* Host serial number text */
+extern int game_registered;  /* Registration status */
+extern struct module grim_module;  /* Callbacks registered with the BBS */
+extern BTVFILE far * player_file;  /* Character database handle */
+extern int grim_module_no;  /* Host module number */
+extern FILE far * room_msgs;  /* Room description message file */
 extern FILE far * text_msgs;
-extern struct room far * room_array;
-extern struct room far * cur_room;
-extern struct player far * cur_player;
-extern struct player far * player_array;
+extern struct room far * room_array;  /* Live state indexed by room number */
+extern struct room far * cur_room;  /* Current room */
+extern struct player far * cur_player;  /* Character issuing the command */
+extern struct player far * player_array;  /* Active characters by channel */
 extern char text_x[];
 extern char text_cptgrim_mdf[];
 extern char text_cptgtxt_mcv[];
@@ -83,16 +83,16 @@ extern char text_entered_the_vale_of[];
 extern char text_abcdef[];
 extern char text_imploded[];
 extern char text_grimhup_error[];
-extern double reg_check_input_scale;
-extern float reg_check_gain;
-extern float reg_check_bias;
-extern float reg_check_gain_again;
-extern double reg_check_offset;
-extern float reg_check_adjustment;
-extern struct item far item_table[];
-extern int far margc;
-extern char * far margv[];
-extern int far nterms;
+extern double reg_check_input_scale;  /* Registration check input scale */
+extern float reg_check_gain;  /* Registration check gain */
+extern float reg_check_bias;  /* Registration check bias */
+extern float reg_check_gain_again;  /* Registration check gain again */
+extern double reg_check_offset;  /* Registration check offset */
+extern float reg_check_adjustment;  /* Registration check adjustment */
+extern struct item far item_table[];  /* Item definitions by item number */
+extern int far margc;  /* Number of command words */
+extern char * far margv[];  /* Parsed command words */
+extern int far nterms;  /* Number of terminal channels */
 extern void far choose_character_name(int flag);
 extern int far answer_is_yes(void);
 extern int far load_saved_character(void);
@@ -113,20 +113,19 @@ extern void far start_respawn_timer_b(void);
 extern void far start_respawn_timer_c(void);
 extern void far start_attack_timer(void);
 extern void far load_room_file(char far *filename);
-extern struct usracc far * far usaptr;
-extern int far usrnum;
-extern struct user * far usrptr;
+extern struct usracc far * far usaptr;  /* Current user's account record */
+extern int far usrnum;  /* Current BBS channel */
+extern struct user * far usrptr;  /* Current channel state */
 
 /* macros of the shards */
 
-/* INIT  GRIM.
- */
 #pragma option -a- -Od -O
 #pragma option -Od -O -Ob -Og -Oe
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -O
 #pragma option -Oe
+/* Register the module and open its game resources. */
 void far _loadds INIT__GRIM(void)
 {
     int i;
@@ -145,8 +144,6 @@ void far _loadds INIT__GRIM(void)
     srand(now()%23);
 }
 
-/* Grim input.
- */
 #pragma option -a- -Od -O
 #pragma option -Od -O -Ob -Og -Oe
 #pragma option -Od -O
@@ -154,6 +151,7 @@ void far _loadds INIT__GRIM(void)
 #pragma option -O
 #pragma option -Oe
 #pragma option -Od -O -Ob -Og -Oe
+/* Route the caller's input according to the current game state. */
 int far _loadds grim_input(void)
 {
     setmbk(text_msgs);
@@ -275,9 +273,8 @@ int far _loadds grim_input(void)
     return 1;
 }
 
-/* Init player.
- */
 #pragma option -a- -Od -O
+/* Initialize the character's starting state. */
 void far _loadds init_player(struct player far *p)
 {
     int saved=p->channel;
@@ -365,9 +362,8 @@ void far _loadds init_player(struct player far *p)
         p->sex=2;
 }
 
-/* Items to numbers.
- */
 #pragma option -a- -Od -O
+/* Replace item pointers with table numbers for storage. */
 void far _loadds items_to_numbers(void)
 {
     int i;
@@ -375,9 +371,8 @@ void far _loadds items_to_numbers(void)
         cur_player->items[i]=(struct item far *)(((char far *)cur_player->items[i]-(char far *)item_table)/30L);
 }
 
-/* Numbers to items.
- */
 #pragma option -a- -Od -O
+/* Restore item pointers from saved table numbers. */
 void far _loadds numbers_to_items(void)
 {
     int i;
@@ -385,9 +380,8 @@ void far _loadds numbers_to_items(void)
         cur_player->items[i]=&item_table[(unsigned short)(long)cur_player->items[i]];
 }
 
-/* Grim hangup.
- */
 #pragma option -a- -Od -O
+/* Clean up the character when the caller disconnects. */
 void far _loadds grim_hangup(void)
 {
     cur_player=&player_array[usrnum];
@@ -410,18 +404,16 @@ void far _loadds grim_hangup(void)
     cur_player->room=-1;
 }
 
-/* Grim delete account.
- */
 #pragma option -a- -Od -O
+/* Remove the character associated with a deleted account. */
 void far _loadds grim_delete_account(char *key)
 {
     setbtv(player_file);
     if (obtbtv(NULL,key,0,5)) delbtv();
 }
 
-/* Grim shutdown.
- */
 #pragma option -a- -Od -O
+/* Release game resources when the host shuts down. */
 void far _loadds grim_shutdown(void)
 {
     clsbtv(player_file);
@@ -429,9 +421,8 @@ void far _loadds grim_shutdown(void)
     clsmsg(room_msgs);
 }
 
-/* Discard character.
- */
 #pragma option -a- -Od -O
+/* Discard the current character. */
 void far _loadds discard_character(void)
 {
     cur_player=&player_array[usrnum];
@@ -443,19 +434,18 @@ void far _loadds discard_character(void)
     setmem(cur_player,420,0);
 }
 
-/* Check the configured registration value without changing its arithmetic (sic).
- */
 #pragma option -a- -Od -O
 #pragma option -Od -O -Ob -Og -Oe
 #pragma option -Od -O
 #pragma option -Ob
 #pragma option -O
+/* Check the configured registration value without changing its arithmetic (sic). */
 int far _loadds check_registration(void)
 {
-    char *key=stgopt(935);
-    char *answer;
+    char *key=stgopt(935);  /* Lookup value */
+    char *answer;  /* Reply to the current prompt */
     unsigned long t=atol(bturno);
-    unsigned long value=(unsigned long)(((((double)t*reg_check_input_scale)*reg_check_gain-reg_check_bias)*reg_check_gain_again-reg_check_offset)+reg_check_adjustment);
+    unsigned long value=(unsigned long)(((((double)t*reg_check_input_scale)*reg_check_gain-reg_check_bias)*reg_check_gain_again-reg_check_offset)+reg_check_adjustment);  /* Numeric value being processed */
     value=(value*value>>2)+0x605166UL;
     if(value<10000000UL) value=value+10000000UL;
     if(value>99999999UL) value/=10UL;

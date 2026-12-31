@@ -9,16 +9,16 @@ extern void far grim_hangup();
 extern void far grim_delete_account();
 extern void far grim_shutdown();
 struct module {
-    char descrp[25];
-    void (far *lonrou)();
-    void (far *sttrou)();
-    void (far *stsrou)();
-    void (far *injrou)();
-    void (far *lofrou)();
-    void (far *huprou)();
-    void (far *mcurou)();
-    void (far *dlarou)();
-    void (far *finrou)();
+    char descrp[25];  /* +0x00 Module description */
+    void (far *lonrou)();  /* +0x19 Logon callback */
+    void (far *sttrou)();  /* +0x1D Input callback */
+    void (far *stsrou)();  /* +0x21 Status callback */
+    void (far *injrou)();  /* +0x25 Input injection callback */
+    void (far *lofrou)();  /* +0x29 Logoff callback */
+    void (far *huprou)();  /* +0x2D Hangup callback */
+    void (far *mcurou)();  /* +0x31 Host maintenance callback */
+    void (far *dlarou)();  /* +0x35 Account deletion callback */
+    void (far *finrou)();  /* +0x39 Shutdown callback */
 };
 extern int game_registered;
 extern struct module grim_module;
@@ -184,181 +184,181 @@ extern float reg_check_gain_again;
 extern double reg_check_offset;
 extern float reg_check_adjustment;
 
-int game_registered = 0;
-struct module grim_module = { "", 0, grim_input, dfsthn, 0, 0, grim_hangup, 0, grim_delete_account, grim_shutdown };
-char far *race_names[9] = { text_empty, text_gaseous, text_elf, text_gnome, text_dwarf, text_human, text_half_orc, text_half_elf, text_immortal };
-char far *sex_names[3] = { text_empty, text_male, text_female };
-char far *class_names[10] = {
+int game_registered = 0;  /* Registration status */
+struct module grim_module = { "", 0, grim_input, dfsthn, 0, 0, grim_hangup, 0, grim_delete_account, grim_shutdown };  /* Callbacks registered with the BBS */
+char far *race_names[9] = { text_empty, text_gaseous, text_elf, text_gnome, text_dwarf, text_human, text_half_orc, text_half_elf, text_immortal };  /* Display names indexed by race number */
+char far *sex_names[3] = { text_empty, text_male, text_female };  /* Display names indexed by sex number */
+char far *class_names[10] = {  /* Display names indexed by class number */
   text_empty, text_spirit, text_magic_user, text_ninja, text_cleric, text_fighter, text_god, text_fighter_magic_user, text_fighter_cleric, text_assassin
 };
-char far *alignment_names[7] = { text_empty, text_lawful_good, text_lawful_evil, text_neutral_good, text_neutral_evil, text_chaotic_good, text_chaotic_evil };
-char far *familiar_names[7] = { text_none, text_falcon, text_bat, text_dove, text_crow, text_owl, text_imp };
-char far *deity_names[7] = { text_empty, text_alian, text_phaton, text_charron, text_shandell, text_rhian, text_xyntri };
-char far *glove_names[5] = { text_empty, text_gloves, text_gauntlets, text_talons, text_dragonclaws };
-char far *armour_names[13] = {
+char far *alignment_names[7] = { text_empty, text_lawful_good, text_lawful_evil, text_neutral_good, text_neutral_evil, text_chaotic_good, text_chaotic_evil };  /* Display names indexed by alignment number */
+char far *familiar_names[7] = { text_none, text_falcon, text_bat, text_dove, text_crow, text_owl, text_imp };  /* Display names indexed by familiar number */
+char far *deity_names[7] = { text_empty, text_alian, text_phaton, text_charron, text_shandell, text_rhian, text_xyntri };  /* Display names indexed by deity number */
+char far *glove_names[5] = { text_empty, text_gloves, text_gauntlets, text_talons, text_dragonclaws };  /* Display names indexed by glove number */
+char far *armour_names[13] = {  /* Display names indexed by armour number */
   text_empty, text_a_tunic, text_clothmail, text_splintmail, text_scalemail, text_ringmail, text_chainmail, text_platemail, text_trollskin, text_fur,
   text_wyvernskin, text_dragonscale, text_robes
 };
-char far *shield_names[4] = { text_empty, text_shield, text_buckler, text_shell };
-char far *age_names[7] = { text_empty, text_very, text_young, text_middle_aged, text_old, text_very_old, text_ancient };
-char far *weapon_names[32] = {
+char far *shield_names[4] = { text_empty, text_shield, text_buckler, text_shell };  /* Display names indexed by shield number */
+char far *age_names[7] = { text_empty, text_very, text_young, text_middle_aged, text_old, text_very_old, text_ancient };  /* Display names indexed by age number */
+char far *weapon_names[32] = {  /* Display names indexed by weapon number */
   text_empty, text_shortsword, text_dagger, text_longsword, text_greatsword, text_mace, text_hammer, text_staff, text_rock, text_whip,
   text_battleaxe, text_spear, text_club, text_broadsword, text_knife, text_bastardsword, text_handaxe, text_halberd, text_foil, text_ivorysword,
   text_crystalsword, text_cudgel, text_tusk, text_lance, text_pike, text_sledgehammer, text_bladed_pole, text_katana, text_thunderbolt, text_powerstaff,
   text_masmune, text_runeblade
 };
-char far *area_names[13] = {
+char far *area_names[13] = {  /* Display names indexed by area number */
   text_the_vale_cliffs, text_eyrie, text_scariton, text_the_vale_volcano, text_the_dark_tower, text_the_vale_dungeon, text_grimyre, text_aquaton, text_the_vale_lake, text_stygia_advanced,
   text_the_vale_advanced, text_unknown, text_nox
 };
-void far *player_file = 0;
-int grim_module_no = 0;
+void far *player_file = 0;  /* Character database handle */
+int grim_module_no = 0;  /* Host module number */
 /* between two named words; no instruction names it */
-int unused_0219 = 0;
-int found_monster_idx = 0;
+int unused_0219 = 0;  /* Reserved space in the layout */
+int found_monster_idx = 0;  /* Found monster index */
 /* between two named words; no instruction names it */
-int unused_021d = 0;
-int found_item_idx = 0;
-void far *room_msgs = 0;
-void far *text_msgs = 0;
-struct room far *spawn_room = 0;
-struct room far *drop_room = 0;
-struct room far *room_array = 0;
-struct room far *cur_room = 0;
-struct player far *target_player = 0;
-struct player far *cur_player = 0;
-struct player far *player_array = 0;
-char text_empty[] = "";
-char text_gaseous[] = "gaseous";
-char text_elf[] = "elf";
-char text_gnome[] = "gnome";
-char text_dwarf[] = "dwarf";
-char text_human[] = "human";
-char text_half_orc[] = "half-orc";
-char text_half_elf[] = "half-elf";
-char text_immortal[] = "immortal";
-char text_male[] = "male";
-char text_female[] = "female";
-char text_spirit[] = "spirit";
-char text_magic_user[] = "magic-user";
-char text_ninja[] = "ninja";
-char text_cleric[] = "cleric";
-char text_fighter[] = "fighter";
-char text_god[] = "god";
-char text_fighter_magic_user[] = "fighter/magic-user";
-char text_fighter_cleric[] = "fighter/cleric";
-char text_assassin[] = "assassin";
-char text_lawful_good[] = "lawful-good";
-char text_lawful_evil[] = "lawful-evil";
-char text_neutral_good[] = "neutral-good";
-char text_neutral_evil[] = "neutral-evil";
-char text_chaotic_good[] = "chaotic-good";
-char text_chaotic_evil[] = "chaotic-evil";
-char text_none[] = "none";
-char text_falcon[] = "Falcon";
-char text_bat[] = "Bat";
-char text_dove[] = "Dove";
-char text_crow[] = "Crow";
-char text_owl[] = "Owl";
-char text_imp[] = "Imp";
-char text_alian[] = "Alian";
-char text_phaton[] = "Phaton";
-char text_charron[] = "Charron";
-char text_shandell[] = "Shandell";
-char text_rhian[] = "Rhian";
+int unused_021d = 0;  /* Reserved space in the layout */
+int found_item_idx = 0;  /* Found item index */
+void far *room_msgs = 0;  /* Room description message file */
+void far *text_msgs = 0;  /* Game text message file */
+struct room far *spawn_room = 0;  /* Spawn room */
+struct room far *drop_room = 0;  /* Drop room */
+struct room far *room_array = 0;  /* Live state indexed by room number */
+struct room far *cur_room = 0;  /* Current room */
+struct player far *target_player = 0;  /* Target player */
+struct player far *cur_player = 0;  /* Character issuing the command */
+struct player far *player_array = 0;  /* Active characters by channel */
+char text_empty[] = "";  /* Text stored in the module data segment */
+char text_gaseous[] = "gaseous";  /* Text stored in the module data segment */
+char text_elf[] = "elf";  /* Text stored in the module data segment */
+char text_gnome[] = "gnome";  /* Text stored in the module data segment */
+char text_dwarf[] = "dwarf";  /* Text stored in the module data segment */
+char text_human[] = "human";  /* Text stored in the module data segment */
+char text_half_orc[] = "half-orc";  /* Text stored in the module data segment */
+char text_half_elf[] = "half-elf";  /* Text stored in the module data segment */
+char text_immortal[] = "immortal";  /* Text stored in the module data segment */
+char text_male[] = "male";  /* Text stored in the module data segment */
+char text_female[] = "female";  /* Text stored in the module data segment */
+char text_spirit[] = "spirit";  /* Text stored in the module data segment */
+char text_magic_user[] = "magic-user";  /* Text stored in the module data segment */
+char text_ninja[] = "ninja";  /* Text stored in the module data segment */
+char text_cleric[] = "cleric";  /* Text stored in the module data segment */
+char text_fighter[] = "fighter";  /* Text stored in the module data segment */
+char text_god[] = "god";  /* Text stored in the module data segment */
+char text_fighter_magic_user[] = "fighter/magic-user";  /* Text stored in the module data segment */
+char text_fighter_cleric[] = "fighter/cleric";  /* Text stored in the module data segment */
+char text_assassin[] = "assassin";  /* Text stored in the module data segment */
+char text_lawful_good[] = "lawful-good";  /* Text stored in the module data segment */
+char text_lawful_evil[] = "lawful-evil";  /* Text stored in the module data segment */
+char text_neutral_good[] = "neutral-good";  /* Text stored in the module data segment */
+char text_neutral_evil[] = "neutral-evil";  /* Text stored in the module data segment */
+char text_chaotic_good[] = "chaotic-good";  /* Text stored in the module data segment */
+char text_chaotic_evil[] = "chaotic-evil";  /* Text stored in the module data segment */
+char text_none[] = "none";  /* Text stored in the module data segment */
+char text_falcon[] = "Falcon";  /* Text stored in the module data segment */
+char text_bat[] = "Bat";  /* Text stored in the module data segment */
+char text_dove[] = "Dove";  /* Text stored in the module data segment */
+char text_crow[] = "Crow";  /* Text stored in the module data segment */
+char text_owl[] = "Owl";  /* Text stored in the module data segment */
+char text_imp[] = "Imp";  /* Text stored in the module data segment */
+char text_alian[] = "Alian";  /* Text stored in the module data segment */
+char text_phaton[] = "Phaton";  /* Text stored in the module data segment */
+char text_charron[] = "Charron";  /* Text stored in the module data segment */
+char text_shandell[] = "Shandell";  /* Text stored in the module data segment */
+char text_rhian[] = "Rhian";  /* Text stored in the module data segment */
 char text_xyntri[6] = "Xyntri";      /* no terminator: the text runs on into the next object */
-char text_x[] = "x";
-char text_gloves[] = "gloves";
-char text_gauntlets[] = "gauntlets";
-char text_talons[] = "talons";
-char text_dragonclaws[] = "dragonclaws";
-char text_a_tunic[] = "a tunic";
-char text_clothmail[] = "clothmail";
-char text_splintmail[] = "splintmail";
-char text_scalemail[] = "scalemail";
-char text_ringmail[] = "ringmail";
-char text_chainmail[] = "chainmail";
-char text_platemail[] = "platemail";
-char text_trollskin[] = "trollskin";
-char text_fur[] = "fur";
-char text_wyvernskin[] = "wyvernskin";
-char text_dragonscale[] = "dragonscale";
-char text_robes[] = "robes";
-char text_shield[] = "shield";
-char text_buckler[] = "buckler";
-char text_shell[] = "shell";
+char text_x[] = "x";  /* Text for grim_input */
+char text_gloves[] = "gloves";  /* Text stored in the module data segment */
+char text_gauntlets[] = "gauntlets";  /* Text stored in the module data segment */
+char text_talons[] = "talons";  /* Text stored in the module data segment */
+char text_dragonclaws[] = "dragonclaws";  /* Text stored in the module data segment */
+char text_a_tunic[] = "a tunic";  /* Text stored in the module data segment */
+char text_clothmail[] = "clothmail";  /* Text stored in the module data segment */
+char text_splintmail[] = "splintmail";  /* Text stored in the module data segment */
+char text_scalemail[] = "scalemail";  /* Text stored in the module data segment */
+char text_ringmail[] = "ringmail";  /* Text stored in the module data segment */
+char text_chainmail[] = "chainmail";  /* Text stored in the module data segment */
+char text_platemail[] = "platemail";  /* Text stored in the module data segment */
+char text_trollskin[] = "trollskin";  /* Text stored in the module data segment */
+char text_fur[] = "fur";  /* Text stored in the module data segment */
+char text_wyvernskin[] = "wyvernskin";  /* Text stored in the module data segment */
+char text_dragonscale[] = "dragonscale";  /* Text stored in the module data segment */
+char text_robes[] = "robes";  /* Text stored in the module data segment */
+char text_shield[] = "shield";  /* Text stored in the module data segment */
+char text_buckler[] = "buckler";  /* Text stored in the module data segment */
+char text_shell[] = "shell";  /* Text stored in the module data segment */
 char text_very[5] = "very ";      /* no terminator: the text runs on into the next object */
-char text_young[] = "young";
-char text_middle_aged[] = "middle-aged";
-char text_old[] = "old";
-char text_very_old[] = "very old";
-char text_ancient[] = "ancient";
-char text_shortsword[] = "shortsword";
-char text_dagger[] = "dagger";
-char text_longsword[] = "longsword";
-char text_greatsword[] = "greatsword";
-char text_mace[] = "mace";
-char text_hammer[] = "hammer";
-char text_staff[] = "staff";
-char text_rock[] = "rock";
-char text_whip[] = "whip";
-char text_battleaxe[] = "battleaxe";
-char text_spear[] = "spear";
-char text_club[] = "club";
-char text_broadsword[] = "broadsword";
-char text_knife[] = "knife";
-char text_bastardsword[] = "bastardsword";
-char text_handaxe[] = "handaxe";
-char text_halberd[] = "halberd";
-char text_foil[] = "foil";
-char text_ivorysword[] = "ivorysword";
-char text_crystalsword[] = "crystalsword";
-char text_cudgel[] = "cudgel";
-char text_tusk[] = "tusk";
-char text_lance[] = "lance";
-char text_pike[] = "pike";
-char text_sledgehammer[] = "sledgehammer";
-char text_bladed_pole[] = "bladed-pole";
-char text_katana[] = "katana";
-char text_thunderbolt[] = "thunderbolt";
-char text_powerstaff[] = "powerstaff";
-char text_masmune[] = "masmune";
-char text_runeblade[] = "runeblade";
-char text_the_vale_cliffs[] = "The Vale (cliffs)";
-char text_eyrie[] = "Eyrie";
-char text_scariton[] = "Scariton";
-char text_the_vale_volcano[] = "The Vale (volcano)";
-char text_the_dark_tower[] = "The Dark Tower";
-char text_the_vale_dungeon[] = "The Vale (dungeon)";
-char text_grimyre[] = "Grimyre";
-char text_aquaton[] = "Aquaton";
-char text_the_vale_lake[] = "The Vale (lake)";
-char text_stygia_advanced[] = "Stygia(Advanced)";
-char text_the_vale_advanced[] = "The Vale(Advanced)";
-char text_unknown[] = "Unknown";
-char text_nox[] = "Nox";
-char text_cptgrim_mdf[] = "CPTGRIM.MDF";
-char text_cptgtxt_mcv[] = "cptgtxt.mcv";
-char text_cptgrms_mcv[] = "cptgrms.mcv";
-char text_cptgplyr_dat[] = "cptgplyr.dat";
-char text_cptgrim_rms[] = "cptgrim.rms";
-char text_exit[] = "exit";
-char text_vanished[] = "vanished!";
-char text_grimexit_error[] = "GRIMEXIT ERROR";
-char text_1[] = "1";
-char text_2[] = "2";
-char text_3[] = "3";
-char text_entered_the_forbidden[] = "entered the Forbidden Lands.";
-char text_4[] = "4";
-char text_you_are_in_limbo_you[] = "You are in limbo. You must suicide to remake your character.\r";
-char text_5[] = "5";
-char text_entered_the_vale_of[] = "entered the Vale of Grimyre";
-char text_abcdef[] = "abcdef";
-char text_imploded[] = "imploded!";
-char text_grimhup_error[] = "GRIMHUP ERROR";
-double reg_check_input_scale = 0.01;
-float reg_check_gain = 9.0;
-float reg_check_bias = 518435.0;
-float reg_check_gain_again = 6.0;
-double reg_check_offset = 38874014.0;
-float reg_check_adjustment = 332.0;
+char text_young[] = "young";  /* Text stored in the module data segment */
+char text_middle_aged[] = "middle-aged";  /* Text stored in the module data segment */
+char text_old[] = "old";  /* Text stored in the module data segment */
+char text_very_old[] = "very old";  /* Text stored in the module data segment */
+char text_ancient[] = "ancient";  /* Text stored in the module data segment */
+char text_shortsword[] = "shortsword";  /* Text stored in the module data segment */
+char text_dagger[] = "dagger";  /* Text stored in the module data segment */
+char text_longsword[] = "longsword";  /* Text stored in the module data segment */
+char text_greatsword[] = "greatsword";  /* Text stored in the module data segment */
+char text_mace[] = "mace";  /* Text stored in the module data segment */
+char text_hammer[] = "hammer";  /* Text stored in the module data segment */
+char text_staff[] = "staff";  /* Text stored in the module data segment */
+char text_rock[] = "rock";  /* Text stored in the module data segment */
+char text_whip[] = "whip";  /* Text stored in the module data segment */
+char text_battleaxe[] = "battleaxe";  /* Text stored in the module data segment */
+char text_spear[] = "spear";  /* Text stored in the module data segment */
+char text_club[] = "club";  /* Text stored in the module data segment */
+char text_broadsword[] = "broadsword";  /* Text stored in the module data segment */
+char text_knife[] = "knife";  /* Text stored in the module data segment */
+char text_bastardsword[] = "bastardsword";  /* Text stored in the module data segment */
+char text_handaxe[] = "handaxe";  /* Text stored in the module data segment */
+char text_halberd[] = "halberd";  /* Text stored in the module data segment */
+char text_foil[] = "foil";  /* Text stored in the module data segment */
+char text_ivorysword[] = "ivorysword";  /* Text stored in the module data segment */
+char text_crystalsword[] = "crystalsword";  /* Text stored in the module data segment */
+char text_cudgel[] = "cudgel";  /* Text stored in the module data segment */
+char text_tusk[] = "tusk";  /* Text stored in the module data segment */
+char text_lance[] = "lance";  /* Text stored in the module data segment */
+char text_pike[] = "pike";  /* Text stored in the module data segment */
+char text_sledgehammer[] = "sledgehammer";  /* Text stored in the module data segment */
+char text_bladed_pole[] = "bladed-pole";  /* Text stored in the module data segment */
+char text_katana[] = "katana";  /* Text stored in the module data segment */
+char text_thunderbolt[] = "thunderbolt";  /* Text stored in the module data segment */
+char text_powerstaff[] = "powerstaff";  /* Text stored in the module data segment */
+char text_masmune[] = "masmune";  /* Text stored in the module data segment */
+char text_runeblade[] = "runeblade";  /* Text stored in the module data segment */
+char text_the_vale_cliffs[] = "The Vale (cliffs)";  /* Text stored in the module data segment */
+char text_eyrie[] = "Eyrie";  /* Text stored in the module data segment */
+char text_scariton[] = "Scariton";  /* Text stored in the module data segment */
+char text_the_vale_volcano[] = "The Vale (volcano)";  /* Text stored in the module data segment */
+char text_the_dark_tower[] = "The Dark Tower";  /* Text stored in the module data segment */
+char text_the_vale_dungeon[] = "The Vale (dungeon)";  /* Text stored in the module data segment */
+char text_grimyre[] = "Grimyre";  /* Text stored in the module data segment */
+char text_aquaton[] = "Aquaton";  /* Text stored in the module data segment */
+char text_the_vale_lake[] = "The Vale (lake)";  /* Text stored in the module data segment */
+char text_stygia_advanced[] = "Stygia(Advanced)";  /* Text stored in the module data segment */
+char text_the_vale_advanced[] = "The Vale(Advanced)";  /* Text stored in the module data segment */
+char text_unknown[] = "Unknown";  /* Text stored in the module data segment */
+char text_nox[] = "Nox";  /* Text stored in the module data segment */
+char text_cptgrim_mdf[] = "CPTGRIM.MDF";  /* Text for INIT__GRIM */
+char text_cptgtxt_mcv[] = "cptgtxt.mcv";  /* Text for INIT__GRIM */
+char text_cptgrms_mcv[] = "cptgrms.mcv";  /* Text for INIT__GRIM */
+char text_cptgplyr_dat[] = "cptgplyr.dat";  /* Text for INIT__GRIM */
+char text_cptgrim_rms[] = "cptgrim.rms";  /* Text for INIT__GRIM */
+char text_exit[] = "exit";  /* Text for grim_input */
+char text_vanished[] = "vanished!";  /* Text for grim_input */
+char text_grimexit_error[] = "GRIMEXIT ERROR";  /* Text for grim_input */
+char text_1[] = "1";  /* Text for grim_input */
+char text_2[] = "2";  /* Text for grim_input */
+char text_3[] = "3";  /* Text for grim_input */
+char text_entered_the_forbidden[] = "entered the Forbidden Lands.";  /* Text for grim_input */
+char text_4[] = "4";  /* Text for grim_input */
+char text_you_are_in_limbo_you[] = "You are in limbo. You must suicide to remake your character.\r";  /* Text for grim_input */
+char text_5[] = "5";  /* Text for grim_input */
+char text_entered_the_vale_of[] = "entered the Vale of Grimyre";  /* Text for grim_input */
+char text_abcdef[] = "abcdef";  /* Text for init_player, discard_character */
+char text_imploded[] = "imploded!";  /* Text for grim_hangup */
+char text_grimhup_error[] = "GRIMHUP ERROR";  /* Text for grim_hangup */
+double reg_check_input_scale = 0.01;  /* Registration check input scale */
+float reg_check_gain = 9.0;  /* Registration check gain */
+float reg_check_bias = 518435.0;  /* Registration check bias */
+float reg_check_gain_again = 6.0;  /* Registration check gain again */
+double reg_check_offset = 38874014.0;  /* Registration check offset */
+float reg_check_adjustment = 332.0;  /* Registration check adjustment */

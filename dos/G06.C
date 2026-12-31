@@ -41,11 +41,11 @@ void far _loadds chant_command(void);
 void far _loadds cast_command(void);
 /* addresses first named by part09: declared with its types */
 extern FILE far * far text_msgs;
-extern struct player far * far cur_player;
-extern int far margc;
-extern char far * far margv[];
+extern struct player far * far cur_player;  /* Character issuing the command */
+extern int far margc;  /* Number of command words */
+extern char far * far margv[];  /* Parsed command words */
 extern void far strip_articles(void);
-extern int far usrnum;
+extern int far usrnum;  /* Current BBS channel */
 
 /* ---- part10: types and declarations ---- */
 extern void far player_timer(void);
@@ -90,12 +90,12 @@ extern void far crier_timer(void);
 void far _loadds start_crier_timer(void);
 void far _loadds action_timer(void);
 /* addresses first named by part10: declared with its types */
-extern int far found_monster_idx;
-extern struct room far * far drop_room;
-extern struct room far * far room_array;
-extern struct room far * far cur_room;
-extern struct player far * far target_player;
-extern struct player far * far player_array;
+extern int far found_monster_idx;  /* Found monster index */
+extern struct room far * far drop_room;  /* Drop room */
+extern struct room far * far room_array;  /* Live state indexed by room number */
+extern struct room far * far cur_room;  /* Current room */
+extern struct player far * far target_player;  /* Target player */
+extern struct player far * far player_array;  /* Active characters by channel */
 extern char text_there_is_no_here[];
 extern char text_the_fades_away_an[];
 extern char text_your_attack_magically[];
@@ -112,10 +112,10 @@ extern char text_swings_at_you_and[];
 extern char text_you_pick_up_a_money[];
 extern char text_has_just_killed[];
 extern char text_please_be_more_specific[];
-extern struct monster far * far cur_monster;
-extern struct item far item_table[];
-extern int far nterms;
-extern int far othusn;
+extern struct monster far * far cur_monster;  /* Monster being processed */
+extern struct item far item_table[];  /* Item definitions by item number */
+extern int far nterms;  /* Number of terminal channels */
+extern int far othusn;  /* Other user's channel */
 extern int far random_in_range(int lo, int hi);
 extern int far find_player_in_my_room(char *key);
 extern struct monster far * far find_monster_here(char *key);
@@ -126,15 +126,14 @@ extern void far send_to_room(int room);
 extern void far other_player_dies(void);
 extern void far criminal_alignment_slide(void);
 extern int far enter_room_quietly(int room, struct player far *p);
-extern char * far syskey;
+extern char * far syskey;  /* Sysop access key */
 
 /* macros of the shards */
 
-/* Handle the attack command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
+/* Choose an opponent for the attack command. */
 void far _loadds attack_command(void)
 {
  strip_articles(); setmbk(text_msgs); cur_player->spellbook_shown=0;
@@ -160,14 +159,13 @@ void far _loadds attack_command(void)
  outprf(usrnum);
 }
 
-/* Attack target.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
+/* Resolve an attack against the selected opponent. */
 void far _loadds attack_target(char far *name)
 {
- register int attack, location;
- int roll, damage, roll6, chance, flee, fatal;
+ register int attack, location;  /* Attack, location */
+ int roll, damage, roll6, chance, flee, fatal;  /* Roll, damage, roll6, chance, flee */
  attack = random_in_range(cur_player->damage_min, cur_player->damage_max) + 1;
  roll = random_in_range(1,20);
  damage = cur_player->strength + cur_player->strength_bonus + attack - 15;
@@ -440,17 +438,16 @@ prf(text_killed, cur_player->shown_name, name);
  } else { prf(text_please_be_more_specific); outprf(usrnum); }
 }
 
-/* Tell monster health.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
 #pragma option -Oe -Og
+/* Report the monster's remaining health. */
 void far _loadds tell_monster_health(void)
 {
-    int maximum = cur_monster->hp_max;
-    int current = cur_monster->hp;
-    int divisor;
+    int maximum = cur_monster->hp_max;  /* Maximum */
+    int current = cur_monster->hp;  /* Current */
+    int divisor;  /* Divisor */
     setmbk(text_msgs);
     if (current < maximum) {
         if (cur_player->animal_timer >= 1) {
@@ -489,11 +486,10 @@ void far _loadds tell_monster_health(void)
     }
 }
 
-/* End fights in room.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob
 #pragma option -O-eb
+/* Stop combat involving occupants of the room. */
 void far _loadds end_fights_in_room(void)
 {
     target_player = player_array;

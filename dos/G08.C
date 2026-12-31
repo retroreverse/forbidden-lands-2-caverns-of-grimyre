@@ -119,17 +119,17 @@ void far _loadds spawn_in_215_223(void);
 void far _loadds spawn_in_190_215(void);
 void far _loadds spawn_in_270_282(void);
 /* addresses first named by part11: declared with its types */
-extern char far *far familiar_names[];
-extern char far *far weapon_names[];
+extern char far *far familiar_names[];  /* Display names indexed by familiar number */
+extern char far *far weapon_names[];  /* Display names indexed by weapon number */
 extern FILE far * far text_msgs;
-extern struct room far * far spawn_room;
-extern struct room far * far drop_room;
-extern struct room far * far room_array;
-extern struct player far * far cur_player;
-extern struct monster far monster_table[];
-extern struct monster far * far cur_monster;
+extern struct room far * far spawn_room;  /* Spawn room */
+extern struct room far * far drop_room;  /* Drop room */
+extern struct room far * far room_array;  /* Live state indexed by room number */
+extern struct player far * far cur_player;  /* Character issuing the command */
+extern struct monster far monster_table[];  /* Monster definitions by number */
+extern struct monster far * far cur_monster;  /* Monster being processed */
 extern char text_the_blow_is_deflected[];
-extern struct item far item_table[];
+extern struct item far item_table[];  /* Item definitions by item number */
 extern int far random_in_range(int lo, int hi);
 extern void far add_room_item(struct room far *p,struct item far *v);
 extern void far add_room_monster(struct room far *p,struct monster far *v);
@@ -158,37 +158,32 @@ void far _loadds drink_command(void);
 void far _loadds eat_command(void);
 void far _loadds tell_dont_have_one(void);
 /* addresses first named by part12: declared with its types */
-extern int far margc;
-extern char far * far margv[];
-extern int far usrnum;
+extern int far margc;  /* Number of command words */
+extern char far * far margv[];  /* Parsed command words */
+extern int far usrnum;  /* Current BBS channel */
 
 /* macros of the shards */
 
-/* Start respawn timer a.
- */
 #pragma option -a- -Od -O
+/* Schedule the respawn timer a callback. */
 void far _loadds start_respawn_timer_a(void) { rtkick(20,respawn_timer_a); }
 
-/* Start respawn timer b.
- */
 #pragma option -a- -Od -O
+/* Schedule the respawn timer b callback. */
 void far _loadds start_respawn_timer_b(void) { rtkick(15,respawn_timer_b); }
 
-/* Start respawn timer c.
- */
 #pragma option -a- -Od -O
+/* Schedule the respawn timer c callback. */
 void far _loadds start_respawn_timer_c(void) { rtkick(5,respawn_timer_c); }
 
-/* Start attack timer.
- */
 #pragma option -a- -Od -O
+/* Schedule the attack timer callback. */
 void far _loadds start_attack_timer(void) { rtkick(10,attack_timer); }
 
-/* Respawn timer a.
- */
 #pragma option -a- -Od -O
+/* Process the respawn timer a callback. */
 void far _loadds respawn_timer_a(void) {
- static unsigned respawn_step_a;
+ static unsigned respawn_step_a;  /* Respawn step a */
  setmbk(text_msgs);
  switch(respawn_step_a) {
  case 0: spawn_in_4_27b(); break;
@@ -204,11 +199,10 @@ void far _loadds respawn_timer_a(void) {
  rtkick(10,respawn_timer_a);
 }
 
-/* Respawn timer b.
- */
 #pragma option -a- -Od -O
+/* Process the respawn timer b callback. */
 void far _loadds respawn_timer_b(void) {
- static unsigned respawn_step_b;
+ static unsigned respawn_step_b;  /* Respawn step b */
  setmbk(text_msgs);
  switch(respawn_step_b) {
  case 0: spawn_in_4_27(); break;
@@ -228,11 +222,10 @@ void far _loadds respawn_timer_b(void) {
  rtkick(5,respawn_timer_b);
 }
 
-/* Respawn timer c.
- */
 #pragma option -a- -Od -O
+/* Process the respawn timer c callback. */
 void far _loadds respawn_timer_c(void) {
- static unsigned respawn_step_c;
+ static unsigned respawn_step_c;  /* Respawn step c */
  setmbk(text_msgs);
  switch(respawn_step_c) {
  case 0: spawn_in_394_488(); break;
@@ -248,12 +241,11 @@ void far _loadds respawn_timer_c(void) {
  rtkick(10,respawn_timer_c);
 }
 
-/* Resolve a monster blow against the current player.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
+/* Resolve a monster blow against the current player. */
 void far _loadds resolve_monster_blow(void) {
- int bonus; int roll; int chance; int hit;
+ int bonus; int roll; int chance; int hit;  /* Modifier applied to the base value */
  chance=random_in_range(1,100); roll=random_in_range(1,5); hit=random_in_range(1,100);
  bonus=cur_player->armour_class; bonus+=-10;
  if(room_array[cur_player->room].nmons==0) { cur_player->combat_state=0; cur_player->target_monster=-1; return; }
@@ -325,14 +317,13 @@ else if(cur_player->combat_state>=3) monster_attacks_player();
 else { cur_player->combat_state=0; cur_player->target_monster=-1; }
 }
 
-/* Monster attacks player.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
+/* Resolve a monster's attack on the selected character. */
 void far _loadds monster_attacks_player(void) {
- int roll; int base; int chance; int remove; int defense; register int scratch;
+ int roll; int base; int chance; int remove; int defense; register int scratch;  /* Random draw for this attempt */
  chance=random_in_range(1,100); remove=random_in_range(1,100); defense=random_in_range(1,15); roll=random_in_range(1,5);
  if(cur_monster==0) base=1;
  if(cur_monster->number!=cur_player->combat_state-2) base=1;
@@ -431,16 +422,15 @@ else { prfmsg(913,cur_monster->name); outprf(cur_player->channel); return; }
 }
 }
 
-/* Spawn in 4 27.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 4 through 27 during the respawn cycle. */
 void far _loadds spawn_in_4_27(void) {
- static int spawn_runs_4_27;
- register int choice; register int room; int initial;
+ static int spawn_runs_4_27;  /* Spawn runs 4 27 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(1,11);
  room=random_in_range(4,27);
  spawn_room=&room_array[room];
@@ -453,16 +443,15 @@ void far _loadds spawn_in_4_27(void) {
  }
 }
 
-/* Spawn in 32 50.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 32 through 50 during the respawn cycle. */
 void far _loadds spawn_in_32_50(void) {
- static int spawn_runs_32_50;
- register int choice; register int room; int initial;
+ static int spawn_runs_32_50;  /* Spawn runs 32 50 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(1,12);
  room=random_in_range(32,50);
  spawn_room=&room_array[room];
@@ -475,16 +464,15 @@ void far _loadds spawn_in_32_50(void) {
  }
 }
 
-/* Spawn in 56 70.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 56 through 70 during the respawn cycle. */
 void far _loadds spawn_in_56_70(void) {
- static int spawn_runs_56_70;
- register int choice; register int room; int initial;
+ static int spawn_runs_56_70;  /* Spawn runs 56 70 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(11,21);
  room=random_in_range(56,70);
  spawn_room=&room_array[room];
@@ -497,16 +485,15 @@ void far _loadds spawn_in_56_70(void) {
  }
 }
 
-/* Spawn in 70 117.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 70 through 117 during the respawn cycle. */
 void far _loadds spawn_in_70_117(void) {
- static int spawn_runs_70_117;
- register int choice; register int room; int initial;
+ static int spawn_runs_70_117;  /* Spawn runs 70 117 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(11,22);
  room=random_in_range(70,117);
  spawn_room=&room_array[room];
@@ -519,16 +506,15 @@ void far _loadds spawn_in_70_117(void) {
  }
 }
 
-/* Spawn in 152 184.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 152 through 184 during the respawn cycle. */
 void far _loadds spawn_in_152_184(void) {
- static int spawn_runs_152_184;
- register int choice; register int room; int initial;
+ static int spawn_runs_152_184;  /* Spawn runs 152 184 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(21,31);
  room=random_in_range(152,184);
  spawn_room=&room_array[room];
@@ -541,16 +527,15 @@ void far _loadds spawn_in_152_184(void) {
  }
 }
 
-/* Spawn in 220 223.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 220 through 223 during the respawn cycle. */
 void far _loadds spawn_in_220_223(void) {
- static int spawn_runs_220_223;
- register int choice; register int room; int initial;
+ static int spawn_runs_220_223;  /* Spawn runs 220 223 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(31,43);
  room=random_in_range(220,223);
  spawn_room=&room_array[room];
@@ -563,16 +548,15 @@ void far _loadds spawn_in_220_223(void) {
  }
 }
 
-/* Spawn in 233 266.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 233 through 266 during the respawn cycle. */
 void far _loadds spawn_in_233_266(void) {
- static int spawn_runs_233_266;
- register int choice; register int room; int initial;
+ static int spawn_runs_233_266;  /* Spawn runs 233 266 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(62,76);
  room=random_in_range(233,266);
  spawn_room=&room_array[room];
@@ -585,16 +569,15 @@ void far _loadds spawn_in_233_266(void) {
  }
 }
 
-/* Spawn in 117 124.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 117 through 124 during the respawn cycle. */
 void far _loadds spawn_in_117_124(void) {
- static int spawn_runs_117_124;
- register int choice; register int room; int initial;
+ static int spawn_runs_117_124;  /* Spawn runs 117 124 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=114;
  room=random_in_range(117,124);
  spawn_room=&room_array[room];
@@ -607,16 +590,15 @@ void far _loadds spawn_in_117_124(void) {
  }
 }
 
-/* Spawn in 4 27b.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 4 through 27 during the respawn cycle. */
 void far _loadds spawn_in_4_27b(void) {
- static int spawn_runs_4_27b;
- register int choice; register int room; int initial;
+ static int spawn_runs_4_27b;  /* Spawn runs 4 27b */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(0,5);
  room=random_in_range(4,27);
  drop_room=&room_array[room];
@@ -629,16 +611,15 @@ void far _loadds spawn_in_4_27b(void) {
  }
 }
 
-/* Spawn in 32 49.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 32 through 49 during the respawn cycle. */
 void far _loadds spawn_in_32_49(void) {
- static int spawn_runs_32_49;
- register int choice; register int room; int initial;
+ static int spawn_runs_32_49;  /* Spawn runs 32 49 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(0,10);
  room=random_in_range(32,49);
  drop_room=&room_array[room];
@@ -651,16 +632,15 @@ void far _loadds spawn_in_32_49(void) {
  }
 }
 
-/* Spawn in 56 70b.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 56 through 70 during the respawn cycle. */
 void far _loadds spawn_in_56_70b(void) {
- static int spawn_runs_56_70b;
- register int choice; register int room; int initial;
+ static int spawn_runs_56_70b;  /* Spawn runs 56 70b */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(0,15);
  room=random_in_range(56,70);
  drop_room=&room_array[room];
@@ -673,16 +653,15 @@ void far _loadds spawn_in_56_70b(void) {
  }
 }
 
-/* Spawn in 70 151.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 70 through 151 during the respawn cycle. */
 void far _loadds spawn_in_70_151(void) {
- static int spawn_runs_70_151;
- register int choice; register int room; int initial;
+ static int spawn_runs_70_151;  /* Spawn runs 70 151 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(0,20);
  room=random_in_range(70,151);
  drop_room=&room_array[room];
@@ -695,16 +674,15 @@ void far _loadds spawn_in_70_151(void) {
  }
 }
 
-/* Spawn in 152 183.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 152 through 183 during the respawn cycle. */
 void far _loadds spawn_in_152_183(void) {
- static int spawn_runs_152_183;
- register int choice; register int room; int initial;
+ static int spawn_runs_152_183;  /* Spawn runs 152 183 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(0,25);
  room=random_in_range(152,183);
  drop_room=&room_array[room];
@@ -717,16 +695,15 @@ void far _loadds spawn_in_152_183(void) {
  }
 }
 
-/* Spawn in 190 214.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 190 through 214 during the respawn cycle. */
 void far _loadds spawn_in_190_214(void) {
- static int spawn_runs_190_214;
- register int choice; register int room; int initial;
+ static int spawn_runs_190_214;  /* Spawn runs 190 214 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(0,30);
  room=random_in_range(190,214);
  drop_room=&room_array[room];
@@ -739,16 +716,15 @@ void far _loadds spawn_in_190_214(void) {
  }
 }
 
-/* Spawn in 215 223.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 215 through 223 during the respawn cycle. */
 void far _loadds spawn_in_215_223(void) {
- static int spawn_runs_215_223;
- register int choice; register int room; int initial;
+ static int spawn_runs_215_223;  /* Spawn runs 215 223 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(0,30);
  room=random_in_range(215,223);
  drop_room=&room_array[room];
@@ -761,16 +737,15 @@ void far _loadds spawn_in_215_223(void) {
  }
 }
 
-/* Spawn in 190 215.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 190 through 215 during the respawn cycle. */
 void far _loadds spawn_in_190_215(void) {
- static int spawn_runs_190_215;
- register int choice; register int room; int initial;
+ static int spawn_runs_190_215;  /* Spawn runs 190 215 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(31,43);
  room=random_in_range(190,215);
  spawn_room=&room_array[room];
@@ -783,16 +758,15 @@ void far _loadds spawn_in_190_215(void) {
  }
 }
 
-/* Spawn in 270 282.
- */
 #pragma option -a- -Od -O
 #pragma option -Oe -Ob -Op
 #pragma option -Od -O
 #pragma option -Od -O -Oe -Ob
 #pragma option -Od -O
+/* Populate rooms 270 through 282 during the respawn cycle. */
 void far _loadds spawn_in_270_282(void) {
- static int spawn_runs_270_282;
- register int choice; register int room; int initial;
+ static int spawn_runs_270_282;  /* Spawn runs 270 282 */
+ register int choice; register int room; int initial;  /* Menu selection */
  initial=random_in_range(31,43);
  room=random_in_range(270,282);
  spawn_room=&room_array[room];
@@ -805,15 +779,14 @@ void far _loadds spawn_in_270_282(void) {
  }
 }
 
-/* Spawn in 394 443.
- */
 #pragma option -a- -Od -O
+/* Populate rooms 394 through 443 during the respawn cycle. */
 void far _loadds spawn_in_394_443(void)
 {
- static int spawn_runs_394_443;
-    register int choice;
-    register int room;
-    int initial;
+ static int spawn_runs_394_443;  /* Spawn runs 394 443 */
+    register int choice;  /* Menu selection */
+    register int room;  /* Room number */
+    int initial;  /* Initial */
 
     initial = random_in_range(76, 87);
     room = random_in_range(394, 443);
@@ -832,15 +805,14 @@ void far _loadds spawn_in_394_443(void)
     }
 }
 
-/* Spawn in 394 488.
- */
 #pragma option -a- -Od -O
+/* Populate rooms 394 through 488 during the respawn cycle. */
 void far _loadds spawn_in_394_488(void)
 {
- static int spawn_runs_394_488;
-    register int choice;
-    register int room;
-    int initial;
+ static int spawn_runs_394_488;  /* Spawn runs 394 488 */
+    register int choice;  /* Menu selection */
+    register int room;  /* Room number */
+    int initial;  /* Initial */
 
     initial = random_in_range(97, 102);
     room = random_in_range(394, 488);
@@ -861,15 +833,14 @@ void far _loadds spawn_in_394_488(void)
     }
 }
 
-/* Spawn in 283 337.
- */
 #pragma option -a- -Od -O
+/* Populate rooms 283 through 337 during the respawn cycle. */
 void far _loadds spawn_in_283_337(void)
 {
- static int spawn_runs_283_337;
-    register int choice;
-    register int room;
-    int initial;
+ static int spawn_runs_283_337;  /* Spawn runs 283 337 */
+    register int choice;  /* Menu selection */
+    register int room;  /* Room number */
+    int initial;  /* Initial */
 
     initial = random_in_range(97, 106);
     room = random_in_range(283, 337);
@@ -890,15 +861,14 @@ void far _loadds spawn_in_283_337(void)
     }
 }
 
-/* Spawn in 337 386.
- */
 #pragma option -a- -Od -O
+/* Populate rooms 337 through 386 during the respawn cycle. */
 void far _loadds spawn_in_337_386(void)
 {
- static int spawn_runs_337_386;
-    register int choice;
-    register int room;
-    int initial;
+ static int spawn_runs_337_386;  /* Spawn runs 337 386 */
+    register int choice;  /* Menu selection */
+    register int room;  /* Room number */
+    int initial;  /* Initial */
 
     initial = random_in_range(97, 109);
     room = random_in_range(337, 386);
@@ -919,15 +889,14 @@ void far _loadds spawn_in_337_386(void)
     }
 }
 
-/* Spawn in 125 137.
- */
 #pragma option -a- -Od -O
+/* Populate rooms 125 through 137 during the respawn cycle. */
 void far _loadds spawn_in_125_137(void)
 {
- static int spawn_runs_125_137;
-    register int choice;
-    register int room;
-    int initial;
+ static int spawn_runs_125_137;  /* Spawn runs 125 137 */
+    register int choice;  /* Menu selection */
+    register int room;  /* Room number */
+    int initial;  /* Initial */
 
     initial = random_in_range(114, 116);
     room = random_in_range(125, 137);
@@ -946,15 +915,14 @@ void far _loadds spawn_in_125_137(void)
     }
 }
 
-/* Spawn in 137 142.
- */
 #pragma option -a- -Od -O
+/* Populate rooms 137 through 142 during the respawn cycle. */
 void far _loadds spawn_in_137_142(void)
 {
- static int spawn_runs_137_142;
-    register int choice;
-    register int room;
-    int initial;
+ static int spawn_runs_137_142;  /* Spawn runs 137 142 */
+    register int choice;  /* Menu selection */
+    register int room;  /* Room number */
+    int initial;  /* Initial */
 
     initial = 116;
     room = random_in_range(137, 142);
@@ -973,15 +941,14 @@ void far _loadds spawn_in_137_142(void)
     }
 }
 
-/* Spawn in 144 152.
- */
 #pragma option -a- -Od -O
+/* Populate rooms 144 through 152 during the respawn cycle. */
 void far _loadds spawn_in_144_152(void)
 {
- static int spawn_runs_144_152;
-    register int choice;
-    register int room;
-    int initial;
+ static int spawn_runs_144_152;  /* Spawn runs 144 152 */
+    register int choice;  /* Menu selection */
+    register int room;  /* Room number */
+    int initial;  /* Initial */
 
     initial = random_in_range(11, 22);
     room = random_in_range(144, 152);
@@ -1000,15 +967,14 @@ void far _loadds spawn_in_144_152(void)
     }
 }
 
-/* Spawn in 490 499.
- */
 #pragma option -a- -Od -O
+/* Populate rooms 490 through 499 during the respawn cycle. */
 void far _loadds spawn_in_490_499(void)
 {
- static int spawn_runs_490_499;
-    register int choice;
-    register int room;
-    int initial;
+ static int spawn_runs_490_499;  /* Spawn runs 490 499 */
+    register int choice;  /* Menu selection */
+    register int room;  /* Room number */
+    int initial;  /* Initial */
 
     initial = random_in_range(97, 104);
     room = random_in_range(490, 499);
@@ -1029,14 +995,13 @@ void far _loadds spawn_in_490_499(void)
     }
 }
 
-/* Spawn fixed monsters.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob -Oe -Op
+/* Place monsters assigned to specific rooms. */
 void far _loadds spawn_fixed_monsters(void)
 {
- static unsigned int fixed_spawn_step;
-    register int room;
+ static unsigned int fixed_spawn_step;  /* Fixed spawn step */
+    register int room;  /* Room number */
 
     if (fixed_spawn_step <= 1) {
         room = 150;
@@ -1257,7 +1222,7 @@ extern char text_cloud_dragon_2[];
 /* The object's own variables, offsets 0000-0E5A of data segment 18.  The original
  * defines them after it has named them, so its code reaches some of them through a
  * segment load; they are defined here, after the functions, for the same reason. */
-struct monster far monster_table[] = {
+struct monster far monster_table[] = {  /* Monster definitions by number */
   { text_weasel_2, 299, 10, 10, 9, 1, 15, 9, 1, 0, 0, 2 },
   { text_fox_2, 300, 10, 10, 8, 1, 20, 9, 1, 0, 1, 2 },
   { text_frostbat_2, 301, 10, 10, 9, 1, 40, 10, 1, 0, 2, 2 },
@@ -1388,4 +1353,4 @@ struct monster far monster_table[] = {
   { text_ice_dragon_2, 922, 25000, 25000, -2, 25, 10000, 25, 35, 0, 127, 0x8002 },
   { text_cloud_dragon_2, 923, 20000, 20000, -6, 25, 30000, 35, 50, 0, 128, 0x8002 }
 };
-struct monster far * far cur_monster = 0;
+struct monster far * far cur_monster = 0;  /* Monster being processed */

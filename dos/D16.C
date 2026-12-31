@@ -19,19 +19,19 @@ extern char text_you_pick_up_a_money[57];
 extern char text_has_just_killed[24];
 extern char text_please_be_more_specific[26];
 
-char text_there_is_no_here[] = "There is no %s here.\r";
-char text_the_fades_away_an[] = "The %s fades away. An illusion! A ring is left in its place.\r";
-char text_your_attack_magically[] = "Your attack magically rebounds!\r";
-char text_you_have_dealt_the_a[] = "You have dealt the %s a Deathblow!\r";
-char text_you_cannot_fight_the[] = "You cannot fight the recently deceased.\r";
-char text_you_cannot_attack[] = "You cannot attack statues!\r";
-char text_mortals_cannot_fight[] = "Mortals cannot fight against a god!\r";
-char text_you_are_swinging_at[] = "You are swinging at shadows!\r";
-char text_hits_you_for_hps[] = "\r%s hits you for %d hps!\r";
-char text_you_hit_for_hps[] = "You hit %s for %d hps!\r";
-char text_you_killed[] = "You killed %s!\r";
-char text_killed[] = "%s killed %s!\r";
-char text_swings_at_you_and[] = "%s swings at you and misses!\r";
-char text_you_pick_up_a_money[] = "You pick up a money pouch that contains %s gold pieces!\r";
-char text_has_just_killed[] = "%s has just killed %s!\r";
-char text_please_be_more_specific[] = "Please be more specific.\r";
+char text_there_is_no_here[] = "There is no %s here.\r";  /* Text for attack_target */
+char text_the_fades_away_an[] = "The %s fades away. An illusion! A ring is left in its place.\r";  /* Text for attack_target */
+char text_your_attack_magically[] = "Your attack magically rebounds!\r";  /* Text for attack_target */
+char text_you_have_dealt_the_a[] = "You have dealt the %s a Deathblow!\r";  /* Text for attack_target */
+char text_you_cannot_fight_the[] = "You cannot fight the recently deceased.\r";  /* Text for attack_target */
+char text_you_cannot_attack[] = "You cannot attack statues!\r";  /* Text for attack_target */
+char text_mortals_cannot_fight[] = "Mortals cannot fight against a god!\r";  /* Text for attack_target */
+char text_you_are_swinging_at[] = "You are swinging at shadows!\r";  /* Text for attack_target */
+char text_hits_you_for_hps[] = "\r%s hits you for %d hps!\r";  /* Text for attack_target */
+char text_you_hit_for_hps[] = "You hit %s for %d hps!\r";  /* Text for attack_target */
+char text_you_killed[] = "You killed %s!\r";  /* Text for attack_target */
+char text_killed[] = "%s killed %s!\r";  /* Text for attack_target */
+char text_swings_at_you_and[] = "%s swings at you and misses!\r";  /* Text for attack_target */
+char text_you_pick_up_a_money[] = "You pick up a money pouch that contains %s gold pieces!\r";  /* Text for attack_target */
+char text_has_just_killed[] = "%s has just killed %s!\r";  /* Text for attack_target */
+char text_please_be_more_specific[] = "Please be more specific.\r";  /* Text for attack_target */

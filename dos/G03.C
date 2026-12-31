@@ -43,17 +43,17 @@ void far _loadds pawn_wielded_weapon(void);
 void far _loadds use_wand(void);
 int far _loadds pawn_item(void);
 /* addresses first named by part03: declared with its types */
-extern int far found_monster_idx;
-extern int far found_item_idx;
+extern int far found_monster_idx;  /* Found monster index */
+extern int far found_item_idx;  /* Found item index */
 extern FILE far * far text_msgs;
-extern struct room far * far drop_room;
-extern struct room far * far room_array;
-extern struct room far * far cur_room;
-extern struct player far * far target_player;
-extern struct player far * far cur_player;
-extern struct gtab weapon_prices[];
-extern struct gtab armour_prices[];
-extern struct gtab pawn_prices[];
+extern struct room far * far drop_room;  /* Drop room */
+extern struct room far * far room_array;  /* Live state indexed by room number */
+extern struct room far * far cur_room;  /* Current room */
+extern struct player far * far target_player;  /* Target player */
+extern struct player far * far cur_player;  /* Character issuing the command */
+extern struct gtab weapon_prices[];  /* Weapon prices */
+extern struct gtab armour_prices[];  /* Armour prices */
+extern struct gtab pawn_prices[];  /* Pawn prices */
 extern char text_key[];
 extern char text_beaker[];
 extern char text_give[];
@@ -103,9 +103,9 @@ extern char text_the_wand_fires_a_high[];
 extern char text_points_a_wand_at_you[];
 extern char text_the_wand_emits_a_high[];
 extern char text_you_killed_the_monster[];
-extern struct monster far * far cur_monster;
-extern struct item far item_table[];
-extern struct item far * far cur_item;
+extern struct monster far * far cur_monster;  /* Monster being processed */
+extern struct item far item_table[];  /* Item definitions by item number */
+extern struct item far * far cur_item;  /* Item being processed */
 extern void far strip_filler_words(void);
 extern void far strip_articles(void);
 extern int far random_in_range(int lo, int hi);
@@ -146,8 +146,8 @@ int far _loadds bank_room_189(void);
 int far _loadds bank_room_232(void);
 int far _loadds bank_room_388(void);
 /* addresses first named by part04: declared with its types */
-extern int far game_registered;
-extern BTVFILE far * far player_file;
+extern int far game_registered;  /* Registration status */
+extern BTVFILE far * far player_file;  /* Character database handle */
 extern char text_me[];
 extern char text_the_rod_emits_a_few[];
 extern char text_the_rod_disappears_in_a[];
@@ -201,13 +201,13 @@ extern char text_invalid_command[];
 extern char text_concentrating[];
 extern char text_here_is_the_item_you[];
 extern char text_summoning[];
-extern struct monster far monster_table[];
-extern char far * far margv[];
+extern struct monster far monster_table[];  /* Monster definitions by number */
+extern char far * far margv[];  /* Parsed command words */
 extern void far add_room_monster(struct room far *p,struct monster far *v);
 extern void far send_to_others_in_room(void);
 extern void far send_to_room(int room);
 extern void far current_player_to_ghost(void);
-extern struct usracc far * far usaptr;
+extern struct usracc far * far usaptr;  /* Current user's account record */
 
 /* ---- part05: types and declarations ---- */
 char far * far _loadds possessive_pronoun(struct player far *p);
@@ -247,17 +247,16 @@ void far _loadds advance_cleric(void);
 void far _loadds walk_to_room(int dest, char far *msg_leave, char far *msg_enter);
 void far _loadds advance_fighter_cleric(void);
 /* addresses first named by part05: declared with its types */
-extern int far margc;
-extern char far * far syskey;
-extern int far usrnum;
+extern int far margc;  /* Number of command words */
+extern char far * far syskey;  /* Sysop access key */
+extern int far usrnum;  /* Current BBS channel */
 
 /* macros of the shards */
 
-/* Pawn item.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Oe -Og
+/* Exchange the offered item for its pawn value. */
 int far _loadds pawn_item(void)
 {
  register int i;
@@ -314,10 +313,9 @@ int far _loadds pawn_item(void)
  }return 1;
 }
 
-/* Pawn worn armour or ring.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Unequip the armour or ring before completing the sale. */
 void far _loadds pawn_worn_armour_or_ring(void)
 {
  if (cur_item==&item_table[41] && cur_player->armour==10) {prfmsg(782);outprf(usrnum);}
@@ -336,10 +334,9 @@ void far _loadds pawn_worn_armour_or_ring(void)
  else if(cur_item==&item_table[70]) {if(cur_player->ring_count>=1 && cur_player->silver_rings>=1) {prfmsg(782);outprf(usrnum);}}
 }
 
-/* Pawn wielded weapon.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Clear the wielded weapon when the player pawns it. */
 void far _loadds pawn_wielded_weapon(void)
 {
  if(cur_item==&item_table[8] && cur_player->weapon==5) {prfmsg(781);outprf(usrnum);}
@@ -370,9 +367,8 @@ void far _loadds pawn_wielded_weapon(void)
  else if(cur_item==&item_table[73] && cur_player->weapon==31) {prfmsg(781);outprf(usrnum);}
 }
 
-/* Buy weapons room 31.
- */
 #pragma option -a- -Od -O
+/* Process purchases of weapons in room 31. */
 int far _loadds buy_weapons_room_31(void)
 {
  register int i;
@@ -409,9 +405,8 @@ int far _loadds buy_weapons_room_31(void)
  return 1;
 }
 
-/* Buy weapons room 231.
- */
 #pragma option -a- -Od -O
+/* Process purchases of weapons in room 231. */
 int far _loadds buy_weapons_room_231(void)
 {
  register int i;
@@ -448,9 +443,8 @@ int far _loadds buy_weapons_room_231(void)
  return 1;
 }
 
-/* Buy armour rooms 29 230.
- */
 #pragma option -a- -Od -O
+/* Process purchases of armour in rooms 29 and 230. */
 int far _loadds buy_armour_rooms_29_230(void)
 {
  register int i;
@@ -486,9 +480,8 @@ int far _loadds buy_armour_rooms_29_230(void)
  return 1;
 }
 
-/* Buy armour room 186.
- */
 #pragma option -a- -Od -O
+/* Process purchases of armour in room 186. */
 int far _loadds buy_armour_room_186(void)
 {
  register int i;
@@ -524,9 +517,8 @@ int far _loadds buy_armour_room_186(void)
  return 1;
 }
 
-/* Buy armour room 391.
- */
 #pragma option -a- -Od -O
+/* Process purchases of armour in room 391. */
 int far _loadds buy_armour_room_391(void)
 {
  register int i;
@@ -562,9 +554,8 @@ int far _loadds buy_armour_room_391(void)
  return 1;
 }
 
-/* Buy weapons room 504.
- */
 #pragma option -a- -Od -O
+/* Process purchases of weapons in room 504. */
 int far _loadds buy_weapons_room_504(void)
 {
  register int i;
@@ -601,9 +592,8 @@ int far _loadds buy_weapons_room_504(void)
  return 1;
 }
 
-/* Buy armour room 502.
- */
 #pragma option -a- -Od -O
+/* Process purchases of armour in room 502. */
 int far _loadds buy_armour_room_502(void)
 {
  register int i;
@@ -639,10 +629,9 @@ int far _loadds buy_armour_room_502(void)
  return 1;
 }
 
-/* Buy from peddler 51.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Process a purchase from the peddler 51. */
 int far _loadds buy_from_peddler_51(void) {
  drop_room=&room_array[51];strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
@@ -656,10 +645,9 @@ int far _loadds buy_from_peddler_51(void) {
  } else {prf(text_ashter_excuse_me);outprf(usrnum);return 0;}
  }return 1;}
 
-/* Buy from peddler 386.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Process a purchase from the peddler 386. */
 int far _loadds buy_from_peddler_386(void) {
  drop_room=&room_array[386];strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
@@ -673,10 +661,9 @@ int far _loadds buy_from_peddler_386(void) {
  } else {prf(text_ashter_excuse_me);outprf(usrnum);return 0;}
  }return 1;}
 
-/* Buy supplies room 53.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Process purchases of supplies in room 53. */
 int far _loadds buy_supplies_room_53(void) {
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
@@ -690,10 +677,9 @@ int far _loadds buy_supplies_room_53(void) {
  } else {prf(text_ydrell_i_didn_t_quite);outprf(usrnum);return 0;}
  }return 1;}
 
-/* Buy supplies room 227.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Process purchases of supplies in room 227. */
 int far _loadds buy_supplies_room_227(void) {
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
@@ -707,10 +693,9 @@ int far _loadds buy_supplies_room_227(void) {
  } else {prf(text_phalest_i_didn_t_quite);outprf(usrnum);return 0;}
  }return 1;}
 
-/* Buy supplies room 392.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Process purchases of supplies in room 392. */
 int far _loadds buy_supplies_room_392(void) {
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
@@ -724,13 +709,12 @@ int far _loadds buy_supplies_room_392(void) {
  } else {prf(text_marius_i_didn_t_quite);outprf(usrnum);return 0;}
  }return 1;}
 
-/* Give gold to beggar.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Give gold to beggar. */
 int far _loadds give_gold_to_beggar(void)
 {
- long amount;
+ long amount;  /* Quantity being transferred */
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_donate) && margc==3) {
   if(sameas(margv[2],text_gold)) {
@@ -747,13 +731,12 @@ int far _loadds give_gold_to_beggar(void)
  }return 1;
 }
 
-/* Handle gold gifts at the later beggar locations.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Handle gold gifts at the later beggar locations. */
 int far _loadds give_gold_to_late_beggar(void)
 {
- long amount;
+ long amount;  /* Quantity being transferred */
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_donate) && margc==3) {
   if(sameas(margv[2],text_gold)) {
@@ -770,12 +753,11 @@ int far _loadds give_gold_to_late_beggar(void)
  }return 1;
 }
 
-/* Buy from wandering seller.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Process a purchase from the wandering seller. */
 int far _loadds buy_from_wandering_seller(void) {
- int room;room=cur_player->room;drop_room=&room_array[room];strip_articles();strip_filler_words();setmbk(text_msgs);
+ int room;room=cur_player->room;drop_room=&room_array[room];strip_articles();strip_filler_words();setmbk(text_msgs);  /* Room number */
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
  if(sameas(margv[1],text_ration)) {
  if(cur_player->stone>0){prfmsg(777);outprf(usrnum);return 0;}
@@ -787,10 +769,9 @@ int far _loadds buy_from_wandering_seller(void) {
  } else {prf(text_irlan_pardon_me);outprf(usrnum);return 0;}
  }return 1;}
 
-/* Buy from youth 390.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Process a purchase from the youth 390. */
 int far _loadds buy_from_youth_390(void) {
  drop_room=&room_array[390];strip_articles();strip_filler_words();setmbk(text_msgs);
  if(sameas(margv[0],text_buy)||sameas(margv[0],text_purchase)) {
@@ -804,9 +785,8 @@ int far _loadds buy_from_youth_390(void) {
  } else {prf(text_phalest_excuse_me);outprf(usrnum);return 0;}
  }return 1;}
 
-/* Enter guarded passage.
- */
 #pragma option -a- -Od -O
+/* Check passage requirements before moving the player. */
 int far _loadds enter_guarded_passage(void)
 {
  setmbk(text_msgs);
@@ -824,9 +804,8 @@ int far _loadds enter_guarded_passage(void)
  return 1;
 }
 
-/* Cure lycanthropy at shrine.
- */
 #pragma option -a- -Od -O
+/* Remove the character's curse at the shrine. */
 int far _loadds cure_lycanthropy_at_shrine(void)
 {
  setmbk(text_msgs);
@@ -851,9 +830,8 @@ int far _loadds cure_lycanthropy_at_shrine(void)
  return 1;
 }
 
-/* Recognize the two-word request for a shrine cure.
- */
 #pragma option -a- -Od -O
+/* Recognize a request for treatment at the shrine. */
 int far _loadds input_requests_shrine_cure(void)
 {
  strip_articles();
@@ -863,9 +841,8 @@ int far _loadds input_requests_shrine_cure(void)
  return 0;
 }
 
-/* Use key.
- */
 #pragma option -a- -Od -O
+/* Resolve the special action of the key. */
 void far _loadds use_key(void)
 {
  setmbk(text_msgs);
@@ -884,14 +861,13 @@ void far _loadds use_key(void)
  }
 }
 
-/* Use wand.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve the special action of the wand. */
 void far _loadds use_wand(void)
 {
- int room,location;
- register int roll;
+ int room,location;  /* Room, location */
+ register int roll;  /* Random draw for this attempt */
  roll=random_in_range(1,3);
  room=cur_player->room;
  location=cur_player->room;
@@ -936,13 +912,12 @@ void far _loadds use_wand(void)
  } else {prfmsg(859);outprf(usrnum);}
 }
 
-/* Use rod.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve the special action of the rod. */
 void far _loadds use_rod(void)
 {
- int location, room;
+ int location, room;  /* Location, room */
  location=cur_player->room;
  room=cur_player->room;
  drop_room=&room_array[room];
@@ -964,14 +939,13 @@ void far _loadds use_rod(void)
  }
 }
 
-/* Use baton.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve the special action of the baton. */
 void far _loadds use_baton(void)
 {
- int location,room;
- register int roll;
+ int location,room;  /* Location, room */
+ register int roll;  /* Random draw for this attempt */
  roll=random_in_range(1,7);
  location=cur_player->room;
  room=cur_player->room;
@@ -1018,13 +992,12 @@ void far _loadds use_baton(void)
  }
 }
 
-/* Use stick.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve the special action of the stick. */
 void far _loadds use_stick(void)
 {
- int location, room;
+ int location, room;  /* Location, room */
  location=cur_player->room;
  room=cur_player->room;
  drop_room=&room_array[room];
@@ -1046,14 +1019,13 @@ void far _loadds use_stick(void)
  }
 }
 
-/* Use branch.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve the special action of the branch. */
 void far _loadds use_branch(void)
 {
- int location,room;
- register int roll;
+ int location,room;  /* Location, room */
+ register int roll;  /* Random draw for this attempt */
  roll=random_in_range(5,31);
  location=cur_player->room;
  room=cur_player->room;
@@ -1100,10 +1072,9 @@ void far _loadds use_branch(void)
  }
 }
 
-/* Handle the toss command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Handle the toss command. */
 void far _loadds toss_command(void)
 {
  strip_articles();setmbk(text_msgs);
@@ -1180,12 +1151,11 @@ void far _loadds toss_command(void)
  outprf(usrnum);
 }
 
-/* Set age group.
- */
 #pragma option -a- -Od -O
+/* Recalculate the age category used by character statistics. */
 void far _loadds set_age_group(void)
 {
- int threshold;
+ int threshold;  /* Threshold */
  threshold=random_in_range(30000,32000);
  setmbk(text_msgs);
  if(cur_player->age>=5000 && cur_player->age<10000) { cur_player->age_group=2; return; }
@@ -1201,10 +1171,9 @@ void far _loadds set_age_group(void)
  cur_player->age_group=1;
 }
 
-/* Training room input.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Process a reply to the training prompt. */
 int far _loadds training_room_input(void)
 {
  setmbk(text_msgs);
@@ -1236,9 +1205,8 @@ int far _loadds training_room_input(void)
  return 1;
 }
 
-/* Handle the train command.
- */
 #pragma option -a- -Od -O
+/* Process the player's request for training. */
 void far _loadds train_command(void)
 {
  setmbk(text_msgs);
@@ -1250,14 +1218,13 @@ void far _loadds train_command(void)
  else {prf(text_you_must_train_in_the);outprf(usrnum);}
 }
 
-/* Handle deposits, withdrawals and balance requests in room 54.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O -Ob
+/* Handle deposits and withdrawals in room 54. */
 int far _loadds bank_room_54(void)
 {
-    register int amount;
+    register int amount;  /* Quantity being transferred */
     setmbk(text_msgs);
     if (sameas(margv[0], text_deposit)) {
         if (!game_registered)
@@ -1302,14 +1269,13 @@ registration_disabled:
     return 1;
 }
 
-/* Handle deposits, withdrawals and balance requests in room 189.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O -Ob
+/* Handle deposits and withdrawals in room 189. */
 int far _loadds bank_room_189(void)
 {
-    register int amount;
+    register int amount;  /* Quantity being transferred */
     setmbk(text_msgs);
     if (sameas(margv[0], text_deposit)) {
         if (!game_registered)
@@ -1354,14 +1320,13 @@ registration_disabled:
     return 1;
 }
 
-/* Handle deposits, withdrawals and balance requests in room 232.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O -Ob
+/* Handle deposits and withdrawals in room 232. */
 int far _loadds bank_room_232(void)
 {
-    register int amount;
+    register int amount;  /* Quantity being transferred */
     setmbk(text_msgs);
     if (sameas(margv[0], text_deposit)) {
         if (!game_registered)
@@ -1406,14 +1371,13 @@ registration_disabled:
     return 1;
 }
 
-/* Handle deposits, withdrawals and balance requests in room 388.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -Od -O -Ob
+/* Handle deposits and withdrawals in room 388. */
 int far _loadds bank_room_388(void)
 {
-    register int amount;
+    register int amount;  /* Quantity being transferred */
     setmbk(text_msgs);
     if (sameas(margv[0], text_deposit)) {
         if (!game_registered)
@@ -1458,9 +1422,8 @@ registration_disabled:
     return 1;
 }
 
-/* Handle the darius command.
- */
 #pragma option -a- -Od -O
+/* Handle the darius command. */
 void far _loadds darius_command(void)
 {
  if(haskey(syskey) && cur_player->god==0) {
@@ -1496,12 +1459,11 @@ void far _loadds darius_command(void)
  }
 }
 
-/* Sysop move to room.
- */
 #pragma option -a- -Od -O
+/* Move the operator to a room by number. */
 void far _loadds sysop_move_to_room(void)
 {
- int target, previous;
+ int target, previous;  /* Target, previous */
  previous=cur_player->room;
  target=(int)atol(margv[1]);
  tell_room_possessive(text_concentrating);
@@ -1514,12 +1476,11 @@ void far _loadds sysop_move_to_room(void)
  send_to_room(previous);
 }
 
-/* Sysop move to player.
- */
 #pragma option -a- -Od -O
+/* Move the operator to the named player's location. */
 void far _loadds sysop_move_to_player(void)
 {
- int target, previous;
+ int target, previous;  /* Target, previous */
  previous=cur_player->room;
  target=target_player->room;
  tell_room_possessive(text_concentrating);
@@ -1532,12 +1493,11 @@ void far _loadds sysop_move_to_player(void)
  outprf(usrnum);
 }
 
-/* Sysop create item.
- */
 #pragma option -a- -Od -O
+/* Place the requested item in the game. */
 void far _loadds sysop_create_item(void)
 {
- int target, location;
+ int target, location;  /* Target, location */
  target=(int)atol(margv[1]);
  location=cur_player->room;
  drop_room=&room_array[location];
@@ -1547,13 +1507,12 @@ void far _loadds sysop_create_item(void)
  outprf(usrnum);
 }
 
-/* Sysop create monster.
- */
 #pragma option -a- -Od -O
+/* Place the requested monster in the game. */
 void far _loadds sysop_create_monster(void)
 {
- int location;
- register int target;
+ int location;  /* Location */
+ register int target;  /* Selected target */
  target=(int)atol(margv[1]);
  location=cur_player->room;
  drop_room=&room_array[location];
@@ -1564,14 +1523,13 @@ void far _loadds sysop_create_monster(void)
  outprf(usrnum);
 }
 
-/* Advance magic user.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Apply level gains for the magic user class. */
 void far _loadds advance_magic_user(void)
 {
- int magic;
- register int health;
+ int magic;  /* Spell points for the display */
+ register int health;  /* Current health rating */
  health=random_in_range(2,7);magic=random_in_range(1,5);
  if((cur_player->race==2 || cur_player->race==3 || cur_player->race==7) && cur_player->level>=7) {prfmsg(914);outprf(usrnum);}
  else {
@@ -1599,14 +1557,13 @@ void far _loadds advance_magic_user(void)
  }
 }
 
-/* Advance fighter magic user.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Apply level gains for the fighter magic user class. */
 void far _loadds advance_fighter_magic_user(void)
 {
- int magic;
- register int health;
+ int magic;  /* Spell points for the display */
+ register int health;  /* Current health rating */
  health=random_in_range(2,11);magic=random_in_range(1,5);
  cur_player->spells[0]=0L;cur_player->spells[1]=0L;cur_player->spells[2]=0L;
  prfmsg(276,cur_player->name);outprf(usrnum);
@@ -1629,9 +1586,8 @@ void far _loadds advance_fighter_magic_user(void)
  if(cur_player->intelligence>15) cur_player->spell_max++;
 }
 
-/* Advance martial class.
- */
 #pragma option -a- -Od -O
+/* Apply level gains for the martial class class. */
 void far _loadds advance_martial_class(void)
 {
  int c;
@@ -1651,10 +1607,9 @@ void far _loadds advance_martial_class(void)
  }
 }
 
-/* Advance cleric.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Apply level gains for the cleric class. */
 void far _loadds advance_cleric(void)
 {
  int b; register int a;
@@ -1829,14 +1784,13 @@ void far _loadds advance_cleric(void)
  }
 }
 
-/* Advance fighter cleric.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
 #pragma option -Ob -Og -Oe
 #pragma option -O
 #pragma option -Ob
+/* Apply level gains for the fighter cleric class. */
 void far _loadds advance_fighter_cleric(void)
 {
  int b;

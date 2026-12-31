@@ -36,13 +36,13 @@ void far _loadds spell_raisedead(void);
 void far _loadds spell_missile(void);
 void far _loadds spell_cloud(void);
 /* addresses first named by part08: declared with its types */
-extern int far found_monster_idx;
+extern int far found_monster_idx;  /* Found monster index */
 extern FILE far * far text_msgs;
-extern struct room far * far drop_room;
-extern struct room far * far room_array;
-extern struct room far * far cur_room;
-extern struct player far * far target_player;
-extern struct player far * far cur_player;
+extern struct room far * far drop_room;  /* Drop room */
+extern struct room far * far room_array;  /* Live state indexed by room number */
+extern struct room far * far cur_room;  /* Current room */
+extern struct player far * far target_player;  /* Target player */
+extern struct player far * far cur_player;  /* Character issuing the command */
 extern char text_casts_heal_on_you[];
 extern char text_you_must_be_cured[];
 extern char text_a_flash_of_light_blinds[];
@@ -79,10 +79,10 @@ extern char text_has_raised_you_from_the[];
 extern char text_is_infected_with[];
 extern char text_just_infected_you_with[];
 extern char text_the_is_smothered_for[];
-extern struct monster far * far cur_monster;
-extern struct item far item_table[];
-extern int far margc;
-extern char far * far margv[];
+extern struct monster far * far cur_monster;  /* Monster being processed */
+extern struct item far item_table[];  /* Item definitions by item number */
+extern int far margc;  /* Number of command words */
+extern char far * far margv[];  /* Parsed command words */
 extern void far strip_filler_words(void);
 extern void far strip_articles(void);
 extern int far random_in_range(int lo, int hi);
@@ -96,7 +96,7 @@ extern void far other_player_dies(void);
 extern void far criminal_alignment_slide(void);
 extern void far set_age_group(void);
 extern void far end_fights_in_room(void);
-extern int far usrnum;
+extern int far usrnum;  /* Current BBS channel */
 
 /* ---- part09: types and declarations ---- */
 void far _loadds spell_globe(void);
@@ -120,9 +120,9 @@ void far _loadds warm_spell_command(void);
 void far _loadds chant_command(void);
 void far _loadds cast_command(void);
 /* addresses first named by part09: declared with its types */
-extern int far game_registered;
-extern int far found_item_idx;
-extern struct spell spell_table[];
+extern int far game_registered;  /* Registration status */
+extern int far found_item_idx;  /* Found item index */
+extern struct spell spell_table[];  /* Spell table */
 extern char text_is_asleep[];
 extern char text_casts_a_spell_and_you[];
 extern char text_the_yawns_briefly_then[];
@@ -218,21 +218,20 @@ extern char text_knock[];
 extern char text_invisible[];
 extern char text_fear[];
 extern char text_lightning[];
-extern struct monster far monster_table[];
-extern struct item far * far cur_item;
+extern struct monster far monster_table[];  /* Monster definitions by number */
+extern struct item far * far cur_item;  /* Item being processed */
 extern struct item far * far find_item_here(char *key);
 extern void far remove_item_here(int i);
 extern void far add_room_monster(struct room far *p,struct monster far *v);
 extern void far add_item_here(struct item far *v);
 extern void far send_to_others_in_room(void);
 extern int far enter_room_quietly(int room, struct player far *p);
-extern char far * far syskey;
+extern char far * far syskey;  /* Sysop access key */
 
 /* macros of the shards */
 
-/* Can cast here.
- */
 #pragma option -a- -Od -O
+/* Check casting restrictions and charge the spell point cost. */
 int far _loadds can_cast_here(void)
 {
  setmbk(text_msgs);
@@ -261,13 +260,12 @@ int far _loadds can_cast_here(void)
  return 1;
 }
 
-/* Cast heal and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Restore hit points up to the recipient's health limit. */
 void far _loadds spell_heal(void)
 {
- int room,roll;
+ int room,roll;  /* Room, roll */
  roll=random_in_range(1,4);
  room=cur_player->room;
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
@@ -295,13 +293,12 @@ void far _loadds spell_heal(void)
 
 }
 
-/* Cast wounds and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve wounds damage against a player or monster and handle lethal hits. */
 void far _loadds spell_wounds(void)
 {
- int roll1,roll2,room;
+ int roll1,roll2,room;  /* Roll1, roll2, room */
  roll1=random_in_range(1,4);
  roll2=random_in_range(1,4);
  room=cur_player->room;
@@ -353,13 +350,12 @@ void far _loadds spell_wounds(void)
  prfmsg(280); outprf(usrnum);
 }
 
-/* Cast hammer and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve hammer damage against a player or monster and handle lethal hits. */
 void far _loadds spell_hammer(void)
 {
- int roll,room;
+ int roll,room;  /* Roll, room */
  roll=random_in_range(1,6);
  room=cur_player->room;
  drop_room=&room_array[room];
@@ -409,13 +405,12 @@ void far _loadds spell_hammer(void)
  prfmsg(280); outprf(usrnum);
 }
 
-/* Cast light and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Strike a monster with light and resolve any resulting kill. */
 void far _loadds spell_light(void)
 {
- int roll,room;
+ int roll,room;  /* Roll, room */
  roll=random_in_range(1,10);
  room=cur_player->room;
  drop_room=&room_array[room];
@@ -451,9 +446,8 @@ void far _loadds spell_light(void)
  prfmsg(280); outprf(usrnum);
 }
 
-/* Cast protect and apply its room and player effects.
- */
 #pragma option -a- -Od -O
+/* Adjust armor class until the protection timer expires. */
 void far _loadds spell_protect(void)
 {
  setmbk(text_msgs);
@@ -467,12 +461,11 @@ void far _loadds spell_protect(void)
  }
 }
 
-/* Cast stun and apply its room and player effects.
- */
 #pragma option -a- -Od -O
+/* Interrupt combat and start the target's stun timer. */
 void far _loadds spell_stun(void)
 {
- int room;
+ int room;  /* Room number */
  room=cur_player->room;
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room!=-1 && can_cast_here()) {
@@ -496,13 +489,12 @@ void far _loadds spell_stun(void)
  }
 }
 
-/* Cast cure and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Restore the recipient's health within the hit point limit. */
 void far _loadds spell_cure(void)
 {
- int room,roll;
+ int room,roll;  /* Room, roll */
  roll=random_in_range(3,17);
  room=cur_player->room;
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
@@ -529,13 +521,12 @@ void far _loadds spell_cure(void)
  } else { prfmsg(280); outprf(usrnum); }
 }
 
-/* Cast slash and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve slash damage against a player or monster and handle lethal hits. */
 void far _loadds spell_slash(void)
 {
- int roll,room;
+ int roll,room;  /* Roll, room */
  roll=random_in_range(3,17);
  room=cur_player->room;
  drop_room=&room_array[room];
@@ -584,12 +575,11 @@ void far _loadds spell_slash(void)
  prfmsg(280); outprf(usrnum);
 }
 
-/* Cast cdisease and apply its room and player effects.
- */
 #pragma option -a- -Od -O
+/* Clear the recipient's disease status. */
 void far _loadds spell_cdisease(void)
 {
- int room;
+ int room;  /* Room number */
  room=cur_player->room;
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room!=-1 && can_cast_here()) {
@@ -613,12 +603,11 @@ void far _loadds spell_cdisease(void)
  }
 }
 
-/* Cast flesh and apply its room and player effects.
- */
 #pragma option -a- -Od -O
+/* Reverse petrification on the selected player. */
 void far _loadds spell_flesh(void)
 {
- int room;
+ int room;  /* Room number */
  room=cur_player->room;
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room!=-1 && can_cast_here()) {
@@ -631,13 +620,12 @@ void far _loadds spell_flesh(void)
  }
 }
 
-/* Cast disease and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Inflict disease on a player or damage a monster. */
 void far _loadds spell_disease(void)
 {
- int roll1,roll2,room;
+ int roll1,roll2,room;  /* Roll1, roll2, room */
  roll1=random_in_range(1,4);
  roll2=random_in_range(1,100);
  room=cur_player->room;
@@ -678,12 +666,11 @@ void far _loadds spell_disease(void)
  prfmsg(280); outprf(usrnum);
 }
 
-/* Cast megaheal and apply its room and player effects.
- */
 #pragma option -a- -Od -O
+/* Restore the target's hit points with a major heal. */
 void far _loadds spell_megaheal(void)
 {
- int room;
+ int room;  /* Room number */
  room=cur_player->room;
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (room!=-1 && can_cast_here()) {
@@ -707,13 +694,12 @@ void far _loadds spell_megaheal(void)
  }
 }
 
-/* Cast recall and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Break off combat and return the caster to the appropriate gate. */
 void far _loadds spell_recall(void)
 {
- int roll,room;
+ int roll,room;  /* Roll, room */
  roll=random_in_range(1,100);
  room=cur_player->room;
  setmbk(text_msgs);
@@ -734,13 +720,12 @@ void far _loadds spell_recall(void)
  }
 }
 
-/* Cast restore and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Recalculate the target's age and age group. */
 void far _loadds spell_restore(void)
 {
- int roll2,room,roll1;
+ int roll2,room,roll1;  /* Roll2, room, roll1 */
  roll1=random_in_range(1,1000);
  roll2=random_in_range(1,100);
  room=cur_player->room;
@@ -776,13 +761,12 @@ void far _loadds spell_restore(void)
  } else { prfmsg(280); outprf(usrnum); }
 }
 
-/* Cast flame and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve flame damage against a player or monster and handle lethal hits. */
 void far _loadds spell_flame(void)
 {
- int roll,room;
+ int roll,room;  /* Roll, room */
  roll=random_in_range(6,48);
  room=cur_player->room;
  drop_room=&room_array[room];
@@ -830,13 +814,12 @@ void far _loadds spell_flame(void)
  prfmsg(280); outprf(usrnum);
 }
 
-/* Cast raisedead and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Revive a fallen player and clear lingering afflictions. */
 void far _loadds spell_raisedead(void)
 {
- int roll,room;
+ int roll,room;  /* Roll, room */
  roll=random_in_range(1,100);
  room=cur_player->room;
  drop_room=&room_array[room];
@@ -892,13 +875,12 @@ void far _loadds spell_raisedead(void)
  }
 }
 
-/* Cast missile and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve missile damage against a player or monster and handle lethal hits. */
 void far _loadds spell_missile(void)
 {
- int roll,room;
+ int roll,room;  /* Roll, room */
  roll=random_in_range(1,3);
  room=cur_player->room;
  drop_room=&room_array[room];
@@ -947,13 +929,12 @@ void far _loadds spell_missile(void)
  prfmsg(280); outprf(usrnum);
 }
 
-/* Cast cloud and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve the cloud's disease or damage against its target. */
 void far _loadds spell_cloud(void)
 {
- int roll,room;
+ int roll,room;  /* Roll, room */
  roll=random_in_range(1,4);
  room=cur_player->room;
  drop_room=&room_array[room];
@@ -994,12 +975,11 @@ void far _loadds spell_cloud(void)
  prfmsg(280); outprf(usrnum);
 }
 
-/* Cast shield and apply its room and player effects.
- */
 #pragma option -a- -Od -O
+/* Apply a temporary armor class bonus. */
 void far _loadds spell_shield(void)
 {
- int roll;
+ int roll;  /* Random draw for this attempt */
  roll=random_in_range(1,100);
  setmbk(text_msgs);
  if (can_cast_here()) {
@@ -1015,13 +995,12 @@ void far _loadds spell_shield(void)
  }
 }
 
-/* Cast sleep and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Put the target to sleep for the spell's duration. */
 void far _loadds spell_sleep(void)
 {
- int location;
+ int location;  /* Location */
  location=cur_player->room; strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (location!=-1 && can_cast_here()) {
   do {
@@ -1040,16 +1019,15 @@ void far _loadds spell_sleep(void)
  }
 }
 
-/* Cast fireball and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
 #pragma option -Od -O
 #pragma option -Ob
+/* Resolve fireball damage against a player or monster and handle lethal hits. */
 void far _loadds spell_fireball(void)
 {
- int roll,location;
+ int roll,location;  /* Roll, location */
  roll=random_in_range(1,6);location=cur_player->room;drop_room=&room_array[location];
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(location!=-1 && can_cast_here()) {
@@ -1087,8 +1065,6 @@ void far _loadds spell_fireball(void)
  }
 }
 
-/* Cast knock and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1098,10 +1074,11 @@ void far _loadds spell_fireball(void)
 #pragma option -Od -O -Oe -Ob -Op -Ol
 #pragma option -Od -O
 #pragma option -Od -O -Ob
+/* Resolve a magical opening attempt and any treasure found. */
 void far _loadds spell_knock(void)
 {
- int location, chance;
- register int roll; register int item;
+ int location, chance;  /* Location, chance */
+ register int roll; register int item;  /* Random draw for this attempt */
  roll=random_in_range(1,100);chance=random_in_range(1,100);location=cur_player->room;
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(location!=-1 && can_cast_here()) {
@@ -1155,9 +1132,8 @@ void far _loadds spell_knock(void)
  }
 }
 
-/* Cast invisible and apply its room and player effects.
- */
 #pragma option -a- -Od -O
+/* Change the caster's visibility state. */
 void far _loadds spell_invisible(void)
 {
  setmbk(text_msgs);
@@ -1173,14 +1149,13 @@ void far _loadds spell_invisible(void)
  prfmsg(280); outprf(usrnum);
 }
 
-/* Cast fear and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
+/* Resolve the fear effect against the target monster. */
 void far _loadds spell_fear(void)
 {
- int roll;
- int reward,location;
+ int roll;  /* Random draw for this attempt */
+ int reward,location;  /* Reward, location */
  roll=random_in_range(1,10); reward=random_in_range(1,50);
  location=cur_player->room; strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (can_cast_here()) {
@@ -1201,16 +1176,15 @@ void far _loadds spell_fear(void)
  }
 }
 
-/* Cast lightning and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
 #pragma option -Od -O
 #pragma option -Ob
+/* Resolve lightning damage against a player or monster and handle lethal hits. */
 void far _loadds spell_lightning(void)
 {
- int roll,location;
+ int roll,location;  /* Roll, location */
  roll=random_in_range(5,20);location=cur_player->room;drop_room=&room_array[location];
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(location!=-1 && can_cast_here()) {
@@ -1248,12 +1222,11 @@ void far _loadds spell_lightning(void)
  }
 }
 
-/* Cast makedoor and apply its room and player effects.
- */
 #pragma option -a- -Od -O
+/* Move the caster through a magical doorway. */
 void far _loadds spell_makedoor(void)
 {
- int roll,location;
+ int roll,location;  /* Roll, location */
  roll=random_in_range(3,200); location=cur_player->room;
  setmbk(text_msgs);
  if (can_cast_here()) {
@@ -1275,14 +1248,13 @@ void far _loadds spell_makedoor(void)
  }
 }
 
-/* Cast djinn and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
+/* Resolve the djinn encounter and update the room's monster list. */
 void far _loadds spell_djinn(void)
 {
- int location;
+ int location;  /* Location */
  location=cur_player->room; drop_room=&room_array[location];
  strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if (location!=-1 && can_cast_here()) {
@@ -1308,12 +1280,11 @@ void far _loadds spell_djinn(void)
  }
 }
 
-/* Cast teleport and apply its room and player effects.
- */
 #pragma option -a- -Od -O
+/* Leave combat and transport the caster to the destination. */
 void far _loadds spell_teleport(void)
 {
- int roll,location;
+ int roll,location;  /* Roll, location */
  roll=random_in_range(3,28); location=cur_player->room;
  setmbk(text_msgs);
  if (can_cast_here()) {
@@ -1335,8 +1306,6 @@ void far _loadds spell_teleport(void)
  }
 }
 
-/* Cast icestorm and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1346,9 +1315,10 @@ void far _loadds spell_teleport(void)
 #pragma option -Od -O -Oe -Ob -Op -Ol
 #pragma option -Od -O
 #pragma option -Od -O -Ob
+/* Resolve icestorm damage against a player or monster and handle lethal hits. */
 void far _loadds spell_icestorm(void)
 {
- int roll,location;
+ int roll,location;  /* Roll, location */
  roll=random_in_range(5,30);location=cur_player->room;drop_room=&room_array[location];
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(location!=-1 && can_cast_here()) {
@@ -1388,9 +1358,8 @@ void far _loadds spell_icestorm(void)
  }
 }
 
-/* Cast globe and apply its room and player effects.
- */
 #pragma option -a- -Od -O
+/* Protect the caster with a timed armor class bonus. */
 void far _loadds spell_globe(void)
 {
  setmbk(text_msgs);
@@ -1404,15 +1373,14 @@ void far _loadds spell_globe(void)
  }
 }
 
-/* Cast dstrike and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
 #pragma option -Od -O
+/* Check level and room restrictions before striking the monster. */
 void far _loadds spell_dstrike(void)
 {
- int roll;
+ int roll;  /* Random draw for this attempt */
  roll=random_in_range(1,100); strip_articles(); strip_filler_words(); setmbk(text_msgs);
  if(can_cast_here()) {
   if(margc>=3 && (cur_monster=find_monster_here(margv[2]))!=0) {
@@ -1438,8 +1406,6 @@ void far _loadds spell_dstrike(void)
  }
 }
 
-/* Cast meteor and apply its room and player effects.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1449,9 +1415,10 @@ void far _loadds spell_dstrike(void)
 #pragma option -Od -O -Oe -Ob -Op -Ol
 #pragma option -Od -O
 #pragma option -Od -O -Ob
+/* Resolve meteor damage against a player or monster and handle lethal hits. */
 void far _loadds spell_meteor(void)
 {
- int roll,location;
+ int roll,location;  /* Roll, location */
  roll=random_in_range(10,40);location=cur_player->room;drop_room=&room_array[location];
  strip_articles();strip_filler_words();setmbk(text_msgs);
  if(location!=-1 && can_cast_here()) {
@@ -1490,8 +1457,6 @@ void far _loadds spell_meteor(void)
  }
 }
 
-/* List known spells.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1499,12 +1464,13 @@ void far _loadds spell_meteor(void)
 #pragma option -Ob
 #pragma option -Oe
 #pragma option -Od -O -Oe -Ob -Op -Ol
+/* Display the spells available to the caller. */
 void far _loadds list_known_spells(void)
 {
- int message, rows, offset;
- int index;
- char names[35][10];
- register int divisor,numerator; register int i; register int count;
+ int message, rows, offset;  /* Message, rows, offset */
+ int index;  /* Position in the lookup table */
+ char names[35][10];  /* Names available for selection */
+ register int divisor,numerator; register int i; register int count;  /* Divisor, numerator register intelligence i register intelligence count */
  setmem(names,350,0);
  for(i=0,count=0;i<33;i++) {
   cur_player->spellbook_shown=1;
@@ -1531,8 +1497,6 @@ void far _loadds list_known_spells(void)
  prfmsg(message+2);outprf(usrnum);
 }
 
-/* Handle the warm spell command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1542,6 +1506,7 @@ void far _loadds list_known_spells(void)
 #pragma option -Od -O -Oe -Ob -Op -Ol
 #pragma option -Od -O
 #pragma option -Od -O -Ob
+/* Store the selected spell for later casting. */
 void far _loadds warm_spell_command(void)
 {
  if(margc>=2 && sameas(margv[1],text_thestapoo)) {
@@ -1608,8 +1573,6 @@ void far _loadds warm_spell_command(void)
  outprf(usrnum);
 }
 
-/* Handle the chant command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1619,6 +1582,7 @@ void far _loadds warm_spell_command(void)
 #pragma option -Od -O -Oe -Ob -Op -Ol
 #pragma option -Od -O
 #pragma option -Od -O -Ob
+/* Prepare the spell selected by the chant. */
 void far _loadds chant_command(void)
 {
  setmbk(text_msgs);
@@ -1726,8 +1690,6 @@ void far _loadds chant_command(void)
  else warm_spell_command();
 }
 
-/* Cast high circle spell.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1737,6 +1699,7 @@ void far _loadds chant_command(void)
 #pragma option -Od -O -Oe -Ob -Op -Ol
 #pragma option -Od -O
 #pragma option -Od -O -Ob
+/* Resolve a prepared high-circle spell and charge its cost. */
 void far _loadds cast_high_circle_spell(void)
 {
  if(margc>=2 && sameas(margv[1],text_makedoor)) {
@@ -1785,8 +1748,6 @@ void far _loadds cast_high_circle_spell(void)
  cur_player->action_count++;
 }
 
-/* Handle the cast command.
- */
 #pragma option -a- -Od -O
 #pragma option -Ob
 #pragma option -O
@@ -1798,9 +1759,10 @@ void far _loadds cast_high_circle_spell(void)
 #pragma option -Od -O -Ob
 #pragma option -Ob
 #pragma option -Od -O -Ob
+/* Identify the requested spell and dispatch its effect. */
 void far _loadds cast_command(void)
 {
- int roll;
+ int roll;  /* Random draw for this attempt */
  roll=random_in_range(1,20);setmbk(text_msgs);
  if(margc==1) {btuxmt(usrnum,text_cast_what);return;}
  if(cur_player->class_num==9) {prfmsg(845);outprf(usrnum);return;}

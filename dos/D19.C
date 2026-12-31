@@ -22,22 +22,22 @@ extern char text_jade_ring_3[11];
 extern char text_silver_ring_3[13];
 extern char text_gold_ring_3[11];
 
-void far *room_file = 0;
-char room_line[80] = {0};
-char text_rt[] = "rt";
-char text_cannot_open[] = "CANNOT OPEN \"%s\"";
-char text_location[] = "Location#: %d\n";
-char text_room_not_available_in[] = "ROOM# %d NOT AVAILABLE IN \"%s\"!";
-char text_of_itms[] = "# of Itms: %d\n";
-char text_of_mons[] = "# of Mons: %d\n";
-char text_item_line[] = "Item Line: %d,%d,%d,%d,%d,%d\n";
-char text_mons_line[] = "Mons Line: %d,%d,%d,%d,%d,%d\n";
-char text_n_s_e_w_u_d[] = "N:%d S:%d E:%d W:%d U:%d D:%d\n";
-char text_iron_ring_3[] = "iron-ring\r";
-char text_brass_ring_3[] = "brass-ring\r";
-char text_crystal_ring_3[] = "crystal-ring\r";
-char text_platinum_ring_3[] = "platinum-ring\r";
-char text_glass_ring_3[] = "glass-ring\r";
-char text_jade_ring_3[] = "jade-ring\r";
-char text_silver_ring_3[] = "silver-ring\r";
-char text_gold_ring_3[] = "gold-ring\r";
+void far *room_file = 0;  /* Room file handle */
+char room_line[80] = {0};  /* Room line */
+char text_rt[] = "rt";  /* Text for load_room_file */
+char text_cannot_open[] = "CANNOT OPEN \"%s\"";  /* Text for load_room_file */
+char text_location[] = "Location#: %d\n";  /* Text for load_room_file */
+char text_room_not_available_in[] = "ROOM# %d NOT AVAILABLE IN \"%s\"!";  /* Text for load_room_file */
+char text_of_itms[] = "# of Itms: %d\n";  /* Text for load_room_file */
+char text_of_mons[] = "# of Mons: %d\n";  /* Text for load_room_file */
+char text_item_line[] = "Item Line: %d,%d,%d,%d,%d,%d\n";  /* Text for load_room_file */
+char text_mons_line[] = "Mons Line: %d,%d,%d,%d,%d,%d\n";  /* Text for load_room_file */
+char text_n_s_e_w_u_d[] = "N:%d S:%d E:%d W:%d U:%d D:%d\n";  /* Text for load_room_file */
+char text_iron_ring_3[] = "iron-ring\r";  /* Text for rings_command */
+char text_brass_ring_3[] = "brass-ring\r";  /* Text for rings_command */
+char text_crystal_ring_3[] = "crystal-ring\r";  /* Text for rings_command */
+char text_platinum_ring_3[] = "platinum-ring\r";  /* Text for rings_command */
+char text_glass_ring_3[] = "glass-ring\r";  /* Text for rings_command */
+char text_jade_ring_3[] = "jade-ring\r";  /* Text for rings_command */
+char text_silver_ring_3[] = "silver-ring\r";  /* Text for rings_command */
+char text_gold_ring_3[] = "gold-ring\r";  /* Text for rings_command */
